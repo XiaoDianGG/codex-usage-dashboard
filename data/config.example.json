@@ -1,0 +1,126 @@
+{
+  "refreshMinutes": 1,
+  "codexHome": "~/.codex",
+  "pathDisplay": "basename",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "officialProfile": {
+    "enabled": true
+  },
+  "snapshotRetentionDays": 180,
+  "categories": [
+    {
+      "id": "coding",
+      "label": "编程",
+      "color": "#65D8F3",
+      "keywords": [
+        "code",
+        "coding",
+        "bug",
+        "fix",
+        "typescript",
+        "javascript",
+        "python",
+        "react",
+        "server",
+        "api",
+        "database",
+        "prisma",
+        "git",
+        "deploy",
+        "部署",
+        "修复",
+        "代码",
+        "前端",
+        "后端",
+        "网站",
+        "页面",
+        "接口"
+      ]
+    },
+    {
+      "id": "research",
+      "label": "研究浏览",
+      "color": "#A78BFA",
+      "keywords": [
+        "research",
+        "browser",
+        "search",
+        "scan",
+        "audit",
+        "review",
+        "security",
+        "vulnerability",
+        "浏览",
+        "搜索",
+        "研究",
+        "审计",
+        "扫描",
+        "漏洞",
+        "复核"
+      ]
+    },
+    {
+      "id": "image",
+      "label": "图片/视觉",
+      "color": "#F58AAE",
+      "keywords": [
+        "image",
+        "photo",
+        "picture",
+        "vision",
+        "screenshot",
+        "png",
+        "jpg",
+        "jpeg",
+        "logo",
+        "图片",
+        "照片",
+        "视觉",
+        "截图",
+        "配图"
+      ]
+    },
+    {
+      "id": "docs",
+      "label": "文档/表格",
+      "color": "#FFD166",
+      "keywords": [
+        "doc",
+        "docx",
+        "document",
+        "spreadsheet",
+        "xlsx",
+        "csv",
+        "excel",
+        "sheet",
+        "文档",
+        "表格",
+        "报表"
+      ]
+    },
+    {
+      "id": "slides",
+      "label": "PPT/演示",
+      "color": "#C8F33A",
+      "keywords": [
+        "ppt",
+        "pptx",
+        "slide",
+        "slides",
+        "presentation",
+        "deck",
+        "演示",
+        "幻灯片"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "其他",
+      "color": "#A9BAC7",
+      "keywords": []
+    }
+  ]
+}

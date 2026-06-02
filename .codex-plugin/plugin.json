@@ -1,0 +1,22 @@
+{
+  "name": "codex-usage-dashboard",
+  "version": "0.1.0",
+  "description": "Local Codex usage dashboard with token and quota summaries.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Usage Dashboard",
+    "shortDescription": "Track local Codex token usage and quota windows.",
+    "longDescription": "Codex Usage Dashboard reads local Codex session logs and renders a private dashboard for token totals, 5-hour quota, 7-day quota, and usage categories.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "local-usage-summary",
+      "dashboard"
+    ],
+    "brandColor": "#65D8F3",
+    "defaultPrompt": "Help me run the local Codex usage dashboard."
+  }
+}

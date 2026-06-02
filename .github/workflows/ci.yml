@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check scripts/collect-usage.js
+      - run: node --check scripts/serve.js
+      - run: node --check scripts/install.js
+      - run: node --check scripts/uninstall.js
+      - run: node --check scripts/status.js
+      - run: node --check web/app.js

@@ -1,0 +1,19 @@
+{
+  "name": "codex-usage-dashboard",
+  "version": "0.2.0",
+  "private": false,
+  "description": "Local dashboard for Codex token and quota usage.",
+  "type": "commonjs",
+  "scripts": {
+    "collect": "node scripts/collect-usage.js",
+    "serve": "node scripts/serve.js",
+    "start": "node scripts/serve.js",
+    "install:daemon": "node scripts/install.js",
+    "uninstall:daemon": "node scripts/uninstall.js",
+    "status:daemon": "node scripts/status.js",
+    "test": "node scripts/collect-usage.js --dry-run"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Usage Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell" id="appShell" data-loading="true">
+      <section class="hero-panel" aria-label="quota summary">
+        <div class="status-row">
+          <div>
+            <p class="eyebrow">Codex Usage</p>
+            <h1>用量看板</h1>
+          </div>
+          <div class="hero-actions">
+            <span id="refreshCountdown" class="refresh-countdown">--秒后更新</span>
+            <button id="settingsButton" class="action-button toolbar-button" type="button" title="打开设置">
+              <span aria-hidden="true">⚙</span>
+              <span>设置</span>
+            </button>
+            <button id="refreshButton" class="icon-button" type="button" title="立即刷新">
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dual-ring" id="dualRing">
+          <button id="secondaryRingHit" class="ring-hit ring-hit-secondary" type="button" aria-label="查看 7 天额度详情"></button>
+          <button id="primaryRingHit" class="ring-hit ring-hit-primary" type="button" aria-label="查看 5 小时额度详情"></button>
+          <div class="ring-outer">
+            <div class="ring-inner">
+              <div class="ring-core">
+                <div class="secondary-percent" id="secondaryPercent">--%</div>
+                <div class="primary-percent" id="primaryPercent">--%</div>
+              </div>
+            </div>
+          </div>
+          <div id="ringTooltip" class="ring-tooltip" hidden>
+            <p id="ringTooltipTitle">--</p>
+            <strong id="ringTooltipUsage">--</strong>
+            <small id="ringTooltipRemaining">--</small>
+            <small id="ringTooltipReset">--</small>
+          </div>
+        </div>
+
+        <div class="quota-times">
+          <strong id="primaryTime">--</strong>
+          <strong id="secondaryTime">--</strong>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="quota cards">
+        <article class="metric-card">
+          <span class="card-dot cyan"></span>
+          <p>5 小时余额</p>
+          <strong id="primaryRemaining">--%</strong>
+          <small id="primaryUsed">已用 --%</small>
+        </article>
+        <article class="metric-card">
+          <span class="card-dot lime"></span>
+          <p>7 天余额</p>
+          <strong id="secondaryRemaining">--%</strong>
+          <small id="secondaryUsed">已用 --%</small>
+        </article>
+        <article class="metric-card">
+          <span class="card-dot pale"></span>
+          <p>今日 Token（北京时间）</p>
+          <strong id="todayToken">--</strong>
+          <small id="monthInline">本月 --</small>
+        </article>
+      </section>
+
+      <section class="panel" id="tokenPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>Token 消耗看板</h2>
+            <small class="panel-source" id="tokenSource">--</small>
+          </div>
+          <span id="sampleCount">样本 --</span>
+        </div>
+        <div class="token-grid">
+          <article>
+            <p>今日</p>
+            <strong id="todayTotal">--</strong>
+            <small id="todayExact">--</small>
+          </article>
+          <article>
+            <p>近 7 天</p>
+            <strong id="weekTotal">--</strong>
+            <small id="weekExact">--</small>
+          </article>
+          <article>
+            <p>本月</p>
+            <strong id="monthTotal">--</strong>
+            <small id="monthExact">--</small>
+          </article>
+          <article>
+            <p>历史总消耗</p>
+            <strong id="allTimeTotal">--</strong>
+            <small id="allTimeExact">--</small>
+          </article>
+          <article>
+            <p>上月</p>
+            <strong id="previousMonthTotal">--</strong>
+            <small id="previousMonthExact">--</small>
+          </article>
+          <article class="split-metric">
+            <p>累计构成</p>
+            <div class="split-metric-grid">
+              <div class="split-metric-item">
+                <span>对话消耗</span>
+                <strong id="dialogTotal">--</strong>
+              </div>
+              <div class="split-metric-item">
+                <span>缓存消耗</span>
+                <strong id="cachedTotal">--</strong>
+              </div>
+            </div>
+            <small id="breakdownExact">--</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel distribution-panel" id="distributionPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>本月用途分布</h2>
+            <small class="panel-source" id="distributionSource">--</small>
+          </div>
+          <span id="monthMirror">本月 --</span>
+        </div>
+        <div class="distribution-layout">
+          <div class="donut-wrap">
+            <div class="donut" id="donutChart">
+              <div>
+                <span>本月</span>
+                <strong id="donutTotal">--</strong>
+              </div>
+            </div>
+          </div>
+          <div class="category-table" id="categoryTable"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="trendPanel">
+        <div class="panel-head trend-head">
+          <div class="panel-head-main">
+            <h2>Token 趋势</h2>
+            <small class="panel-source" id="trendSource">--</small>
+          </div>
+          <div class="trend-toolbar">
+            <div class="segmented" aria-label="趋势时间粒度">
+              <button id="trendGranularityDay" class="segmented-button" type="button" data-granularity="day" aria-pressed="true">日</button>
+              <button id="trendGranularityWeek" class="segmented-button" type="button" data-granularity="week" aria-pressed="false">周</button>
+              <button id="trendGranularityMonth" class="segmented-button" type="button" data-granularity="month" aria-pressed="false">月</button>
+              <button id="trendGranularityYear" class="segmented-button" type="button" data-granularity="year" aria-pressed="false">年</button>
+            </div>
+          </div>
+        </div>
+        <div class="trend-chart-wrap" id="trendChartWrap">
+          <div class="trend-chart" id="trendChart"></div>
+          <div class="chart-tooltip" id="chartTooltip" hidden>
+            <p id="chartTooltipTitle">--</p>
+            <strong id="chartTooltipTotal" class="tooltip-total">总量 --</strong>
+            <small id="chartTooltipInput" class="tooltip-input">输入 --</small>
+            <small id="chartTooltipOutput" class="tooltip-output">输出 --</small>
+            <small id="chartTooltipCached" class="tooltip-cached">缓存 --</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="sessionsPanel">
+        <div class="panel-head">
+          <h2>高消耗会话</h2>
+          <span id="lastUpdated">--</span>
+        </div>
+        <div class="session-list" id="sessionList"></div>
+      </section>
+
+      <div class="modal-backdrop" id="settingsModal" hidden aria-hidden="true">
+        <section class="settings-modal" aria-labelledby="settingsTitle" aria-modal="true" role="dialog">
+          <div class="panel-head settings-head">
+            <h2 id="settingsTitle">看板设置</h2>
+            <button id="settingsCloseButton" class="icon-button" type="button" title="关闭">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div class="settings-content">
+            <label class="settings-field">
+              <span>数据更新时间</span>
+              <div class="settings-inline">
+                <input id="refreshMinutesInput" class="settings-input" type="number" min="1" step="1" value="1">
+                <span class="settings-unit">分钟</span>
+              </div>
+              <small>最小 1 分钟。保存后服务端和页面轮询都会同步更新。</small>
+            </label>
+
+            <label class="settings-field">
+              <span>官方数据校对</span>
+              <div class="settings-toggle-row">
+                <label class="settings-toggle">
+                  <input id="officialProfileEnabledInput" type="checkbox" checked>
+                  <span>启用官方 Profile 总量校对</span>
+                </label>
+              </div>
+              <small>开启后会使用本机 Codex 登录态请求官方 Profile 总量；关闭后只使用本地数据和本地归档。</small>
+            </label>
+
+            <label class="settings-field">
+              <span>历史快照保留</span>
+              <div class="settings-inline">
+                <input id="snapshotRetentionDaysInput" class="settings-input" type="number" min="0" step="1" value="180">
+                <span class="settings-unit">天</span>
+              </div>
+              <small>默认保留 180 天。填 0 表示不自动清理历史快照。</small>
+            </label>
+
+            <div class="settings-field">
+              <span>初始化数据</span>
+              <small id="initializeHint">新安装后可先执行一次完整采集，生成本地缓存和首屏数据。</small>
+            </div>
+
+            <div class="settings-status" id="settingsStatus">--</div>
+
+            <div class="settings-actions">
+              <button id="dismissSettingsButton" class="action-button secondary" type="button">关闭</button>
+              <button id="initializeButton" class="action-button secondary" type="button">执行初始化</button>
+              <button id="saveSettingsButton" class="action-button primary" type="button">保存设置</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

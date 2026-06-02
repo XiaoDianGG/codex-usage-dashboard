@@ -1,0 +1,10 @@
+node_modules/
+*.log
+
+data/config.json
+data/usage-cache.json
+data/usage-history.sqlite
+
+dashboard-shot*.png
+
+.DS_Store
