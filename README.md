@@ -52,6 +52,12 @@ git clone --depth 1 --branch main https://github.com/XiaoDianGG/codex-usage-dash
 git clone --depth 1 --branch v2.0.0 https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
 ```
 
+如果你要安装旧版基线，可以固定拉 `V1.0.0`：
+
+```bash
+git clone --depth 1 --branch v1.0.0 https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
+```
+
 ## 快速启动
 
 ```bash
