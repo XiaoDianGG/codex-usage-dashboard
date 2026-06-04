@@ -208,6 +208,9 @@ const ids = [
   "sessionList",
   "lastUpdated",
   "refreshCountdown",
+  "quotaModeSwitch",
+  "quotaModeGeneral",
+  "quotaModeSpark",
   "exportButton",
   "exportMenu",
   "exportCurrentButton",
@@ -250,6 +253,7 @@ let ringTooltipBound = false;
 let exportMenuOpen = false;
 let toolScopeId = null;
 let activitySelectedDateKey = null;
+let quotaMode = "general";
 let trendState = {
   granularity: "day",
   scopeType: "all",
@@ -784,6 +788,35 @@ function quotaData(data) {
   return data && data.merged ? data.merged.quota || {} : {};
 }
 
+function hasQuotaWindow(windowData) {
+  return Boolean(windowData && Number.isFinite(Number(windowData.remainingPercent)));
+}
+
+function sparkQuotaData(quota) {
+  return quota && quota.spark && (hasQuotaWindow(quota.spark.primary) || hasQuotaWindow(quota.spark.secondary))
+    ? quota.spark
+    : null;
+}
+
+function quotaModeView(data) {
+  const quota = quotaData(data);
+  const sparkQuota = sparkQuotaData(quota);
+  if (quotaMode === "spark" && sparkQuota) {
+    return {
+      mode: "spark",
+      titlePrefix: "Spark ",
+      quota: sparkQuota,
+      usage: null
+    };
+  }
+  return {
+    mode: "general",
+    titlePrefix: "",
+    quota,
+    usage: quota.windowUsage || null
+  };
+}
+
 function localMonthTotal(data) {
   if (data && data.local && data.local.totals && data.local.totals.month) {
     return Number(data.local.totals.month.total_tokens) || 0;
@@ -822,10 +855,25 @@ function additionalLimitsLabel(rows) {
   if (!Array.isArray(rows) || !rows.length) {
     return "--";
   }
+  if (rows.length === 1 && /gpt-5\.3-codex-spark/i.test(String(rows[0].name || rows[0].limitName || ""))) {
+    return "5.3-Spark";
+  }
   if (rows.length === 1) {
     return rows[0].name || "1 项";
   }
   return `${rows.length} 项附加额度`;
+}
+
+function syncQuotaModeToggle(data) {
+  const quota = quotaData(data);
+  const sparkQuota = sparkQuotaData(quota);
+  const hasSpark = Boolean(sparkQuota);
+  if (!hasSpark) {
+    quotaMode = "general";
+  }
+  el.quotaModeSwitch.hidden = !hasSpark;
+  el.quotaModeGeneral.setAttribute("aria-pressed", quotaMode !== "spark" ? "true" : "false");
+  el.quotaModeSpark.setAttribute("aria-pressed", quotaMode === "spark" ? "true" : "false");
 }
 
 function todayInteractionSummary(data) {
@@ -1013,6 +1061,13 @@ function rateLimitMetaLabel(quota) {
   return parts.length ? `按当前用量预估：${parts.join("，")}` : "--";
 }
 
+function sparkQuotaRiskLabel(windowLabel, windowData) {
+  if (!windowData) {
+    return `${windowLabel}数据不足`;
+  }
+  return `${windowLabel}剩余 ${percent(windowData.remainingPercent)}`;
+}
+
 function rateLimitRiskValue(quota) {
   if (quota && quota.rateLimitReachedType && quota.rateLimitReachedType !== "正常") {
     return quota.rateLimitReachedType;
@@ -1052,6 +1107,11 @@ function additionalLimitsMetaLabel(rows) {
   if (!Array.isArray(rows) || !rows.length) {
     return "当前无附加模型额度";
   }
+  if (rows.length === 1 && /gpt-5\.3-codex-spark/i.test(String(rows[0].name || rows[0].limitName || ""))) {
+    const primary = rows[0].primary || null;
+    const remainingSeconds = primary ? Number(primary.remainingSeconds) || 0 : Number(rows[0].remainingSeconds) || 0;
+    return remainingSeconds > 0 ? `${plainDuration(remainingSeconds)}后重置` : "等待重置时间";
+  }
   const active = rows.filter((row) => Number(row.usedPercent) > 0 || Number(row.remainingPercent) < 100).length;
   const expiringSoon = rows
     .filter((row) => Number.isFinite(Number(row.remainingSeconds)) && Number(row.remainingSeconds) > 0)
@@ -1074,13 +1134,19 @@ function renderAdditionalLimitList(rows) {
     return;
   }
   el.additionalLimitsList.innerHTML = rows.map((row) => {
+    const isSpark = /gpt-5\.3-codex-spark/i.test(String(row.name || row.limitName || ""));
+    if (isSpark) {
+      const primary = row.primary || null;
+      const secondary = row.secondary || null;
+      return `<div class="limit-detail-item"><small><span style="color:var(--purple);font-weight:900">5小时 ${percent(primary && primary.remainingPercent)}</span> · <span style="color:var(--cyan);font-weight:900">7天 ${percent(secondary && secondary.remainingPercent)}</span></small></div>`;
+    }
+    const detailWindow = row.primary || row;
     const name = escapeHtml(row.name || "附加额度");
-    const remaining = percent(row.remainingPercent);
-    const used = percent(row.usedPercent);
-    const reset = row.resetsAt ? String(row.resetsAt).slice(5, 16).replace("T", " ") : "--";
-    const windowLabel = Number(row.windowMinutes) > 0 ? formatWindowMinutes(row.windowMinutes) : "--";
-    const remainingTime = Number(row.remainingSeconds) > 0 ? exactDuration(row.remainingSeconds) : "--";
-    return `<div class="limit-detail-item"><span>${name}</span><strong>${remaining}</strong><small>${escapeHtml(windowLabel)} · 已用 ${used} · 剩余 ${escapeHtml(remainingTime)} · 重置 ${escapeHtml(reset)}</small></div>`;
+    const remaining = percent(detailWindow.remainingPercent);
+    const used = percent(detailWindow.usedPercent);
+    const reset = detailWindow.resetsAt ? String(detailWindow.resetsAt).slice(5, 10).replace("-", "/") : "--";
+    const windowLabel = Number(detailWindow.windowMinutes) > 0 ? formatWindowMinutes(detailWindow.windowMinutes) : "--";
+    return `<div class="limit-detail-item"><span>${name}</span><strong>${remaining}</strong><small>${escapeHtml(windowLabel)} · 已用 ${used} · ${escapeHtml(reset)} 重置</small></div>`;
   }).join("");
 }
 
@@ -1102,22 +1168,29 @@ function formatWindowMinutes(value) {
 }
 
 function buildRingTooltipModel(data) {
-  const quota = quotaData(data);
-  const primaryUsage = quota.windowUsage ? quota.windowUsage.primary : null;
-  const secondaryUsage = quota.windowUsage ? quota.windowUsage.secondary : null;
-  const primaryBurn = quotaBurnTooltipLabel(quota.primary, primaryUsage);
-  const secondaryBurn = quotaBurnTooltipLabel(quota.secondary, secondaryUsage);
+  const view = quotaModeView(data);
+  const quota = view.quota || {};
+  const primaryUsage = view.usage ? view.usage.primary : null;
+  const secondaryUsage = view.usage ? view.usage.secondary : null;
+  const primaryBurn = view.mode === "general" ? quotaBurnTooltipLabel(quota.primary, primaryUsage) : null;
+  const secondaryBurn = view.mode === "general" ? quotaBurnTooltipLabel(quota.secondary, secondaryUsage) : null;
+  const primaryUsageLabel = view.mode === "spark"
+    ? `已用 ${percent(quota.primary && quota.primary.usedPercent)} · 剩余 ${percent(quota.primary && quota.primary.remainingPercent)}`
+    : `已消耗 ${primaryUsage ? formatToken(primaryUsage.total_tokens) : "--"}${primaryBurn ? ` · ${primaryBurn}` : ""}`;
+  const secondaryUsageLabel = view.mode === "spark"
+    ? `已用 ${percent(quota.secondary && quota.secondary.usedPercent)} · 剩余 ${percent(quota.secondary && quota.secondary.remainingPercent)}`
+    : `已消耗 ${secondaryUsage ? formatToken(secondaryUsage.total_tokens) : "--"}${secondaryBurn ? ` · ${secondaryBurn}` : ""}`;
 
   return {
     primary: {
-      title: "5小时窗口",
-      usage: `已消耗 ${primaryUsage ? formatToken(primaryUsage.total_tokens) : "--"}${primaryBurn ? ` · ${primaryBurn}` : ""}`,
+      title: `${view.titlePrefix}5小时窗口`,
+      usage: primaryUsageLabel,
       remaining: `剩余 ${percent(quota.primary && quota.primary.remainingPercent)} · 已用 ${percent(quota.primary && quota.primary.usedPercent)}`,
       reset: quota.primary ? exactDuration(quota.primary.remainingSeconds) : "--"
     },
     secondary: {
-      title: "7天窗口",
-      usage: `已消耗 ${secondaryUsage ? formatToken(secondaryUsage.total_tokens) : "--"}${secondaryBurn ? ` · ${secondaryBurn}` : ""}`,
+      title: `${view.titlePrefix}${view.mode === "spark" ? "每周" : "7天"}窗口`,
+      usage: secondaryUsageLabel,
       remaining: `剩余 ${percent(quota.secondary && quota.secondary.remainingPercent)} · 已用 ${percent(quota.secondary && quota.secondary.usedPercent)}`,
       reset: quota.secondary ? exactDuration(quota.secondary.remainingSeconds) : "--"
     }
@@ -1188,9 +1261,16 @@ function bindRingTooltip(model) {
 }
 
 function renderQuota(data) {
-  const quota = quotaData(data);
-  const primaryRisk = quotaRiskDescriptor("5小时", quota.primary, quota.windowUsage ? quota.windowUsage.primary : null);
-  const secondaryRisk = quotaRiskDescriptor("7天", quota.secondary, quota.windowUsage ? quota.windowUsage.secondary : null);
+  syncQuotaModeToggle(data);
+  const view = quotaModeView(data);
+  const quota = view.quota || {};
+  const usage = view.usage || null;
+  const primaryRisk = view.mode === "spark"
+    ? { label: sparkQuotaRiskLabel("Spark 5小时", quota.primary) }
+    : quotaRiskDescriptor("5小时", quota.primary, usage ? usage.primary : null);
+  const secondaryRisk = view.mode === "spark"
+    ? { label: sparkQuotaRiskLabel("Spark 每周", quota.secondary) }
+    : quotaRiskDescriptor("7天", quota.secondary, usage ? usage.secondary : null);
   setText(el.primaryTime, quota.primary ? formatDuration(quota.primary.remainingSeconds) : "--");
   setText(el.secondaryTime, quota.secondary ? formatDuration(quota.secondary.remainingSeconds) : "--");
   applyQuotaRisk(el.primaryRisk, primaryRisk);
@@ -1203,7 +1283,8 @@ function renderQuota(data) {
 }
 
 function animateQuota(data) {
-  const quota = quotaData(data);
+  const view = quotaModeView(data);
+  const quota = view.quota || {};
   animateRingSequence(
     quota.primary ? quota.primary.remainingPercent : 0,
     quota.secondary ? quota.secondary.remainingPercent : 0
@@ -2990,6 +3071,22 @@ el.archiveResetButton.addEventListener("click", async () => {
     trendState.granularity = button.dataset.granularity;
     if (latestPayload) {
       renderTrend(latestPayload);
+    }
+  });
+});
+
+[
+  [el.quotaModeGeneral, "general"],
+  [el.quotaModeSpark, "spark"]
+].forEach(([button, mode]) => {
+  button.addEventListener("click", () => {
+    if (quotaMode === mode) {
+      return;
+    }
+    quotaMode = mode;
+    if (latestPayload) {
+      renderQuota(latestPayload);
+      animateQuota(latestPayload);
     }
   });
 });

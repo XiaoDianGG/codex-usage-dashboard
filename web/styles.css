@@ -221,6 +221,11 @@ body.modal-open {
   gap: 8px;
 }
 
+.hero-quota-switch {
+  align-self: center;
+  margin-top: 10px;
+}
+
 .toolbar-menu {
   position: relative;
 }

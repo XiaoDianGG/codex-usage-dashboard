@@ -2409,9 +2409,35 @@ function normalizeMetaField(value) {
 function normalizeAdditionalRateLimits(input, nowMs) {
   const rows = Array.isArray(input) ? input : [];
   return rows.map((item, index) => {
-    const window = buildQuotaWindow(item, nowMs);
+    const nestedRateLimit = item && typeof item === "object"
+      ? (item.rate_limit || item.rateLimit || null)
+      : null;
+    const primary = buildQuotaWindow(
+      nestedRateLimit && typeof nestedRateLimit === "object"
+        ? (nestedRateLimit.primary_window || nestedRateLimit.primaryWindow || null)
+        : item,
+      nowMs
+    );
+    const secondary = buildQuotaWindow(
+      nestedRateLimit && typeof nestedRateLimit === "object"
+        ? (nestedRateLimit.secondary_window || nestedRateLimit.secondaryWindow || null)
+        : null,
+      nowMs
+    );
+    const window = primary || secondary;
     return {
-      name: firstNonEmpty(item && item.name, item && item.model, item && item.label, item && item.type) || `限制 ${index + 1}`,
+      name: firstNonEmpty(
+        item && item.limit_name,
+        item && item.limitName,
+        item && item.name,
+        item && item.model,
+        item && item.label,
+        item && item.type
+      ) || `限制 ${index + 1}`,
+      limitName: firstNonEmpty(item && item.limit_name, item && item.limitName, item && item.name) || null,
+      meteredFeature: firstNonEmpty(item && item.metered_feature, item && item.meteredFeature) || null,
+      primary,
+      secondary,
       usedPercent: window ? window.usedPercent : 0,
       remainingPercent: window ? window.remainingPercent : 0,
       windowMinutes: window ? window.windowMinutes : parseWindowMinutes(item),
@@ -2419,7 +2445,22 @@ function normalizeAdditionalRateLimits(input, nowMs) {
       remainingSeconds: window ? window.remainingSeconds : 0,
       stale: window ? window.stale : false
     };
-  }).filter((row) => row.windowMinutes > 0 || row.resetsAt || row.usedPercent > 0);
+  }).filter((row) => row.primary || row.secondary || row.windowMinutes > 0 || row.resetsAt || row.usedPercent > 0);
+}
+
+function pickAdditionalQuota(rows, matcher) {
+  const list = Array.isArray(rows) ? rows : [];
+  const match = list.find((row) => matcher(row));
+  if (!match || (!match.primary && !match.secondary)) {
+    return null;
+  }
+  return {
+    label: match.name || match.limitName || null,
+    limitName: match.limitName || match.name || null,
+    meteredFeature: match.meteredFeature || null,
+    primary: match.primary || null,
+    secondary: match.secondary || null
+  };
 }
 
 async function fetchOfficialJson(codexHome, requestPath, options = {}) {
@@ -3470,12 +3511,17 @@ async function collectUsage(options = {}) {
   const mergedQuota = officialQuotaUsable
     ? {
         ...officialUsage.quota,
+        spark: pickAdditionalQuota(
+          officialUsage.quota.additionalRateLimits,
+          (row) => /gpt-5\.3-codex-spark/i.test(String(firstNonEmpty(row && row.limitName, row && row.name) || ""))
+        ),
         source: "official",
         windowUsage: localQuota.windowUsage,
         lastSeenAt: officialUsage.fetchedAt
       }
     : {
         ...localQuota,
+        spark: null,
         source: localQuota.primary || localQuota.secondary ? "local_fallback" : "unavailable"
       };
 
