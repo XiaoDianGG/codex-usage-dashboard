@@ -14,6 +14,8 @@
 
 ## 项目功能
 
+这个项目用于把 Codex 的使用数据集中展示在一个本地页面里，方便快速查看：
+
 - 5 小时和 7 天额度窗口
 - 今日、近 7 天、本月、上月、累计 Token 数据
 - 对话消耗和缓存消耗构成
@@ -23,16 +25,18 @@
 
 ## 系统说明
 
-- macOS：当前项目可完整使用
-- Windows / Linux：请自行测试
+- macOS：当前项目可完整使用，包含页面、后台守护进程和首次初始化流程
+- Windows / Linux：暂未做完整适配，请自行测试
 
 ## 一键拉取并安装
+
+可直接复制下面这条命令：
 
 ```bash
 git clone https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
 ```
 
-## 手动启动
+## 快速启动
 
 ```bash
 npm start
@@ -42,6 +46,42 @@ npm start
 
 - [http://127.0.0.1:8765](http://127.0.0.1:8765)
 
+## 安装后台守护进程
+
+项目内置了 macOS 的 `launchd` 安装脚本，可以把看板作为后台服务运行，并在系统中自动拉起。
+
+安装：
+
+```bash
+npm run install:daemon
+```
+
+如果本地还没有缓存数据，安装完成后会自动打开浏览器，并进入首次初始化流程。
+
+查看状态：
+
+```bash
+npm run status:daemon
+```
+
+健康检查：
+
+```bash
+npm run doctor
+```
+
+卸载：
+
+```bash
+npm run uninstall:daemon
+```
+
+安装后会写入：
+
+- `~/Library/LaunchAgents/com.codex.usage-dashboard.plist`
+- `~/Library/Logs/codex-usage-dashboard/stdout.log`
+- `~/Library/Logs/codex-usage-dashboard/stderr.log`
+
 ## 首次使用
 
 第一次打开页面时，会自动弹出初始化窗口。
@@ -50,18 +90,45 @@ npm start
 
 - 页面不会进入正式数据视图
 - 初始化弹窗不能关闭
-- 必须先执行一次初始化
+- 必须先执行一次初始化，生成首批缓存和首屏数据
 
-## 常用命令
-
-查看后台状态：
+## 单次采集
 
 ```bash
-npm run status:daemon
+npm run collect
 ```
 
-卸载后台服务：
+## 运维命令
+
+备份本地配置、缓存和历史归档：
 
 ```bash
-npm run uninstall:daemon
+npm run backup
 ```
+
+从指定备份目录恢复。恢复前会自动生成一份 `pre-restore` 备份：
+
+```bash
+npm run restore -- backups/manual-YYYYMMDD-HHMMSS
+```
+
+备份目录位于：
+
+- `backups/`
+
+## 历史快照
+
+历史快照会写入：
+
+- `data/usage-history.sqlite`
+
+快照按固定周期追加保存，可通过 `data/config.json` 中的 `snapshotRetentionDays` 控制保留天数：
+
+- `180` 表示保留约 180 天
+- `0` 表示不自动清理
+
+## 补充说明
+
+- 看板支持本地后台守护运行
+- 页面支持手动刷新和定时刷新
+- 路径默认只显示最后一级目录名，避免把本地完整路径直接暴露在页面中

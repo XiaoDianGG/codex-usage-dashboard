@@ -5,6 +5,8 @@ data/config.json
 data/usage-cache.json
 data/usage-history.sqlite
 
+backups/
+
 dashboard-shot*.png
 
 .DS_Store

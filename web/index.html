@@ -8,68 +8,122 @@
   </head>
   <body>
     <main class="shell" id="appShell" data-loading="true">
-      <section class="hero-panel" aria-label="quota summary">
-        <div class="status-row">
-          <div>
-            <p class="eyebrow">Codex Usage</p>
-            <h1>用量看板</h1>
-          </div>
-          <div class="hero-actions">
-            <span id="refreshCountdown" class="refresh-countdown">--秒后更新</span>
-            <button id="settingsButton" class="action-button toolbar-button" type="button" title="打开设置">
-              <span aria-hidden="true">⚙</span>
-              <span>设置</span>
-            </button>
-            <button id="refreshButton" class="icon-button" type="button" title="立即刷新">
-              <span aria-hidden="true">↻</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="dual-ring" id="dualRing">
-          <button id="secondaryRingHit" class="ring-hit ring-hit-secondary" type="button" aria-label="查看 7 天额度详情"></button>
-          <button id="primaryRingHit" class="ring-hit ring-hit-primary" type="button" aria-label="查看 5 小时额度详情"></button>
-          <div class="ring-outer">
-            <div class="ring-inner">
-              <div class="ring-core">
-                <div class="secondary-percent" id="secondaryPercent">--%</div>
-                <div class="primary-percent" id="primaryPercent">--%</div>
+      <section class="top-grid" id="topGrid">
+        <section class="hero-panel" aria-label="quota summary">
+          <div class="status-row">
+            <div>
+              <p class="eyebrow">Codex Usage</p>
+              <h1>用量看板</h1>
+            </div>
+            <div class="hero-actions">
+              <span id="refreshCountdown" class="refresh-countdown">--秒后更新</span>
+              <div class="toolbar-menu">
+                <button id="exportButton" class="action-button toolbar-button" type="button" title="导出数据">
+                  <span aria-hidden="true">⇩</span>
+                  <span>导出</span>
+                </button>
+                <div id="exportMenu" class="toolbar-menu-popover" hidden>
+                  <button id="exportCurrentButton" class="toolbar-menu-item" type="button">导出当前快照（JSON）</button>
+                  <button id="exportCurrentViewButton" class="toolbar-menu-item" type="button">导出当前视图（JSON）</button>
+                  <button id="exportModelsButton" class="toolbar-menu-item" type="button">导出模型分布（JSON）</button>
+                  <button id="exportProjectsButton" class="toolbar-menu-item" type="button">导出项目分布（JSON）</button>
+                  <button id="exportHistoryButton" class="toolbar-menu-item" type="button">导出历史归档（CSV）</button>
+                  <button id="exportHistoryRangeButton" class="toolbar-menu-item" type="button">导出指定范围历史（CSV）</button>
+                  <button id="exportArchiveSummaryButton" class="toolbar-menu-item" type="button">导出归档摘要（JSON）</button>
+                  <button id="exportHistoryJsonButton" class="toolbar-menu-item" type="button">导出历史明细（JSON）</button>
+                  <button id="exportHistoryRangeJsonButton" class="toolbar-menu-item" type="button">导出指定范围历史（JSON）</button>
+                </div>
               </div>
+              <button id="settingsButton" class="action-button toolbar-button" type="button" title="打开设置">
+                <span aria-hidden="true">⚙</span>
+                <span>设置</span>
+              </button>
+              <button id="refreshButton" class="action-button primary toolbar-button" type="button" title="立即更新">
+                <span aria-hidden="true">↻</span>
+                <span>立即更新</span>
+              </button>
             </div>
           </div>
-          <div id="ringTooltip" class="ring-tooltip" hidden>
-            <p id="ringTooltipTitle">--</p>
-            <strong id="ringTooltipUsage">--</strong>
-            <small id="ringTooltipRemaining">--</small>
-            <small id="ringTooltipReset">--</small>
+
+          <div class="dual-ring" id="dualRing">
+            <button id="secondaryRingHit" class="ring-hit ring-hit-secondary" type="button" aria-label="查看 7 天额度详情"></button>
+            <button id="primaryRingHit" class="ring-hit ring-hit-primary" type="button" aria-label="查看 5 小时额度详情"></button>
+            <div class="ring-outer">
+              <div class="ring-inner">
+                <div class="ring-core">
+                  <div class="secondary-percent" id="secondaryPercent">--%</div>
+                  <div class="primary-percent" id="primaryPercent">--%</div>
+                </div>
+              </div>
+            </div>
+            <div id="ringTooltip" class="ring-tooltip" hidden>
+              <p id="ringTooltipTitle">--</p>
+              <strong id="ringTooltipUsage">--</strong>
+              <small id="ringTooltipRemaining">--</small>
+              <small id="ringTooltipReset">--</small>
+            </div>
           </div>
-        </div>
 
-        <div class="quota-times">
-          <strong id="primaryTime">--</strong>
-          <strong id="secondaryTime">--</strong>
-        </div>
-      </section>
+          <div class="quota-times">
+            <div class="quota-window quota-window-primary">
+              <strong id="primaryTime">--</strong>
+              <small id="primaryRisk">--</small>
+            </div>
+            <div class="quota-window quota-window-secondary">
+              <strong id="secondaryTime">--</strong>
+              <small id="secondaryRisk">--</small>
+            </div>
+          </div>
+        </section>
 
-      <section class="summary-grid" aria-label="quota cards">
-        <article class="metric-card">
-          <span class="card-dot cyan"></span>
-          <p>5 小时余额</p>
-          <strong id="primaryRemaining">--%</strong>
-          <small id="primaryUsed">已用 --%</small>
-        </article>
-        <article class="metric-card">
-          <span class="card-dot lime"></span>
-          <p>7 天余额</p>
-          <strong id="secondaryRemaining">--%</strong>
-          <small id="secondaryUsed">已用 --%</small>
-        </article>
-        <article class="metric-card">
-          <span class="card-dot pale"></span>
-          <p>今日 Token（北京时间）</p>
-          <strong id="todayToken">--</strong>
-          <small id="monthInline">本月 --</small>
-        </article>
+        <section class="panel limit-panel" id="limitPanel" aria-label="rate limit status">
+          <div class="panel-head">
+            <div class="panel-head-main">
+              <h2>限制状态</h2>
+              <small class="panel-source" id="quotaSource">--</small>
+            </div>
+            <span id="quotaUpdated">--</span>
+          </div>
+          <div class="limit-grid">
+            <article class="limit-card">
+              <p>当前套餐</p>
+              <strong id="planTypeValue">--</strong>
+              <small id="planTypeMeta">--</small>
+            </article>
+            <article class="limit-card">
+              <p>Credits</p>
+              <strong id="creditsValue">--</strong>
+              <small id="creditsMeta">--</small>
+            </article>
+            <article class="limit-card">
+              <p>Spend Control</p>
+              <strong id="spendControlValue">--</strong>
+              <small id="spendControlMeta">--</small>
+            </article>
+            <article class="limit-card">
+              <p>限制状态</p>
+              <strong id="rateLimitStateValue">--</strong>
+              <small id="rateLimitStateMeta">--</small>
+            </article>
+            <article class="limit-card">
+              <p>账户上下文</p>
+              <strong id="accountContextValue">--</strong>
+              <small id="accountContextMeta">--</small>
+            </article>
+            <article class="limit-card">
+              <p>附加额度</p>
+              <strong id="additionalLimitsValue">--</strong>
+              <small id="additionalLimitsMeta">--</small>
+              <div class="limit-detail-list" id="additionalLimitsList"></div>
+            </article>
+            <article class="limit-card limit-card-wide limit-card-monthly">
+              <p>月度额度</p>
+              <strong id="monthlyLimitTotal">--</strong>
+              <small id="monthlyLimitExact">--</small>
+              <small id="monthlyLimitMeta">--</small>
+            </article>
+          </div>
+        </section>
       </section>
 
       <section class="panel" id="tokenPanel">
@@ -81,32 +135,33 @@
           <span id="sampleCount">样本 --</span>
         </div>
         <div class="token-grid">
-          <article>
-            <p>今日</p>
+          <article class="token-card token-card-beijing">
+            <p>今日 Token（北京时间）</p>
             <strong id="todayTotal">--</strong>
             <small id="todayExact">--</small>
           </article>
-          <article>
+          <article class="token-card token-card-week">
             <p>近 7 天</p>
             <strong id="weekTotal">--</strong>
             <small id="weekExact">--</small>
           </article>
-          <article>
+          <article class="token-card token-card-month">
             <p>本月</p>
             <strong id="monthTotal">--</strong>
             <small id="monthExact">--</small>
           </article>
-          <article>
+          <article class="token-card token-card-alltime">
             <p>历史总消耗</p>
             <strong id="allTimeTotal">--</strong>
             <small id="allTimeExact">--</small>
           </article>
-          <article>
-            <p>上月</p>
-            <strong id="previousMonthTotal">--</strong>
-            <small id="previousMonthExact">--</small>
+          <article class="token-card token-card-coverage">
+            <p>最近 7 天覆盖率</p>
+            <strong id="tokenCoverageValue">--</strong>
+            <small id="tokenCoverageExact">--</small>
+            <small id="tokenCoverageMeta">--</small>
           </article>
-          <article class="split-metric">
+          <article class="token-card split-metric">
             <p>累计构成</p>
             <div class="split-metric-grid">
               <div class="split-metric-item">
@@ -144,6 +199,69 @@
         </div>
       </section>
 
+      <section class="panel cache-panel" id="cachePanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>缓存效率</h2>
+            <small class="panel-source" id="cacheSource">--</small>
+          </div>
+          <span id="cacheMirror">本月 --</span>
+        </div>
+        <div class="cache-grid">
+          <article class="cache-card">
+            <p>近 7 天命中率</p>
+            <strong id="cacheWeekRate">--</strong>
+            <small id="cacheWeekMeta">--</small>
+          </article>
+          <article class="cache-card">
+            <p>本月命中率</p>
+            <strong id="cacheMonthRate">--</strong>
+            <small id="cacheMonthMeta">--</small>
+          </article>
+          <article class="cache-card">
+            <p>累计缓存节省</p>
+            <strong id="cacheSavedTotal">--</strong>
+            <small id="cacheSavedMeta">--</small>
+          </article>
+        </div>
+        <div class="cache-composition">
+          <div class="cache-composition-bar" id="cacheCompositionBar">
+            <span class="cache-segment cache-segment-fresh" id="cacheFreshSegment"></span>
+            <span class="cache-segment cache-segment-cached" id="cacheCachedSegment"></span>
+            <span class="cache-segment cache-segment-output" id="cacheOutputSegment"></span>
+          </div>
+          <div class="cache-legend">
+            <div class="cache-legend-row">
+              <span class="cache-legend-main"><span class="cache-dot cache-dot-fresh"></span><span>非缓存输入</span></span>
+              <strong id="cacheFreshValue">--</strong>
+            </div>
+            <div class="cache-legend-row">
+              <span class="cache-legend-main"><span class="cache-dot cache-dot-cached"></span><span>缓存输入</span></span>
+              <strong id="cacheCachedValue">--</strong>
+            </div>
+            <div class="cache-legend-row">
+              <span class="cache-legend-main"><span class="cache-dot cache-dot-output"></span><span>输出</span></span>
+              <strong id="cacheOutputValue">--</strong>
+            </div>
+          </div>
+        </div>
+        <div class="cache-detail-grid">
+          <article class="cache-detail-card">
+            <p>近 7 天变化</p>
+            <strong id="cacheDeltaValue">--</strong>
+            <small id="cacheDeltaMeta">--</small>
+          </article>
+          <article class="cache-detail-card">
+            <p>缓存最高模型</p>
+            <div class="cache-rank-list" id="cacheModelRanks"></div>
+          </article>
+          <article class="cache-detail-card">
+            <p>缓存最高项目</p>
+            <div class="cache-rank-list" id="cacheProjectRanks"></div>
+          </article>
+        </div>
+      </section>
+
       <section class="panel" id="trendPanel">
         <div class="panel-head trend-head">
           <div class="panel-head-main">
@@ -151,6 +269,10 @@
             <small class="panel-source" id="trendSource">--</small>
           </div>
           <div class="trend-toolbar">
+            <div class="trend-scope-status">
+              <span class="trend-scope-label" id="trendScopeLabel">总览趋势</span>
+              <button id="trendScopeReset" class="trend-scope-reset" type="button" hidden>返回总览</button>
+            </div>
             <div class="segmented" aria-label="趋势时间粒度">
               <button id="trendGranularityDay" class="segmented-button" type="button" data-granularity="day" aria-pressed="true">日</button>
               <button id="trendGranularityWeek" class="segmented-button" type="button" data-granularity="week" aria-pressed="false">周</button>
@@ -169,6 +291,316 @@
             <small id="chartTooltipCached" class="tooltip-cached">缓存 --</small>
           </div>
         </div>
+      </section>
+
+      <section class="panel model-panel" id="modelPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>模型使用分布</h2>
+            <small class="panel-source" id="modelSource">--</small>
+          </div>
+          <span id="modelMirror">本月 --</span>
+        </div>
+        <div class="model-table" id="modelTable"></div>
+      </section>
+
+      <section class="panel project-panel" id="projectPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>项目使用分布</h2>
+            <small class="panel-source" id="projectSource">--</small>
+          </div>
+          <span id="projectMirror">本月 --</span>
+        </div>
+        <div class="project-table" id="projectTable"></div>
+      </section>
+
+      <section class="panel heatmap-panel" id="heatmapPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>Token 活动热力图</h2>
+            <small class="panel-source" id="heatmapSource">--</small>
+          </div>
+          <span id="heatmapMirror">活跃 -- / -- 天</span>
+        </div>
+        <div class="heatmap-summary">
+          <article class="heatmap-card">
+            <p>活跃天数</p>
+            <strong id="heatmapActiveDays">--</strong>
+            <small id="heatmapActiveMeta">--</small>
+          </article>
+          <article class="heatmap-card">
+            <p>单日峰值</p>
+            <strong id="heatmapPeakDay">--</strong>
+            <small id="heatmapPeakMeta">--</small>
+          </article>
+          <article class="heatmap-card">
+            <p>覆盖区间</p>
+            <strong id="heatmapRange">--</strong>
+            <small id="heatmapRangeMeta">--</small>
+          </article>
+        </div>
+        <div class="heatmap-body">
+          <div class="heatmap-weekdays">
+            <span>一</span>
+            <span>二</span>
+            <span>三</span>
+            <span>四</span>
+            <span>五</span>
+            <span>六</span>
+            <span>日</span>
+          </div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+      </section>
+
+      <section class="panel activity-panel" id="activityPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>活跃时段分布</h2>
+            <small class="panel-source" id="activitySource">--</small>
+          </div>
+          <span id="activityMirror">本月北京时间</span>
+        </div>
+        <div class="coverage-grid">
+          <article class="coverage-card">
+            <p>峰值小时</p>
+            <strong id="activityPeakHourValue">--</strong>
+            <small id="activityPeakHourMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>峰值星期</p>
+            <strong id="activityPeakWeekdayValue">--</strong>
+            <small id="activityPeakWeekdayMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>夜间占比</p>
+            <strong id="activityNightShareValue">--</strong>
+            <small id="activityNightShareMeta">--</small>
+          </article>
+        </div>
+        <div class="activity-layout">
+          <section class="activity-group">
+            <div class="activity-group-head">
+              <strong>按小时</strong>
+              <small id="activityHourMeta">--</small>
+            </div>
+            <div class="activity-rows" id="activityHours"></div>
+          </section>
+          <section class="activity-group">
+            <div class="activity-group-head">
+              <strong>按星期</strong>
+              <small id="activityWeekdayMeta">--</small>
+            </div>
+            <div class="activity-rows" id="activityWeekdays"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel tool-panel" id="toolPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>工具调用分布</h2>
+            <small class="panel-source" id="toolSource">--</small>
+          </div>
+          <span id="toolMirror">本月调用 --</span>
+        </div>
+        <div class="cache-grid">
+          <article class="cache-card">
+            <p>本月调用次数</p>
+            <strong id="toolTotalCalls">--</strong>
+            <small id="toolTotalMeta">--</small>
+          </article>
+          <article class="cache-card">
+            <p>活跃会话</p>
+            <strong id="toolSessionCount">--</strong>
+            <small id="toolSessionMeta">--</small>
+          </article>
+          <article class="cache-card">
+            <p>最高频工具</p>
+            <strong id="toolTopName">--</strong>
+            <small id="toolTopMeta">--</small>
+          </article>
+        </div>
+        <div class="tool-table" id="toolTable"></div>
+        <div class="cache-detail-grid tool-detail-grid">
+          <article class="cache-detail-card">
+            <p>近 7 天调用</p>
+            <strong id="toolRecentValue">--</strong>
+            <small id="toolRecentMeta">--</small>
+          </article>
+          <article class="cache-detail-card">
+            <p>峰值日</p>
+            <strong id="toolPeakValue">--</strong>
+            <small id="toolPeakMeta">--</small>
+          </article>
+        </div>
+        <div class="activity-list tool-trend-list" id="toolTrendRows"></div>
+      </section>
+
+      <section class="panel reconciliation-panel" id="reconciliationPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>官方 / 本地差值</h2>
+            <small class="panel-source" id="reconciliationSource">--</small>
+          </div>
+          <span id="reconciliationMirror">累计 --</span>
+        </div>
+        <div class="reconciliation-grid">
+          <article class="reconciliation-card">
+            <p>官方累计</p>
+            <strong id="officialAllTimeValue">--</strong>
+            <small id="officialAllTimeMeta">--</small>
+          </article>
+          <article class="reconciliation-card">
+            <p>本地累计</p>
+            <strong id="localAllTimeValue">--</strong>
+            <small id="localAllTimeMeta">--</small>
+          </article>
+          <article class="reconciliation-card">
+            <p>累计差值</p>
+            <strong id="deltaAllTimeValue">--</strong>
+            <small id="deltaAllTimeMeta">--</small>
+          </article>
+          <article class="reconciliation-card">
+            <p>覆盖率</p>
+            <strong id="coverageRatioValue">--</strong>
+            <small id="coverageRatioMeta">--</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel archive-panel" id="archivePanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>归档与清理</h2>
+            <small class="panel-source" id="archiveSource">--</small>
+          </div>
+          <span id="archiveMirror">快照 --</span>
+        </div>
+        <div class="reconciliation-grid archive-grid">
+          <article class="reconciliation-card">
+            <p>归档快照</p>
+            <strong id="archiveCountValue">--</strong>
+            <small id="archiveCountMeta">--</small>
+          </article>
+          <article class="reconciliation-card">
+            <p>最早快照</p>
+            <strong id="archiveOldestValue">--</strong>
+            <small id="archiveOldestMeta">--</small>
+          </article>
+          <article class="reconciliation-card">
+            <p>归档大小</p>
+            <strong id="archiveSizeValue">--</strong>
+            <small id="archiveSizeMeta">--</small>
+          </article>
+          <article class="reconciliation-card">
+            <p>官方快照</p>
+            <strong id="archiveOfficialValue">--</strong>
+            <small id="archiveOfficialMeta">--</small>
+          </article>
+          <article class="reconciliation-card">
+            <p>归档健康</p>
+            <strong id="archiveHealthValue">--</strong>
+            <small id="archiveHealthMeta">--</small>
+          </article>
+        </div>
+        <div class="archive-actions">
+          <button id="archivePruneButton" class="action-button secondary" type="button">按保留策略清理</button>
+          <button id="archiveVacuumButton" class="action-button secondary" type="button">压缩归档</button>
+          <button id="archiveResetButton" class="action-button danger" type="button">清空归档</button>
+          <small id="archivePruneMeta">--</small>
+        </div>
+      </section>
+
+      <section class="panel coverage-panel" id="coveragePanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>最近 7 天覆盖率</h2>
+            <small class="panel-source" id="coverageSource">--</small>
+          </div>
+          <span id="coverageMirror">覆盖率 --</span>
+        </div>
+        <div class="coverage-grid">
+          <article class="coverage-card">
+            <p>最近 7 天对齐度</p>
+            <strong id="coverageAverageValue">--</strong>
+            <small id="coverageAverageMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>最佳日</p>
+            <strong id="coverageBestValue">--</strong>
+            <small id="coverageBestMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>偏差最大日</p>
+            <strong id="coverageWorstValue">--</strong>
+            <small id="coverageWorstMeta">--</small>
+          </article>
+        </div>
+        <div class="coverage-alerts" id="coverageAlerts"></div>
+        <div class="coverage-table" id="coverageTable"></div>
+      </section>
+
+      <section class="panel volatility-panel" id="volatilityPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>近 7 天异常波动</h2>
+            <small class="panel-source" id="volatilitySource">--</small>
+          </div>
+          <span id="volatilityMirror">均值 --</span>
+        </div>
+        <div class="coverage-grid">
+          <article class="coverage-card">
+            <p>最近 7 天均值</p>
+            <strong id="volatilityAverageValue">--</strong>
+            <small id="volatilityAverageMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>峰值日</p>
+            <strong id="volatilityPeakValue">--</strong>
+            <small id="volatilityPeakMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>低谷日</p>
+            <strong id="volatilityQuietValue">--</strong>
+            <small id="volatilityQuietMeta">--</small>
+          </article>
+        </div>
+        <div class="coverage-alerts" id="volatilityAlerts"></div>
+      </section>
+
+      <section class="panel session-stats-panel" id="sessionStatsPanel">
+        <div class="panel-head">
+          <div class="panel-head-main">
+            <h2>本月会话统计</h2>
+            <small class="panel-source" id="sessionStatsSource">--</small>
+          </div>
+          <span id="sessionStatsMirror">会话 --</span>
+        </div>
+        <div class="coverage-grid">
+          <article class="coverage-card">
+            <p>活跃会话数</p>
+            <strong id="sessionStatsCountValue">--</strong>
+            <small id="sessionStatsCountMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>平均单会话</p>
+            <strong id="sessionStatsAverageValue">--</strong>
+            <small id="sessionStatsAverageMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>中位单会话</p>
+            <strong id="sessionStatsMedianValue">--</strong>
+            <small id="sessionStatsMedianMeta">--</small>
+          </article>
+          <article class="coverage-card">
+            <p>最长会话跨度</p>
+            <strong id="sessionStatsLongestValue">--</strong>
+            <small id="sessionStatsLongestMeta">--</small>
+          </article>
+        </div>
+        <div class="coverage-alerts" id="sessionStatsAlerts"></div>
       </section>
 
       <section class="panel" id="sessionsPanel">
@@ -205,7 +637,7 @@
                   <span>启用官方 Profile 总量校对</span>
                 </label>
               </div>
-              <small>开启后会使用本机 Codex 登录态请求官方 Profile 总量；关闭后只使用本地数据和本地归档。</small>
+              <small>开启后会使用官方总量、额度和月度限制；关闭后只使用本地数据和本地归档。</small>
             </label>
 
             <label class="settings-field">

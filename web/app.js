@@ -1,20 +1,41 @@
 "use strict";
 
 const ids = [
-  "dualRing",
   "appShell",
+  "topGrid",
+  "dualRing",
   "primaryPercent",
   "secondaryPercent",
   "primaryTime",
   "secondaryTime",
-  "primaryRemaining",
-  "secondaryRemaining",
-  "primaryUsed",
-  "secondaryUsed",
-  "todayToken",
-  "monthInline",
-  "sampleCount",
+  "primaryRisk",
+  "secondaryRisk",
+  "primaryRingHit",
+  "secondaryRingHit",
+  "ringTooltip",
+  "ringTooltipTitle",
+  "ringTooltipUsage",
+  "ringTooltipRemaining",
+  "ringTooltipReset",
+  "limitPanel",
+  "quotaSource",
+  "quotaUpdated",
+  "planTypeValue",
+  "planTypeMeta",
+  "creditsValue",
+  "creditsMeta",
+  "spendControlValue",
+  "spendControlMeta",
+  "rateLimitStateValue",
+  "rateLimitStateMeta",
+  "accountContextValue",
+  "accountContextMeta",
+  "additionalLimitsValue",
+  "additionalLimitsMeta",
+  "additionalLimitsList",
+  "tokenPanel",
   "tokenSource",
+  "sampleCount",
   "todayTotal",
   "todayExact",
   "weekTotal",
@@ -23,18 +44,152 @@ const ids = [
   "monthExact",
   "allTimeTotal",
   "allTimeExact",
-  "previousMonthTotal",
-  "previousMonthExact",
+  "monthlyLimitTotal",
+  "monthlyLimitExact",
+  "monthlyLimitMeta",
+  "tokenCoverageValue",
+  "tokenCoverageExact",
+  "tokenCoverageMeta",
   "dialogTotal",
   "cachedTotal",
   "breakdownExact",
+  "distributionPanel",
   "monthMirror",
   "donutTotal",
   "donutChart",
   "categoryTable",
   "distributionSource",
+  "cachePanel",
+  "cacheSource",
+  "cacheMirror",
+  "cacheWeekRate",
+  "cacheWeekMeta",
+  "cacheMonthRate",
+  "cacheMonthMeta",
+  "cacheSavedTotal",
+  "cacheSavedMeta",
+  "cacheCompositionBar",
+  "cacheFreshSegment",
+  "cacheCachedSegment",
+  "cacheOutputSegment",
+  "cacheFreshValue",
+  "cacheCachedValue",
+  "cacheOutputValue",
+  "cacheDeltaValue",
+  "cacheDeltaMeta",
+  "cacheModelRanks",
+  "cacheProjectRanks",
+  "modelPanel",
+  "modelSource",
+  "modelMirror",
+  "modelTable",
+  "projectPanel",
+  "projectSource",
+  "projectMirror",
+  "projectTable",
+  "toolPanel",
+  "toolSource",
+  "toolMirror",
+  "toolTotalCalls",
+  "toolTotalMeta",
+  "toolSessionCount",
+  "toolSessionMeta",
+  "toolTopName",
+  "toolTopMeta",
+  "toolTable",
+  "toolRecentValue",
+  "toolRecentMeta",
+  "toolPeakValue",
+  "toolPeakMeta",
+  "toolTrendRows",
+  "reconciliationPanel",
+  "reconciliationSource",
+  "reconciliationMirror",
+  "archivePanel",
+  "archiveSource",
+  "archiveMirror",
+  "archiveCountValue",
+  "archiveCountMeta",
+  "archiveOldestValue",
+  "archiveOldestMeta",
+  "archiveSizeValue",
+  "archiveSizeMeta",
+  "archiveOfficialValue",
+  "archiveOfficialMeta",
+  "archiveHealthValue",
+  "archiveHealthMeta",
+  "archivePruneButton",
+  "archiveVacuumButton",
+  "archiveResetButton",
+  "archivePruneMeta",
+  "coveragePanel",
+  "coverageSource",
+  "coverageMirror",
+  "coverageAverageValue",
+  "coverageAverageMeta",
+  "coverageBestValue",
+  "coverageBestMeta",
+  "coverageWorstValue",
+  "coverageWorstMeta",
+  "coverageAlerts",
+  "coverageTable",
+  "volatilityPanel",
+  "volatilitySource",
+  "volatilityMirror",
+  "volatilityAverageValue",
+  "volatilityAverageMeta",
+  "volatilityPeakValue",
+  "volatilityPeakMeta",
+  "volatilityQuietValue",
+  "volatilityQuietMeta",
+  "volatilityAlerts",
+  "sessionStatsPanel",
+  "sessionStatsSource",
+  "sessionStatsMirror",
+  "sessionStatsCountValue",
+  "sessionStatsCountMeta",
+  "sessionStatsAverageValue",
+  "sessionStatsAverageMeta",
+  "sessionStatsMedianValue",
+  "sessionStatsMedianMeta",
+  "sessionStatsLongestValue",
+  "sessionStatsLongestMeta",
+  "sessionStatsAlerts",
+  "activityPanel",
+  "activitySource",
+  "activityMirror",
+  "activityPeakHourValue",
+  "activityPeakHourMeta",
+  "activityPeakWeekdayValue",
+  "activityPeakWeekdayMeta",
+  "activityNightShareValue",
+  "activityNightShareMeta",
+  "activityHourMeta",
+  "activityWeekdayMeta",
+  "activityHours",
+  "activityWeekdays",
+  "officialAllTimeValue",
+  "officialAllTimeMeta",
+  "localAllTimeValue",
+  "localAllTimeMeta",
+  "deltaAllTimeValue",
+  "deltaAllTimeMeta",
+  "coverageRatioValue",
+  "coverageRatioMeta",
+  "heatmapPanel",
+  "heatmapSource",
+  "heatmapMirror",
+  "heatmapActiveDays",
+  "heatmapActiveMeta",
+  "heatmapPeakDay",
+  "heatmapPeakMeta",
+  "heatmapRange",
+  "heatmapRangeMeta",
+  "heatmapGrid",
   "trendPanel",
   "trendSource",
+  "trendScopeLabel",
+  "trendScopeReset",
   "trendChartWrap",
   "trendChart",
   "chartTooltip",
@@ -47,9 +202,21 @@ const ids = [
   "trendGranularityWeek",
   "trendGranularityMonth",
   "trendGranularityYear",
+  "sessionsPanel",
   "sessionList",
   "lastUpdated",
   "refreshCountdown",
+  "exportButton",
+  "exportMenu",
+  "exportCurrentButton",
+  "exportCurrentViewButton",
+  "exportModelsButton",
+  "exportProjectsButton",
+  "exportHistoryButton",
+  "exportHistoryRangeButton",
+  "exportArchiveSummaryButton",
+  "exportHistoryJsonButton",
+  "exportHistoryRangeJsonButton",
   "refreshButton",
   "settingsButton",
   "settingsModal",
@@ -75,35 +242,84 @@ let latestPayload = null;
 let activeRefreshPromise = null;
 let pendingRefreshRequested = false;
 let pendingRefreshForceCollect = false;
+let requiresInitialization = false;
 let ringTooltipModel = null;
 let ringTooltipBound = false;
-let requiresInitialization = false;
+let exportMenuOpen = false;
+let toolScopeId = null;
 let trendState = {
-  granularity: "day"
+  granularity: "day",
+  scopeType: "all",
+  scopeId: null
 };
 
 function formatInteger(value) {
   return Math.round(Number(value) || 0).toLocaleString("en-US");
 }
 
-function formatToken(value) {
+function trimNumber(value) {
   const num = Number(value) || 0;
+  if (num >= 10) {
+    return num.toFixed(1).replace(/\.0$/, "");
+  }
+  return num.toFixed(2).replace(/0$/, "").replace(/\.0$/, "");
+}
+
+function formatToken(value) {
+  const num = Math.max(0, Number(value) || 0);
   if (num >= 100000000) {
-    const yi = num / 100000000;
-    return `${trimNumber(yi)}亿`;
+    return `${trimNumber(num / 100000000)}亿`;
   }
   if (num >= 10000) {
-    const wan = num / 10000;
-    return `${trimNumber(wan)}万`;
+    return `${trimNumber(num / 10000)}万`;
   }
   return formatInteger(num);
 }
 
-function trimNumber(value) {
-  if (value >= 10) {
-    return value.toFixed(1).replace(/\.0$/, "");
+function formatBytes(value) {
+  const num = Math.max(0, Number(value) || 0);
+  if (num >= 1024 * 1024 * 1024) {
+    return `${trimNumber(num / (1024 * 1024 * 1024))} GB`;
   }
-  return value.toFixed(2).replace(/0$/, "").replace(/\.0$/, "");
+  if (num >= 1024 * 1024) {
+    return `${trimNumber(num / (1024 * 1024))} MB`;
+  }
+  if (num >= 1024) {
+    return `${trimNumber(num / 1024)} KB`;
+  }
+  return `${formatInteger(num)} B`;
+}
+
+function formatAgeMs(value) {
+  if (!Number.isFinite(Number(value))) {
+    return "--";
+  }
+  const ms = Math.max(0, Number(value) || 0);
+  const minutes = Math.round(ms / 60000);
+  if (minutes < 60) {
+    return `${minutes} 分钟前`;
+  }
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) {
+    return `${hours} 小时前`;
+  }
+  const days = Math.floor(hours / 24);
+  return `${days} 天前`;
+}
+
+function truncateLabel(value, limit = 24) {
+  const text = String(value || "").trim();
+  if (!text) {
+    return "--";
+  }
+  return text.length > limit ? `${text.slice(0, Math.max(1, limit - 1))}…` : text;
+}
+
+function percent(value) {
+  if (value == null || !Number.isFinite(Number(value))) {
+    return "--";
+  }
+  return `${Math.round(Number(value))}%`;
 }
 
 function formatDuration(seconds) {
@@ -120,43 +336,151 @@ function formatDuration(seconds) {
   return `${minutes}分钟`;
 }
 
-function percent(value) {
-  return `${Math.round(Number(value) || 0)}%`;
+function exactDuration(seconds) {
+  const total = Math.max(0, Number(seconds) || 0);
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  if (days > 0) {
+    return `${days}天${hours}小时后重置`;
+  }
+  if (hours > 0) {
+    return `${hours}小时${minutes}分钟后重置`;
+  }
+  return `${minutes}分钟后重置`;
+}
+
+function plainDuration(seconds) {
+  const total = Math.max(0, Number(seconds) || 0);
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  if (days > 0) {
+    return `${days}天${hours}小时`;
+  }
+  if (hours > 0) {
+    return `${hours}小时${minutes}分钟`;
+  }
+  return `${minutes}分钟`;
 }
 
 function sourceLabel(source) {
   switch (source) {
     case "official":
       return "官方";
+    case "official_vs_local":
+      return "官方 / 本地";
+    case "scope_share":
+      return "本地范围";
     case "local_fallback":
       return "本地兜底";
     case "local_breakdown":
       return "本地拆分";
     case "archived_official":
       return "官方归档";
-    case "local_rate_limits":
-      return "本地额度";
-    case "available":
-      return "可用";
-    case "disabled":
-      return "已关闭";
     case "unavailable":
       return "不可用";
+    case "disabled":
+      return "已关闭";
     default:
       return source || "--";
   }
 }
 
-function trendSourceLabel(source) {
-  switch (source) {
-    case "official":
-      return "官方";
-    case "local_fallback":
-      return "本地兜底";
-    case "local_breakdown":
-      return "本地";
+function syncScopedRowState() {
+  document.querySelectorAll(".model-row[data-scope-id]").forEach((node) => {
+    const active = trendState.scopeType === "model" && trendState.scopeId === node.dataset.scopeId;
+    node.classList.toggle("is-active", active);
+    node.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  document.querySelectorAll(".project-row[data-scope-id]").forEach((node) => {
+    const active = trendState.scopeType === "project" && trendState.scopeId === node.dataset.scopeId;
+    node.classList.toggle("is-active", active);
+    node.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  document.querySelectorAll(".tool-row[data-tool-id]").forEach((node) => {
+    const active = toolScopeId && toolScopeId === node.dataset.toolId;
+    node.classList.toggle("is-active", active);
+    node.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  const hasScope = trendState.scopeType !== "all" && Boolean(trendState.scopeId);
+  el.trendScopeReset.hidden = !hasScope;
+}
+
+function trendScopeEntry(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const scopes = merged.trendScopes || {};
+  if (trendState.scopeType === "model") {
+    return scopes.models && trendState.scopeId ? scopes.models[trendState.scopeId] || null : null;
+  }
+  if (trendState.scopeType === "project") {
+    return scopes.projects && trendState.scopeId ? scopes.projects[trendState.scopeId] || null : null;
+  }
+  return null;
+}
+
+function toolScopeEntry(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const toolUsage = merged.toolUsage || {};
+  const scopes = toolUsage.scopes || {};
+  return toolScopeId ? scopes[toolScopeId] || null : null;
+}
+
+function currentTrendScopeLabel(data) {
+  const entry = trendScopeEntry(data);
+  if (!entry) {
+    return "总览趋势 · 点击模型或项目查看";
+  }
+  return `${trendScopeTypeLabel(trendState.scopeType)} · ${entry.label || trendState.scopeId}`;
+}
+
+function monthlyUnavailableCopy(monthly, data) {
+  const reason = monthly && monthly.reason ? String(monthly.reason) : "";
+  const accounts = data && data.official && data.official.accounts ? data.official.accounts : null;
+  const rows = accounts && Array.isArray(accounts.accounts) ? accounts.accounts : [];
+  const defaultRow = rows.find((row) => row && row.isDefault) || rows[0] || null;
+  const entitlement = defaultRow && defaultRow.entitlement ? defaultRow.entitlement : null;
+  const renewsAt = entitlement && entitlement.renews_at ? new Date(entitlement.renews_at) : null;
+  const defaultAccountMeta = defaultRow
+    ? [
+        defaultRow.structure || "--",
+        defaultRow.planType || "--",
+        defaultRow.accountUserRole || "--",
+        entitlement && entitlement.billing_currency ? String(entitlement.billing_currency) : null,
+        renewsAt && Number.isFinite(renewsAt.getTime()) ? `续费 ${String(renewsAt.getMonth() + 1).padStart(2, "0")}/${String(renewsAt.getDate()).padStart(2, "0")}` : null
+      ].filter(Boolean).join(" · ")
+    : null;
+  switch (reason) {
+    case "workspace_account_unavailable":
+      return {
+        exact: "仅有个人账号",
+        meta: defaultAccountMeta || "官方账户列表未返回可用的 workspace account"
+      };
+    case "workspace_account_challenge":
+      return {
+        exact: "工作区上下文受保护",
+        meta: "官方月度接口返回浏览器验证，当前本地 token 无法直接访问"
+      };
+    case "workspace_context_required":
+      return {
+        exact: "需要工作区账号",
+        meta: defaultAccountMeta || "当前登录态未暴露可用的 workspace account"
+      };
+    case "missing_account_id":
+      return {
+        exact: "缺少账号上下文",
+        meta: "无法解析月度额度所需的账号信息"
+      };
+    case "disabled":
+      return {
+        exact: "来源 已关闭",
+        meta: "已关闭官方月度额度"
+      };
     default:
-      return sourceLabel(source);
+      return {
+        exact: `来源 ${sourceLabel(monthly && monthly.source)}`,
+        meta: monthly && monthly.message ? monthly.message : "暂无官方月度额度"
+      };
   }
 }
 
@@ -202,96 +526,83 @@ function trendWindowLabel(granularity) {
   }
 }
 
+function trendScopeTypeLabel(scopeType) {
+  switch (scopeType) {
+    case "model":
+      return "模型";
+    case "project":
+      return "项目";
+    default:
+      return "总览";
+  }
+}
+
 function sliceTrendRows(rows, granularity) {
   return rows.slice(-trendWindowSize(granularity));
-}
-
-function trendStackValues(row) {
-  const total = Math.max(0, Number(row && row.totalTokens) || 0);
-  const cached = Math.max(0, Number(row && row.cachedTokens) || 0);
-  const input = Math.max(0, (Number(row && row.inputTokens) || 0) - cached);
-  const output = Math.max(0, Number(row && row.outputTokens) || 0);
-  const stackSum = input + cached + output;
-  if (!stackSum) {
-    return {
-      total,
-      input: 0,
-      cached: 0,
-      output: 0,
-      inputRatio: 0,
-      cachedRatio: 0,
-      outputRatio: 0
-    };
-  }
-  return {
-    total,
-    input,
-    cached,
-    output,
-    inputRatio: input / stackSum,
-    cachedRatio: cached / stackSum,
-    outputRatio: output / stackSum
-  };
-}
-
-function trendDisplayRatios(stack) {
-  const parts = [
-    { key: "input", value: stack.input },
-    { key: "cached", value: stack.cached },
-    { key: "output", value: stack.output }
-  ].filter((part) => part.value > 0);
-
-  if (!parts.length) {
-    return { hasBreakdown: false, input: 0, cached: 0, output: 0, total: 1 };
-  }
-
-  const weighted = parts.map((part) => ({
-    key: part.key,
-    weight: Math.pow(part.value, 0.42)
-  }));
-  const weightSum = weighted.reduce((sum, part) => sum + part.weight, 0) || 1;
-  const minVisibleRatio = parts.length === 1 ? 1 : 0.12;
-  const preliminary = weighted.map((part) => ({
-    key: part.key,
-    ratio: Math.max(minVisibleRatio, part.weight / weightSum)
-  }));
-  const ratioSum = preliminary.reduce((sum, part) => sum + part.ratio, 0) || 1;
-  const normalized = Object.fromEntries(
-    preliminary.map((part) => [part.key, part.ratio / ratioSum])
-  );
-
-  return {
-    hasBreakdown: true,
-    input: normalized.input || 0,
-    cached: normalized.cached || 0,
-    output: normalized.output || 0,
-    total: 0
-  };
-}
-
-function trendSourceSummary(data, granularity) {
-  const sourceRow = data.timeline && data.timeline.sources ? data.timeline.sources[granularity] : null;
-  const totalSource = sourceRow && sourceRow.total ? trendSourceLabel(sourceRow.total) : "--";
-  const breakdownSources = ["input", "output", "cached"]
-    .map((key) => sourceRow && sourceRow[key] ? sourceRow[key] : null)
-    .filter(Boolean);
-  const breakdownSource = breakdownSources.length ? trendSourceLabel(breakdownSources[0]) : "--";
-  return `${trendGranularityLabel(granularity)} · ${trendWindowLabel(granularity)} · 总量${totalSource} / 拆分${breakdownSource}`;
-}
-
-function getLocalMonthTotal(data) {
-  if (data && data.localTotals && data.localTotals.month) {
-    return Number(data.localTotals.month.total_tokens) || 0;
-  }
-  if (Array.isArray(data && data.categories)) {
-    return data.categories.reduce((sum, row) => sum + (Number(row && row.tokens) || 0), 0);
-  }
-  return 0;
 }
 
 function setText(node, value) {
   if (node) {
     node.textContent = value;
+  }
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function sessionDeepLink(sessionId) {
+  const id = String(sessionId || "").trim();
+  return id ? `codex://threads/${encodeURIComponent(id)}` : null;
+}
+
+function setLoading(loading) {
+  el.appShell.dataset.loading = loading ? "true" : "false";
+}
+
+function clearScheduledAnimations() {
+  while (scheduledTimers.length) {
+    window.clearTimeout(scheduledTimers.pop());
+  }
+}
+
+function renderRefreshCountdown() {
+  if (!nextRefreshAt) {
+    setText(el.refreshCountdown, "即将更新");
+    return;
+  }
+  const remainingMs = Math.max(0, nextRefreshAt - Date.now());
+  const remainingSeconds = Math.ceil(remainingMs / 1000);
+  setText(el.refreshCountdown, `${remainingSeconds}秒后更新`);
+}
+
+function scheduleNextRefreshCountdown(minutes = currentPollMinutes) {
+  currentPollMinutes = Math.max(1, Number(minutes) || 1);
+  nextRefreshAt = Date.now() + currentPollMinutes * 60 * 1000;
+  renderRefreshCountdown();
+}
+
+function setPollInterval(minutes, resetCountdown = true) {
+  const normalized = Math.max(1, Number(minutes) || 1);
+  currentPollMinutes = normalized;
+  if (pollTimer) {
+    window.clearInterval(pollTimer);
+  }
+  if (countdownTimer) {
+    window.clearInterval(countdownTimer);
+  }
+  pollTimer = window.setInterval(() => {
+    refreshData(false);
+  }, normalized * 60 * 1000);
+  countdownTimer = window.setInterval(renderRefreshCountdown, 1000);
+  if (resetCountdown) {
+    scheduleNextRefreshCountdown(normalized);
+  } else {
+    renderRefreshCountdown();
   }
 }
 
@@ -359,80 +670,78 @@ function animateNumber(node, target, formatter, options = {}) {
 
 function animateCountText(node, target, label) {
   return animateNumber(node, target, (value) => `${label} ${formatInteger(value)}`, {
-    duration: 880
+    duration: 860
   });
 }
 
 function animateRingSequence(primaryTarget, secondaryTarget) {
-  const minStart = 1;
   const outer = el.dualRing;
+  const minStart = 1;
 
   function write(primaryValue, secondaryValue) {
     outer.style.setProperty("--primary", String(primaryValue));
     outer.style.setProperty("--secondary", String(secondaryValue));
-    setText(el.primaryPercent, percent(primaryValue));
-    setText(el.secondaryPercent, percent(secondaryValue));
-    setText(el.primaryRemaining, percent(primaryValue));
-    setText(el.secondaryRemaining, percent(secondaryValue));
-    setText(el.primaryUsed, `已用 ${percent(100 - primaryValue)}`);
-    setText(el.secondaryUsed, `已用 ${percent(100 - secondaryValue)}`);
+    setText(el.primaryPercent, `${Math.round(primaryValue)}%`);
+    setText(el.secondaryPercent, `${Math.round(secondaryValue)}%`);
   }
 
-  const targets = [
-    { primary: minStart, secondary: minStart },
-    { primary: 100, secondary: 100 },
-    { primary: primaryTarget, secondary: secondaryTarget }
+  const phases = [
+    { fromPrimary: minStart, fromSecondary: minStart, toPrimary: 100, toSecondary: 100, duration: 820, easing: easeOutCubic },
+    { fromPrimary: 100, fromSecondary: 100, toPrimary: primaryTarget, toSecondary: secondaryTarget, duration: 620, easing: easeInOutCubic }
   ];
 
-  let phase = 0;
+  write(minStart, minStart);
 
   return new Promise((resolve) => {
-    function runPhase(fromPrimary, fromSecondary, toPrimary, toSecondary, duration, easing, done) {
+    function runPhase(index) {
+      if (index >= phases.length) {
+        resolve();
+        return;
+      }
+      const phase = phases[index];
       const started = performance.now();
       pulseNode(el.primaryPercent);
       pulseNode(el.secondaryPercent);
 
       function tick(now) {
-        const progress = Math.min(1, (now - started) / duration);
-        const eased = easing(progress);
-        const currentPrimary = fromPrimary + (toPrimary - fromPrimary) * eased;
-        const currentSecondary = fromSecondary + (toSecondary - fromSecondary) * eased;
+        const progress = Math.min(1, (now - started) / phase.duration);
+        const eased = phase.easing(progress);
+        const currentPrimary = phase.fromPrimary + (phase.toPrimary - phase.fromPrimary) * eased;
+        const currentSecondary = phase.fromSecondary + (phase.toSecondary - phase.fromSecondary) * eased;
         write(currentPrimary, currentSecondary);
         if (progress < 1) {
           requestAnimationFrame(tick);
         } else {
-          write(toPrimary, toSecondary);
-          done();
+          write(phase.toPrimary, phase.toSecondary);
+          runPhase(index + 1);
         }
       }
 
       requestAnimationFrame(tick);
     }
 
-    function next() {
-      phase += 1;
-      if (phase === 1) {
-        runPhase(targets[0].primary, targets[0].secondary, targets[1].primary, targets[1].secondary, 820, easeOutCubic, next);
-      } else if (phase === 2) {
-        runPhase(targets[1].primary, targets[1].secondary, targets[2].primary, targets[2].secondary, 620, easeInOutCubic, resolve);
-      }
-    }
-
-    write(minStart, minStart);
-    next();
+    runPhase(0);
   });
 }
 
 function runEntranceAnimation() {
   const plan = [
-    { key: "hero", delay: 0, nodes: [...document.querySelectorAll(".hero-panel")] },
-    { key: "summaryPrimary", delay: 90, nodes: [...document.querySelectorAll(".summary-grid .metric-card:nth-child(1)")] },
-    { key: "summarySecondary", delay: 150, nodes: [...document.querySelectorAll(".summary-grid .metric-card:nth-child(2)")] },
-    { key: "summaryToday", delay: 210, nodes: [...document.querySelectorAll(".summary-grid .metric-card:nth-child(3)")] },
-    { key: "tokenPanel", delay: 310, nodes: [...document.querySelectorAll("#tokenPanel")] },
-    { key: "distributionPanel", delay: 400, nodes: [...document.querySelectorAll("#distributionPanel")] },
-    { key: "trendPanel", delay: 480, nodes: [...document.querySelectorAll("#trendPanel")] },
-    { key: "sessionsPanel", delay: 570, nodes: [...document.querySelectorAll("#sessionsPanel")] }
+    { key: "topGrid", delay: 0, nodes: [...document.querySelectorAll("#topGrid > *")] },
+    { key: "tokenPanel", delay: 140, nodes: [...document.querySelectorAll("#tokenPanel")] },
+    { key: "distributionPanel", delay: 240, nodes: [...document.querySelectorAll("#distributionPanel")] },
+    { key: "cachePanel", delay: 320, nodes: [...document.querySelectorAll("#cachePanel")] },
+    { key: "modelPanel", delay: 400, nodes: [...document.querySelectorAll("#modelPanel")] },
+    { key: "projectPanel", delay: 480, nodes: [...document.querySelectorAll("#projectPanel")] },
+    { key: "toolPanel", delay: 560, nodes: [...document.querySelectorAll("#toolPanel")] },
+    { key: "reconciliationPanel", delay: 640, nodes: [...document.querySelectorAll("#reconciliationPanel")] },
+    { key: "archivePanel", delay: 720, nodes: [...document.querySelectorAll("#archivePanel")] },
+    { key: "coveragePanel", delay: 800, nodes: [...document.querySelectorAll("#coveragePanel")] },
+    { key: "volatilityPanel", delay: 880, nodes: [...document.querySelectorAll("#volatilityPanel")] },
+    { key: "sessionStatsPanel", delay: 960, nodes: [...document.querySelectorAll("#sessionStatsPanel")] },
+    { key: "activityPanel", delay: 1040, nodes: [...document.querySelectorAll("#activityPanel")] },
+    { key: "heatmapPanel", delay: 1120, nodes: [...document.querySelectorAll("#heatmapPanel")] },
+    { key: "trendPanel", delay: 1200, nodes: [...document.querySelectorAll("#trendPanel")] },
+    { key: "sessionsPanel", delay: 1290, nodes: [...document.querySelectorAll("#sessionsPanel")] }
   ];
 
   plan.forEach((entry) => {
@@ -444,77 +753,10 @@ function runEntranceAnimation() {
   });
 
   requestAnimationFrame(() => {
-    plan.forEach((entry) => {
-      entry.nodes.forEach((node) => node.classList.add("is-visible"));
-    });
+    plan.forEach((entry) => entry.nodes.forEach((node) => node.classList.add("is-visible")));
   });
 
   return Object.fromEntries(plan.map((entry) => [entry.key, entry.delay]));
-}
-
-function exactDuration(seconds) {
-  const total = Math.max(0, Number(seconds) || 0);
-  const days = Math.floor(total / 86400);
-  const hours = Math.floor((total % 86400) / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  if (days > 0) {
-    return `${days}天${hours}小时后重置`;
-  }
-  if (hours > 0) {
-    return `${hours}小时${minutes}分钟后重置`;
-  }
-  return `${minutes}分钟后重置`;
-}
-
-function setLoading(loading) {
-  el.appShell.dataset.loading = loading ? "true" : "false";
-}
-
-function clearScheduledAnimations() {
-  while (scheduledTimers.length) {
-    window.clearTimeout(scheduledTimers.pop());
-  }
-}
-
-function renderRefreshCountdown() {
-  if (!el.refreshCountdown) {
-    return;
-  }
-  if (!nextRefreshAt) {
-    setText(el.refreshCountdown, "即将更新");
-    return;
-  }
-  const remainingMs = Math.max(0, nextRefreshAt - Date.now());
-  const remainingSeconds = Math.ceil(remainingMs / 1000);
-  setText(el.refreshCountdown, `${remainingSeconds}秒后更新`);
-}
-
-function scheduleNextRefreshCountdown(minutes = currentPollMinutes) {
-  currentPollMinutes = Math.max(1, Number(minutes) || 1);
-  nextRefreshAt = Date.now() + currentPollMinutes * 60 * 1000;
-  renderRefreshCountdown();
-}
-
-function setPollInterval(minutes, resetCountdown = true) {
-  const normalized = Math.max(1, Number(minutes) || 1);
-  currentPollMinutes = normalized;
-  if (pollTimer) {
-    window.clearInterval(pollTimer);
-  }
-  if (countdownTimer) {
-    window.clearInterval(countdownTimer);
-  }
-  pollTimer = window.setInterval(() => {
-    refreshData(false);
-  }, normalized * 60 * 1000);
-  countdownTimer = window.setInterval(() => {
-    renderRefreshCountdown();
-  }, 1000);
-  if (resetCountdown) {
-    scheduleNextRefreshCountdown(normalized);
-  } else {
-    renderRefreshCountdown();
-  }
 }
 
 function scheduleAnimation(delay, fn) {
@@ -523,99 +765,432 @@ function scheduleAnimation(delay, fn) {
   return timer;
 }
 
+function quotaData(data) {
+  return data && data.merged ? data.merged.quota || {} : {};
+}
+
+function localMonthTotal(data) {
+  if (data && data.local && data.local.totals && data.local.totals.month) {
+    return Number(data.local.totals.month.total_tokens) || 0;
+  }
+  if (data && data.merged && Array.isArray(data.merged.categories)) {
+    return data.merged.categories.reduce((sum, row) => sum + (Number(row && row.tokens) || 0), 0);
+  }
+  return 0;
+}
+
+function statusFieldLabel(field) {
+  if (!field) {
+    return "--";
+  }
+  if (typeof field === "string") {
+    return field;
+  }
+  if (typeof field === "object" && field.label) {
+    return String(field.label);
+  }
+  return "--";
+}
+
+function additionalLimitsLabel(rows) {
+  if (!Array.isArray(rows) || !rows.length) {
+    return "--";
+  }
+  if (rows.length === 1) {
+    return rows[0].name || "1 项";
+  }
+  return `${rows.length} 项附加额度`;
+}
+
+function creditsMetaLabel(credits) {
+  const raw = credits && credits.raw ? credits.raw : null;
+  if (!raw) {
+    return "--";
+  }
+  if (raw.unlimited) {
+    return "无限制";
+  }
+  const parts = [];
+  if (raw.balance != null) {
+    parts.push(`余额 ${raw.balance}`);
+  }
+  const local = Array.isArray(raw.approx_local_messages) ? raw.approx_local_messages : [];
+  const cloud = Array.isArray(raw.approx_cloud_messages) ? raw.approx_cloud_messages : [];
+  if (local.length === 2) {
+    parts.push(`本地 ${local[0]}-${local[1]} 条`);
+  }
+  if (cloud.length === 2) {
+    parts.push(`云端 ${cloud[0]}-${cloud[1]} 条`);
+  }
+  return parts.length ? parts.join(" · ") : "暂无明细";
+}
+
+function quotaRateUnit(windowMinutes) {
+  const minutes = Math.max(0, Number(windowMinutes) || 0);
+  if (minutes >= 10080) {
+    return { label: "周", seconds: 7 * 24 * 60 * 60 };
+  }
+  if (minutes >= 1440) {
+    return { label: "天", seconds: 24 * 60 * 60 };
+  }
+  return { label: "小时", seconds: 60 * 60 };
+}
+
+function quotaBurnStats(windowData, usage) {
+  if (!windowData) {
+    return null;
+  }
+  const windowMinutes = Math.max(0, Number(windowData.windowMinutes) || 0);
+  const remainingSeconds = Math.max(0, Number(windowData.remainingSeconds) || 0);
+  const usedPercent = Math.max(0, Number(windowData.usedPercent) || 0);
+  const remainingPercent = Math.max(0, Number(windowData.remainingPercent) || 0);
+  const windowSeconds = windowMinutes > 0 ? windowMinutes * 60 : 0;
+  const elapsedSeconds = Math.max(0, windowSeconds - remainingSeconds);
+  if (windowSeconds <= 0 || elapsedSeconds <= 0 || usedPercent <= 0) {
+    return null;
+  }
+  const unit = quotaRateUnit(windowMinutes);
+  const percentPerSecond = usedPercent / elapsedSeconds;
+  const percentPerUnit = percentPerSecond * unit.seconds;
+  const tokens = usage ? Math.max(0, Number(usage.total_tokens) || 0) : 0;
+  const tokensPerUnit = tokens > 0 ? (tokens / elapsedSeconds) * unit.seconds : 0;
+  const etaToCapSeconds = percentPerSecond > 0 ? remainingPercent / percentPerSecond : 0;
+  return {
+    unitLabel: unit.label,
+    percentPerUnit,
+    tokensPerUnit,
+    etaToCapSeconds,
+    fillsWithinWindow: etaToCapSeconds > 0 && etaToCapSeconds <= remainingSeconds
+  };
+}
+
+function quotaBurnCompactLabel(windowLabel, windowData, usage) {
+  const stats = quotaBurnStats(windowData, usage);
+  if (!stats) {
+    return null;
+  }
+  if (stats.tokensPerUnit > 0) {
+    return `${windowLabel}约 ${formatToken(stats.tokensPerUnit)}/${stats.unitLabel}`;
+  }
+  return `${windowLabel}约 ${trimNumber(stats.percentPerUnit)}%/${stats.unitLabel}`;
+}
+
+function quotaBurnRiskLabel(windowLabel, windowData, usage) {
+  const stats = quotaBurnStats(windowData, usage);
+  if (!stats) {
+    return null;
+  }
+  return stats.fillsWithinWindow ? `${windowLabel}本窗预计打满` : `${windowLabel}本窗大概率打不满`;
+}
+
+function quotaRiskDescriptor(windowLabel, windowData, usage) {
+  const stats = quotaBurnStats(windowData, usage);
+  if (!windowData) {
+    return { label: `${windowLabel}数据不足`, tone: "neutral" };
+  }
+  if (!stats) {
+    const remaining = Math.max(0, Number(windowData.remainingPercent) || 0);
+    if (remaining <= 20) {
+      return { label: `${windowLabel}关注剩余额度`, tone: "warn" };
+    }
+    return { label: `${windowLabel}数据不足`, tone: "neutral" };
+  }
+  if (stats.fillsWithinWindow) {
+    return { label: `${windowLabel}预计打满`, tone: "danger" };
+  }
+  if (Math.max(0, Number(windowData.remainingPercent) || 0) <= 20) {
+    return { label: `${windowLabel}关注剩余额度`, tone: "warn" };
+  }
+  return { label: `${windowLabel}大概率打不满`, tone: "safe" };
+}
+
+function quotaBurnTooltipLabel(windowData, usage) {
+  const stats = quotaBurnStats(windowData, usage);
+  if (!stats) {
+    return null;
+  }
+  const speed = stats.tokensPerUnit > 0
+    ? `约 ${formatToken(stats.tokensPerUnit)}/${stats.unitLabel}`
+    : `约 ${trimNumber(stats.percentPerUnit)}%/${stats.unitLabel}`;
+  if (stats.fillsWithinWindow) {
+    return `${speed} · 本窗预计 ${plainDuration(stats.etaToCapSeconds)} 打满`;
+  }
+  return `${speed} · 本窗内大概率未打满`;
+}
+
+function accountContextSummary(data) {
+  const accounts = data && data.official && data.official.accounts ? data.official.accounts : null;
+  if (!accounts || !accounts.ok) {
+    return {
+      value: "--",
+      meta: accounts && accounts.message ? accounts.message : "官方账户列表不可用"
+    };
+  }
+  const rows = Array.isArray(accounts.accounts) ? accounts.accounts : [];
+  if (!rows.length) {
+    return {
+      value: "--",
+      meta: "官方账户列表为空"
+    };
+  }
+  const defaultRow = rows.find((row) => row.isDefault) || rows[0];
+  const structureLabel = defaultRow && defaultRow.structure === "personal" ? "personal" : "workspace";
+  const planLabel = defaultRow && defaultRow.planType ? defaultRow.planType : "--";
+  const roleLabel = defaultRow && defaultRow.accountUserRole ? defaultRow.accountUserRole : "--";
+  const entitlement = defaultRow && defaultRow.entitlement ? defaultRow.entitlement : null;
+  const renewsAt = entitlement && entitlement.renews_at ? new Date(entitlement.renews_at) : null;
+  const billingCurrency = entitlement && entitlement.billing_currency ? String(entitlement.billing_currency) : null;
+  const accountMeta = [
+    `默认 ${structureLabel}`,
+    planLabel,
+    roleLabel,
+    billingCurrency,
+    renewsAt && Number.isFinite(renewsAt.getTime()) ? `续费 ${String(renewsAt.getMonth() + 1).padStart(2, "0")}/${String(renewsAt.getDate()).padStart(2, "0")}` : null
+  ].filter(Boolean).join(" · ");
+  const workspaceRows = rows.filter((row) => row.structure && row.structure !== "personal");
+  if (!workspaceRows.length) {
+    return {
+      value: "个人账号",
+      meta: accountMeta
+    };
+  }
+  return {
+    value: "工作区可用",
+    meta: [`${workspaceRows.length} 个工作区账户`, accountMeta].filter(Boolean).join(" · ")
+  };
+}
+
+function spendControlMetaLabel(spendControl) {
+  const raw = spendControl && spendControl.raw ? spendControl.raw : null;
+  if (!raw) {
+    return "--";
+  }
+  if (!raw.individual_limit) {
+    return raw.reached ? "已触发个人限制" : "未设置个人限制";
+  }
+  const limit = raw.individual_limit;
+  const usedPercent = Number(limit.used_percent);
+  const remainingPercent = Number(limit.remaining_percent);
+  const parts = [];
+  if (Number.isFinite(usedPercent)) {
+    parts.push(`已用 ${Math.round(usedPercent)}%`);
+  }
+  if (Number.isFinite(remainingPercent)) {
+    parts.push(`剩余 ${Math.round(remainingPercent)}%`);
+  }
+  if (limit.reset_at) {
+    parts.push(`重置 ${String(limit.reset_at).slice(0, 10)}`);
+  }
+  return parts.length ? parts.join(" · ") : "存在个人限制";
+}
+
+function rateLimitMetaLabel(quota) {
+  const parts = [];
+  const primaryLabel = quotaBurnCompactLabel("5小时", quota.primary, quota.windowUsage ? quota.windowUsage.primary : null);
+  const secondaryLabel = quotaBurnCompactLabel("7天", quota.secondary, quota.windowUsage ? quota.windowUsage.secondary : null);
+  if (primaryLabel) {
+    parts.push(primaryLabel);
+  }
+  if (secondaryLabel) {
+    parts.push(secondaryLabel);
+  }
+  if (parts.length) {
+    return parts.join(" · ");
+  }
+  if (quota.primary && Number.isFinite(Number(quota.primary.remainingPercent))) {
+    parts.push(`5小时剩余 ${Math.round(Number(quota.primary.remainingPercent))}%`);
+  }
+  if (quota.secondary && Number.isFinite(Number(quota.secondary.remainingPercent))) {
+    parts.push(`7天剩余 ${Math.round(Number(quota.secondary.remainingPercent))}%`);
+  }
+  return parts.length ? parts.join(" · ") : "--";
+}
+
+function rateLimitRiskValue(quota) {
+  if (quota && quota.rateLimitReachedType && quota.rateLimitReachedType !== "正常") {
+    return quota.rateLimitReachedType;
+  }
+  const primaryRisk = quotaRiskDescriptor("5小时", quota && quota.primary, quota && quota.windowUsage ? quota.windowUsage.primary : null);
+  const secondaryRisk = quotaRiskDescriptor("7天", quota && quota.secondary, quota && quota.windowUsage ? quota.windowUsage.secondary : null);
+  const risks = [primaryRisk, secondaryRisk].filter((item) => item && item.label);
+  if (!risks.length) {
+    return "正常";
+  }
+  const predicted = risks.filter((item) => item.tone === "danger");
+  if (predicted.length >= 2) {
+    return "双窗预计打满";
+  }
+  if (predicted.length === 1) {
+    return predicted[0].label;
+  }
+  const warned = risks.filter((item) => item.tone === "warn");
+  if (warned.length) {
+    return warned[0].label;
+  }
+  return "本窗大概率打不满";
+}
+
+function applyQuotaRisk(node, descriptor) {
+  if (!node) {
+    return;
+  }
+  setText(node, descriptor && descriptor.label ? descriptor.label : "--");
+  node.dataset.tone = descriptor && descriptor.tone ? descriptor.tone : "neutral";
+}
+
+function applyQuotaTone(node, tone) {
+  if (!node) {
+    return;
+  }
+  node.dataset.tone = tone || "neutral";
+}
+
+function quotaToneColor(kind, tone) {
+  if (tone === "danger") {
+    return "var(--pink)";
+  }
+  if (tone === "warn") {
+    return "var(--amber)";
+  }
+  if (tone === "neutral") {
+    return "var(--muted)";
+  }
+  return kind === "primary" ? "var(--purple)" : "var(--cyan)";
+}
+
+function additionalLimitsMetaLabel(rows) {
+  if (!Array.isArray(rows) || !rows.length) {
+    return "当前无附加模型额度";
+  }
+  const active = rows.filter((row) => Number(row.usedPercent) > 0 || Number(row.remainingPercent) < 100).length;
+  const expiringSoon = rows
+    .filter((row) => Number.isFinite(Number(row.remainingSeconds)) && Number(row.remainingSeconds) > 0)
+    .sort((a, b) => Number(a.remainingSeconds) - Number(b.remainingSeconds))[0];
+  if (active > 0 && expiringSoon) {
+    return `${active} 项附加额度已有消耗 · 最近 ${exactDuration(expiringSoon.remainingSeconds)}`;
+  }
+  if (active > 0) {
+    return `${active} 项附加额度已有消耗`;
+  }
+  if (expiringSoon) {
+    return `附加额度已就绪 · 最近 ${exactDuration(expiringSoon.remainingSeconds)}`;
+  }
+  return "附加额度已就绪";
+}
+
+function renderAdditionalLimitList(rows) {
+  if (!Array.isArray(rows) || !rows.length) {
+    el.additionalLimitsList.innerHTML = "";
+    return;
+  }
+  el.additionalLimitsList.innerHTML = rows.map((row) => {
+    const name = escapeHtml(row.name || "附加额度");
+    const remaining = percent(row.remainingPercent);
+    const used = percent(row.usedPercent);
+    const reset = row.resetsAt ? String(row.resetsAt).slice(5, 16).replace("T", " ") : "--";
+    const windowLabel = Number(row.windowMinutes) > 0 ? formatWindowMinutes(row.windowMinutes) : "--";
+    const remainingTime = Number(row.remainingSeconds) > 0 ? exactDuration(row.remainingSeconds) : "--";
+    return `<div class="limit-detail-item"><span>${name}</span><strong>${remaining}</strong><small>${escapeHtml(windowLabel)} · 已用 ${used} · 剩余 ${escapeHtml(remainingTime)} · 重置 ${escapeHtml(reset)}</small></div>`;
+  }).join("");
+}
+
+function formatWindowMinutes(value) {
+  const minutes = Math.max(0, Math.round(Number(value) || 0));
+  if (minutes <= 0) {
+    return "--";
+  }
+  if (minutes % 10080 === 0) {
+    return `${minutes / 10080}周窗口`;
+  }
+  if (minutes % 1440 === 0) {
+    return `${minutes / 1440}天窗口`;
+  }
+  if (minutes % 60 === 0) {
+    return `${minutes / 60}小时窗口`;
+  }
+  return `${minutes}分钟窗口`;
+}
+
 function buildRingTooltipModel(data) {
-  const primaryQuota = data.quota && data.quota.primary;
-  const secondaryQuota = data.quota && data.quota.secondary;
-  const primaryUsage = data.quota && data.quota.windowUsage ? data.quota.windowUsage.primary : null;
-  const secondaryUsage = data.quota && data.quota.windowUsage ? data.quota.windowUsage.secondary : null;
+  const quota = quotaData(data);
+  const primaryUsage = quota.windowUsage ? quota.windowUsage.primary : null;
+  const secondaryUsage = quota.windowUsage ? quota.windowUsage.secondary : null;
+  const primaryBurn = quotaBurnTooltipLabel(quota.primary, primaryUsage);
+  const secondaryBurn = quotaBurnTooltipLabel(quota.secondary, secondaryUsage);
 
   return {
     primary: {
       title: "5小时窗口",
-      usage: `已消耗 ${formatToken(primaryUsage ? primaryUsage.total_tokens : 0)}`,
-      remaining: `剩余 ${percent(primaryQuota ? primaryQuota.remainingPercent : 0)} · 已用 ${percent(primaryQuota ? primaryQuota.usedPercent : 0)}`,
-      reset: primaryQuota ? exactDuration(primaryQuota.remainingSeconds) : "--"
+      usage: `已消耗 ${primaryUsage ? formatToken(primaryUsage.total_tokens) : "--"}${primaryBurn ? ` · ${primaryBurn}` : ""}`,
+      remaining: `剩余 ${percent(quota.primary && quota.primary.remainingPercent)} · 已用 ${percent(quota.primary && quota.primary.usedPercent)}`,
+      reset: quota.primary ? exactDuration(quota.primary.remainingSeconds) : "--"
     },
     secondary: {
       title: "7天窗口",
-      usage: `已消耗 ${formatToken(secondaryUsage ? secondaryUsage.total_tokens : 0)}`,
-      remaining: `剩余 ${percent(secondaryQuota ? secondaryQuota.remainingPercent : 0)} · 已用 ${percent(secondaryQuota ? secondaryQuota.usedPercent : 0)}`,
-      reset: secondaryQuota ? exactDuration(secondaryQuota.remainingSeconds) : "--"
+      usage: `已消耗 ${secondaryUsage ? formatToken(secondaryUsage.total_tokens) : "--"}${secondaryBurn ? ` · ${secondaryBurn}` : ""}`,
+      remaining: `剩余 ${percent(quota.secondary && quota.secondary.remainingPercent)} · 已用 ${percent(quota.secondary && quota.secondary.usedPercent)}`,
+      reset: quota.secondary ? exactDuration(quota.secondary.remainingSeconds) : "--"
     }
   };
 }
 
 function bindRingTooltip(model) {
   ringTooltipModel = model;
-
   if (ringTooltipBound) {
     return;
   }
-
   ringTooltipBound = true;
-
-  const tooltip = document.getElementById("ringTooltip");
-  const title = document.getElementById("ringTooltipTitle");
-  const usage = document.getElementById("ringTooltipUsage");
-  const remaining = document.getElementById("ringTooltipRemaining");
-  const reset = document.getElementById("ringTooltipReset");
-  const primaryHit = document.getElementById("primaryRingHit");
-  const secondaryHit = document.getElementById("secondaryRingHit");
-  const ringRoot = document.getElementById("dualRing");
 
   function show(which, pin = false) {
     const current = ringTooltipModel && ringTooltipModel[which];
     if (!current) {
       return;
     }
-    setText(title, current.title);
-    setText(usage, current.usage);
-    setText(remaining, current.remaining);
-    setText(reset, current.reset);
-    tooltip.hidden = false;
-    tooltip.dataset.mode = which;
+    setText(el.ringTooltipTitle, current.title);
+    setText(el.ringTooltipUsage, current.usage);
+    setText(el.ringTooltipRemaining, current.remaining);
+    setText(el.ringTooltipReset, current.reset);
+    el.ringTooltip.hidden = false;
+    el.ringTooltip.dataset.mode = which;
     if (pin) {
-      tooltip.dataset.pinned = "true";
+      el.ringTooltip.dataset.pinned = "true";
     } else {
-      delete tooltip.dataset.pinned;
+      delete el.ringTooltip.dataset.pinned;
     }
   }
 
   function hide(force = false) {
-    if (!force && tooltip.dataset.pinned === "true") {
+    if (!force && el.ringTooltip.dataset.pinned === "true") {
       return;
     }
-    tooltip.hidden = true;
-    delete tooltip.dataset.mode;
-    delete tooltip.dataset.pinned;
+    el.ringTooltip.hidden = true;
+    delete el.ringTooltip.dataset.mode;
+    delete el.ringTooltip.dataset.pinned;
   }
 
   function toggle(which) {
-    if (!tooltip.hidden && tooltip.dataset.mode === which && tooltip.dataset.pinned === "true") {
+    if (!el.ringTooltip.hidden && el.ringTooltip.dataset.mode === which && el.ringTooltip.dataset.pinned === "true") {
       hide(true);
       return;
     }
     show(which, true);
   }
 
-  primaryHit.addEventListener("mouseenter", () => show("primary"));
-  primaryHit.addEventListener("focus", () => show("primary"));
-  primaryHit.addEventListener("click", () => toggle("primary"));
-  primaryHit.addEventListener("mouseleave", () => hide());
-  primaryHit.addEventListener("blur", () => hide());
+  el.primaryRingHit.addEventListener("mouseenter", () => show("primary"));
+  el.primaryRingHit.addEventListener("mouseleave", () => hide());
+  el.primaryRingHit.addEventListener("focus", () => show("primary"));
+  el.primaryRingHit.addEventListener("blur", () => hide());
+  el.primaryRingHit.addEventListener("click", () => toggle("primary"));
 
-  secondaryHit.addEventListener("mouseenter", () => show("secondary"));
-  secondaryHit.addEventListener("focus", () => show("secondary"));
-  secondaryHit.addEventListener("click", () => toggle("secondary"));
-  secondaryHit.addEventListener("mouseleave", () => hide());
-  secondaryHit.addEventListener("blur", () => hide());
+  el.secondaryRingHit.addEventListener("mouseenter", () => show("secondary"));
+  el.secondaryRingHit.addEventListener("mouseleave", () => hide());
+  el.secondaryRingHit.addEventListener("focus", () => show("secondary"));
+  el.secondaryRingHit.addEventListener("blur", () => hide());
+  el.secondaryRingHit.addEventListener("click", () => toggle("secondary"));
 
   document.addEventListener("click", (event) => {
     const target = event.target;
-    if (ringRoot && ringRoot.contains(target)) {
-      return;
-    }
-    if (tooltip.contains(target)) {
+    if (el.dualRing.contains(target) || el.ringTooltip.contains(target)) {
       return;
     }
     hide(true);
@@ -623,82 +1198,137 @@ function bindRingTooltip(model) {
 }
 
 function renderQuota(data) {
-  const primary = data.quota && data.quota.primary;
-  const secondary = data.quota && data.quota.secondary;
-  setText(el.primaryTime, primary ? formatDuration(primary.remainingSeconds) : "--");
-  setText(el.secondaryTime, secondary ? formatDuration(secondary.remainingSeconds) : "--");
+  const quota = quotaData(data);
+  const primaryRisk = quotaRiskDescriptor("5小时", quota.primary, quota.windowUsage ? quota.windowUsage.primary : null);
+  const secondaryRisk = quotaRiskDescriptor("7天", quota.secondary, quota.windowUsage ? quota.windowUsage.secondary : null);
+  setText(el.primaryTime, quota.primary ? formatDuration(quota.primary.remainingSeconds) : "--");
+  setText(el.secondaryTime, quota.secondary ? formatDuration(quota.secondary.remainingSeconds) : "--");
+  applyQuotaRisk(el.primaryRisk, primaryRisk);
+  applyQuotaRisk(el.secondaryRisk, secondaryRisk);
+  applyQuotaTone(el.primaryTime, primaryRisk && primaryRisk.tone);
+  applyQuotaTone(el.secondaryTime, secondaryRisk && secondaryRisk.tone);
+  applyQuotaTone(el.primaryPercent, primaryRisk && primaryRisk.tone);
+  applyQuotaTone(el.secondaryPercent, secondaryRisk && secondaryRisk.tone);
+  if (el.dualRing) {
+    el.dualRing.style.setProperty("--ring-primary-color", quotaToneColor("primary", primaryRisk && primaryRisk.tone));
+    el.dualRing.style.setProperty("--ring-secondary-color", quotaToneColor("secondary", secondaryRisk && secondaryRisk.tone));
+  }
   bindRingTooltip(buildRingTooltipModel(data));
 }
 
 function animateQuota(data) {
-  const primary = data.quota && data.quota.primary;
-  const secondary = data.quota && data.quota.secondary;
-  const primaryRemaining = primary ? primary.remainingPercent : 0;
-  const secondaryRemaining = secondary ? secondary.remainingPercent : 0;
-  animateRingSequence(primaryRemaining, secondaryRemaining);
+  const quota = quotaData(data);
+  animateRingSequence(
+    quota.primary ? quota.primary.remainingPercent : 0,
+    quota.secondary ? quota.secondary.remainingPercent : 0
+  );
 }
 
-function renderTotals(data) {
-  const month = data.totals && data.totals.month ? data.totals.month.total_tokens : 0;
-  setText(el.monthInline, `本月 ${formatToken(month)}`);
+function renderLimitPanel(data) {
+  const quota = quotaData(data);
+  const source = data && data.merged && data.merged.sources ? data.merged.sources.quota : "unavailable";
+  const accountContext = accountContextSummary(data);
+  setText(el.quotaSource, `额度来源 ${sourceLabel(source)}`);
+  setText(el.quotaUpdated, quota.lastSeenAt ? `更新 ${new Date(quota.lastSeenAt).toLocaleString()}` : "--");
+  setText(el.planTypeValue, quota.planType || "--");
+  setText(el.planTypeMeta, quota.source === "official" ? "官方额度状态" : "本地额度快照");
+  setText(el.creditsValue, statusFieldLabel(quota.credits));
+  setText(el.creditsMeta, creditsMetaLabel(quota.credits));
+  setText(el.spendControlValue, statusFieldLabel(quota.spendControl));
+  setText(el.spendControlMeta, spendControlMetaLabel(quota.spendControl));
+  setText(el.rateLimitStateValue, rateLimitRiskValue(quota));
+  setText(el.rateLimitStateMeta, rateLimitMetaLabel(quota));
+  setText(el.accountContextValue, accountContext.value);
+  setText(el.accountContextMeta, accountContext.meta);
+  setText(el.additionalLimitsValue, additionalLimitsLabel(quota.additionalRateLimits));
+  setText(el.additionalLimitsMeta, additionalLimitsMetaLabel(quota.additionalRateLimits));
+  renderAdditionalLimitList(quota.additionalRateLimits);
 }
 
-function animateSummaryToday(data) {
-  const today = data.localTotals && data.localTotals.today ? data.localTotals.today.total_tokens : 0;
-  animateNumber(el.todayToken, today, formatToken, { duration: 960 });
+function tokenTotals(data) {
+  const merged = data && data.merged ? data.merged : {};
+  return {
+    today: merged.todayToken ? Number(merged.todayToken.total_tokens) || 0 : 0,
+    week: merged.totals && merged.totals.last7Days ? Number(merged.totals.last7Days.total_tokens) || 0 : 0,
+    month: merged.totals && merged.totals.month ? Number(merged.totals.month.total_tokens) || 0 : 0,
+    allTime: merged.totals && merged.totals.allTime ? Number(merged.totals.allTime.total_tokens) || 0 : 0
+  };
 }
 
-function animateTokenTotals(data) {
-  const today = data.totals && data.totals.today ? data.totals.today.total_tokens : 0;
-  const week = data.totals && data.totals.last7Days ? data.totals.last7Days.total_tokens : 0;
-  const month = data.totals && data.totals.month ? data.totals.month.total_tokens : 0;
-  const allTime = data.totals && data.totals.allTime ? data.totals.allTime.total_tokens : 0;
-  const previousMonth = data.totals && data.totals.previousMonth ? data.totals.previousMonth.total_tokens : 0;
-  const dialog = data.breakdown ? data.breakdown.dialog : 0;
-  const cached = data.breakdown ? data.breakdown.cached : 0;
+function renderTokenPanel(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const totals = tokenTotals(data);
+  const totalSources = merged.sources && merged.sources.totals ? merged.sources.totals : {};
+  const coverageTrend = merged.coverageTrend || {};
+  const matchedDays = Math.max(0, Number(coverageTrend.matchedDays) || 0);
+  const coverageRows = Array.isArray(coverageTrend.rows) ? coverageTrend.rows : [];
+  const averageCoverage = Number(coverageTrend.averageCoverageRatio);
+  const averageAlignment = Number(coverageTrend.averageAlignmentRatio);
+  const worstDay = coverageTrend.worstDay || null;
+  const tokenSource = [
+    `今日 ${sourceLabel(merged.sources && merged.sources.todayToken)}`,
+    `近7天 ${sourceLabel(totalSources.last7Days)}`,
+    `本月 ${sourceLabel(totalSources.month)}`,
+    `累计 ${sourceLabel(totalSources.allTime)}`,
+    `覆盖率 ${sourceLabel(merged.sources && merged.sources.coverageTrend)}`
+  ].join(" · ");
+  setText(el.tokenSource, tokenSource);
 
-  animateCountText(el.sampleCount, data.samples ? data.samples.tokenEvents : 0, "样本");
-  animateNumber(el.todayTotal, today, formatToken, { duration: 920 });
-  animateNumber(el.todayExact, today, formatInteger, { duration: 860 });
-  animateNumber(el.weekTotal, week, formatToken, { duration: 920 });
-  animateNumber(el.weekExact, week, formatInteger, { duration: 860 });
-  animateNumber(el.monthTotal, month, formatToken, { duration: 920 });
-  animateNumber(el.monthExact, month, formatInteger, { duration: 860 });
-  animateNumber(el.allTimeTotal, allTime, formatToken, { duration: 980 });
-  animateNumber(el.allTimeExact, allTime, formatInteger, { duration: 900 });
-  animateNumber(el.previousMonthTotal, previousMonth, formatToken, { duration: 920 });
-  animateNumber(el.previousMonthExact, previousMonth, formatInteger, { duration: 860 });
-  animateNumber(el.dialogTotal, dialog, formatToken, { duration: 900 });
-  animateNumber(el.cachedTotal, cached, formatToken, { duration: 980 });
+  animateCountText(el.sampleCount, merged.samples ? merged.samples.tokenEvents : 0, "样本");
+  animateNumber(el.todayTotal, totals.today, formatToken, { duration: 900 });
+  animateNumber(el.weekTotal, totals.week, formatToken, { duration: 920 });
+  animateNumber(el.monthTotal, totals.month, formatToken, { duration: 920 });
+  animateNumber(el.allTimeTotal, totals.allTime, formatToken, { duration: 980 });
+  animateNumber(el.dialogTotal, merged.breakdown ? Number(merged.breakdown.dialog) || 0 : 0, formatToken, { duration: 900 });
+  animateNumber(el.cachedTotal, merged.breakdown ? Number(merged.breakdown.cached) || 0 : 0, formatToken, { duration: 900 });
+
+  setText(el.todayExact, `${formatInteger(totals.today)} · 北京时间`);
+  setText(el.weekExact, formatInteger(totals.week));
+  setText(el.monthExact, formatInteger(totals.month));
+  setText(el.allTimeExact, formatInteger(totals.allTime));
   setText(el.breakdownExact, "");
-}
 
-function animateDistributionTotals(data) {
-  const month = getLocalMonthTotal(data);
-  setText(el.monthMirror, `本月 ${formatToken(month)}`);
-  animateNumber(el.donutTotal, month, formatToken, { duration: 880 });
-}
-
-function renderSourceStatus(data) {
-  const totals = data.sourceStatus && data.sourceStatus.totals ? data.sourceStatus.totals : {};
-  const totalParts = [
-    `累计 ${sourceLabel(totals.allTime)}`,
-    `近7天 ${sourceLabel(totals.last7Days)}`,
-    `本月 ${sourceLabel(totals.month)}`
-  ];
-  if (totals.today) {
-    totalParts.unshift(`今日 ${sourceLabel(totals.today)}`);
+  if (coverageRows.length && Number.isFinite(averageAlignment)) {
+    setText(el.tokenCoverageValue, formatRate(averageAlignment * 100));
+    setText(el.tokenCoverageExact, `匹配 ${formatInteger(matchedDays)} / ${formatInteger(coverageRows.length)} 天`);
+    setText(
+      el.tokenCoverageMeta,
+      [
+        Number.isFinite(averageCoverage) ? `平均覆盖率 ${formatRate(averageCoverage * 100)}` : null,
+        worstDay && worstDay.label ? `偏差最大 ${worstDay.label}` : null
+      ].filter(Boolean).join(" · ")
+    );
+  } else {
+    setText(el.tokenCoverageValue, "--");
+    setText(el.tokenCoverageExact, "暂无最近 7 天对照");
+    setText(el.tokenCoverageMeta, "缺少官方 / 本地覆盖率样本");
   }
-  setText(el.tokenSource, totalParts.join(" · "));
-  setText(el.trendSource, trendSourceSummary(data, trendState.granularity));
+
+  const monthly = merged.monthly || {};
+  const hasMonthlyUsage = monthly.currentUsage != null && Number.isFinite(Number(monthly.currentUsage));
+  const hasMonthlyLimit = monthly.effectiveLimit != null && Number.isFinite(Number(monthly.effectiveLimit));
+  if (hasMonthlyUsage && hasMonthlyLimit) {
+    setText(el.monthlyLimitTotal, `${formatToken(monthly.currentUsage)} / ${formatToken(monthly.effectiveLimit)}`);
+    setText(el.monthlyLimitExact, `已用 ${percent(monthly.usedPercent)} · 剩余 ${percent(monthly.remainingPercent)}`);
+    setText(
+      el.monthlyLimitMeta,
+      [sourceLabel(monthly.source), monthly.requestState ? `申请 ${monthly.requestState}` : null].filter(Boolean).join(" · ")
+    );
+  } else {
+    const monthlyFallback = monthlyUnavailableCopy(monthly, data);
+    setText(el.monthlyLimitTotal, "--");
+    setText(el.monthlyLimitExact, monthlyFallback.exact);
+    setText(el.monthlyLimitMeta, monthlyFallback.meta);
+  }
 }
 
 function renderCategories(data) {
-  const rows = Array.isArray(data.categories) ? data.categories : [];
-  const localMonthTotal = getLocalMonthTotal(data);
-  setText(el.distributionSource, "用途分类、本月总量和输入/输出/缓存拆分来自本地日志");
-  setText(el.monthMirror, `本月 ${formatToken(localMonthTotal)}`);
-  setText(el.donutTotal, formatToken(localMonthTotal));
+  const merged = data && data.merged ? data.merged : {};
+  const rows = Array.isArray(merged.categories) ? merged.categories : [];
+  const monthTotal = localMonthTotal(data);
+  setText(el.distributionSource, `来源 ${sourceLabel(merged.sources && merged.sources.categories)}`);
+  setText(el.monthMirror, `本月 ${formatToken(monthTotal)}`);
+  setText(el.donutTotal, formatToken(monthTotal));
 
   if (!rows.length) {
     el.donutChart.style.background = "conic-gradient(#65d8f3 0 100%)";
@@ -717,7 +1347,6 @@ function renderCategories(data) {
     stops.push(`rgba(255,255,255,0.12) ${cursor}% 100%`);
   }
   el.donutChart.style.background = `conic-gradient(${stops.join(", ")})`;
-
   el.categoryTable.innerHTML = rows.map((row) => `
     <div class="category-row">
       <div class="category-name">
@@ -728,6 +1357,781 @@ function renderCategories(data) {
       <div class="category-percent">${percent(row.percent)}</div>
     </div>
   `).join("");
+}
+
+function formatRate(value) {
+  if (value == null || !Number.isFinite(Number(value))) {
+    return "--";
+  }
+  return `${trimNumber(Number(value))}%`;
+}
+
+function renderCacheEfficiency(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const scopedEntry = trendScopeEntry(data);
+  const cache = scopedEntry && scopedEntry.cacheEfficiency ? scopedEntry.cacheEfficiency : (merged.cacheEfficiency || {});
+  const week = cache.last7Days || {};
+  const month = cache.month || {};
+  const allTime = cache.allTime || {};
+  const deltaHitRate = Number(cache.deltaHitRate);
+  const topModels = Array.isArray(cache.topModels) ? cache.topModels : [];
+  const topProjects = Array.isArray(cache.topProjects) ? cache.topProjects : [];
+  const monthInputTotal = Math.max(0, Number(month.inputTokens) || 0);
+  const freshRatio = monthInputTotal > 0 ? Math.max(0, Math.min(1, Number(month.freshInputTokens || 0) / monthInputTotal)) : 0;
+  const cachedRatio = monthInputTotal > 0 ? Math.max(0, Math.min(1, Number(month.cachedTokens || 0) / monthInputTotal)) : 0;
+  const outputBase = Math.max(1, Number(month.totalTokens) || 0);
+  const outputRatio = Math.max(0, Math.min(1, Number(month.outputTokens || 0) / outputBase));
+  const hasScopedBreakdown = monthInputTotal > 0 || Number(month.cachedTokens || 0) > 0 || Number(month.outputTokens || 0) > 0;
+
+  setText(el.cacheSource, `来源 ${sourceLabel(scopedEntry ? scopedEntry.source : (merged.sources && merged.sources.cacheEfficiency))}`);
+  setText(
+    el.cacheMirror,
+    scopedEntry
+      ? `${trendScopeTypeLabel(trendState.scopeType)} ${scopedEntry.label || trendState.scopeId} · 本月 ${formatToken(month.cachedTokens || 0)}`
+      : `本月 ${formatToken(month.cachedTokens || 0)}`
+  );
+  setText(el.cacheWeekRate, formatRate(week.hitRate));
+  setText(
+    el.cacheWeekMeta,
+    scopedEntry && !hasScopedBreakdown && Number(week.totalTokens || 0) > 0
+      ? "当前范围只有总量样本，缺少缓存拆分"
+      : `缓存 ${formatToken(week.cachedTokens || 0)} · 输入 ${formatToken(week.inputTokens || 0)}`
+  );
+  setText(el.cacheMonthRate, formatRate(month.hitRate));
+  setText(
+    el.cacheMonthMeta,
+    scopedEntry && !hasScopedBreakdown && Number(month.totalTokens || 0) > 0
+      ? "当前范围只有总量样本，缺少输入 / 缓存拆分"
+      : `缓存 ${formatToken(month.cachedTokens || 0)} · 输入 ${formatToken(month.inputTokens || 0)}`
+  );
+  setText(el.cacheSavedTotal, formatToken(allTime.cachedTokens || 0));
+  setText(el.cacheSavedMeta, `累计命中率 ${formatRate(allTime.hitRate)}`);
+  setText(el.cacheFreshValue, `${formatToken(month.freshInputTokens || 0)} · ${formatRate(freshRatio * 100)}`);
+  setText(el.cacheCachedValue, `${formatToken(month.cachedTokens || 0)} · ${formatRate(cachedRatio * 100)}`);
+  setText(el.cacheOutputValue, `${formatToken(month.outputTokens || 0)} · ${formatRate(outputRatio * 100)}`);
+  setText(
+    el.cacheDeltaValue,
+    Number.isFinite(deltaHitRate) ? `${deltaHitRate >= 0 ? "+" : ""}${trimNumber(deltaHitRate)}pp` : "--"
+  );
+  setText(
+    el.cacheDeltaMeta,
+    Number.isFinite(deltaHitRate)
+      ? `近 7 天相较本月 ${deltaHitRate >= 0 ? "提升" : "回落"}`
+      : "暂无变化样本"
+  );
+
+  el.cacheFreshSegment.style.setProperty("--segment-ratio", String(freshRatio));
+  el.cacheCachedSegment.style.setProperty("--segment-ratio", String(cachedRatio));
+  el.cacheOutputSegment.style.setProperty("--segment-ratio", String(outputRatio));
+  el.cacheFreshSegment.hidden = freshRatio <= 0;
+  el.cacheCachedSegment.hidden = cachedRatio <= 0;
+  el.cacheOutputSegment.hidden = outputRatio <= 0;
+
+  const renderCacheRankRows = (rows, emptyText) => {
+    if (!rows.length) {
+      return `<div class="coverage-empty">${emptyText}</div>`;
+    }
+    return rows.map((row) => `
+      <div class="cache-rank-row">
+        <strong>${escapeHtml(row.label || row.id || "未识别")}</strong>
+        <small>${formatRate(row.hitRate)} · ${formatToken(row.cachedTokens || 0)}</small>
+      </div>
+    `).join("");
+  };
+
+  if (scopedEntry && trendState.scopeType === "model") {
+    el.cacheModelRanks.innerHTML = renderCacheRankRows([{
+      label: scopedEntry.label || trendState.scopeId,
+      hitRate: month.hitRate,
+      cachedTokens: month.cachedTokens || 0
+    }], Number(month.totalTokens || 0) > 0 ? "当前模型缺少缓存拆分样本" : "暂无模型缓存样本");
+    el.cacheProjectRanks.innerHTML = `<div class="coverage-empty">切回总览查看项目排行</div>`;
+  } else if (scopedEntry && trendState.scopeType === "project") {
+    el.cacheModelRanks.innerHTML = `<div class="coverage-empty">切回总览查看模型排行</div>`;
+    el.cacheProjectRanks.innerHTML = renderCacheRankRows([{
+      label: scopedEntry.label || trendState.scopeId,
+      hitRate: month.hitRate,
+      cachedTokens: month.cachedTokens || 0
+    }], Number(month.totalTokens || 0) > 0 ? "当前项目缺少缓存拆分样本" : "暂无项目缓存样本");
+  } else {
+    el.cacheModelRanks.innerHTML = renderCacheRankRows(topModels, "暂无模型缓存样本");
+    el.cacheProjectRanks.innerHTML = renderCacheRankRows(topProjects, "暂无项目缓存样本");
+  }
+}
+
+function renderModels(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const models = merged.models || {};
+  const rows = Array.isArray(models.rows) ? models.rows : [];
+  const scopedEntry = trendState.scopeType === "model" ? trendScopeEntry(data) : null;
+  setText(el.modelSource, `来源 ${sourceLabel(merged.sources && merged.sources.models)}`);
+  setText(
+    el.modelMirror,
+    scopedEntry
+      ? `已选 ${scopedEntry.label || trendState.scopeId}`
+      : `本月 ${formatToken(models.totalTokens || 0)} · 点击查看趋势`
+  );
+
+  if (!rows.length) {
+    el.modelTable.innerHTML = `<div class="model-row"><div class="model-main"><strong>暂无模型数据</strong><small>等待本地 token 日志生成可识别模型样本</small></div><div class="model-metrics"><strong>--</strong></div></div>`;
+    syncScopedRowState();
+    return;
+  }
+
+  el.modelTable.innerHTML = rows.map((row) => `
+    <button class="model-row" type="button" data-scope-id="${escapeHtml(row.id || "unknown")}" title="查看 ${escapeHtml(row.label || row.id || "未识别")} 趋势">
+      <div class="model-main">
+        <div class="model-title-line">
+          <span class="model-dot" style="background:${row.color || "#73e6f7"}"></span>
+          <strong>${escapeHtml(row.label || row.id || "未识别")}</strong>
+        </div>
+        <small>
+          <span>会话 ${formatInteger(row.sessionCount || 0)}</span>
+          <span>输入 <b style="color:${row.color || "#73e6f7"}">${formatToken(row.inputTokens || 0)}</b></span>
+          <span>输出 <b class="model-output-text">${formatToken(row.outputTokens || 0)}</b></span>
+          <span>缓存 <b class="model-cached-text">${formatToken(row.cachedTokens || 0)}</b></span>
+        </small>
+      </div>
+      <div class="model-metrics">
+        <strong style="color:${row.color || "#73e6f7"}">${formatToken(row.tokens || 0)}</strong>
+        <small>${percent(row.percent)}</small>
+      </div>
+    </button>
+  `).join("");
+  syncScopedRowState();
+}
+
+function renderProjects(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const projects = merged.projects || {};
+  const rows = Array.isArray(projects.rows) ? projects.rows : [];
+  const scopedEntry = trendState.scopeType === "project" ? trendScopeEntry(data) : null;
+  setText(el.projectSource, `来源 ${sourceLabel(merged.sources && merged.sources.projects)}`);
+  setText(
+    el.projectMirror,
+    scopedEntry
+      ? `已选 ${scopedEntry.label || trendState.scopeId}`
+      : `本月 ${formatToken(projects.totalTokens || 0)} · 点击查看趋势`
+  );
+
+  if (!rows.length) {
+    el.projectTable.innerHTML = `<div class="project-row"><div class="project-main"><strong>暂无项目数据</strong><small>等待本地会话路径样本生成项目分布</small></div><div class="project-metrics"><strong>--</strong></div></div>`;
+    syncScopedRowState();
+    return;
+  }
+
+  el.projectTable.innerHTML = rows.map((row) => `
+    <button class="project-row" type="button" data-scope-id="${escapeHtml(row.id || "unknown")}" title="查看 ${escapeHtml(row.label || row.id || "未归档")} 趋势">
+      <div class="project-main">
+        <div class="project-title-line">
+          <span class="project-dot" style="background:${row.color || "#73e6f7"}"></span>
+          <strong>${escapeHtml(row.label || row.id || "未归档")}</strong>
+        </div>
+        <small>
+          <span>会话 ${formatInteger(row.sessionCount || 0)}</span>
+          <span>输入 <b style="color:${row.color || "#73e6f7"}">${formatToken(row.inputTokens || 0)}</b></span>
+          <span>输出 <b class="project-output-text">${formatToken(row.outputTokens || 0)}</b></span>
+          <span>缓存 <b class="project-cached-text">${formatToken(row.cachedTokens || 0)}</b></span>
+        </small>
+      </div>
+      <div class="project-metrics">
+        <strong style="color:${row.color || "#73e6f7"}">${formatToken(row.tokens || 0)}</strong>
+        <small>${percent(row.percent)}</small>
+      </div>
+    </button>
+  `).join("");
+  syncScopedRowState();
+}
+
+function renderToolUsage(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const usage = merged.toolUsage || {};
+  const rows = Array.isArray(usage.rows) ? usage.rows : [];
+  const scopedEntry = toolScopeEntry(data);
+  const activeUsage = scopedEntry || usage;
+  const topTool = scopedEntry
+    ? (Array.isArray(scopedEntry.topTools) ? scopedEntry.topTools[0] || null : null)
+    : usage.topTool || null;
+  const recentDays = Array.isArray(activeUsage.recentDays) ? activeUsage.recentDays : [];
+  const peakDay = activeUsage.peakDay || null;
+
+  setText(el.toolSource, `来源 ${sourceLabel(merged.sources && merged.sources.toolUsage)}`);
+  setText(
+    el.toolMirror,
+    scopedEntry
+      ? `已选 ${scopedEntry.label || toolScopeId}`
+      : `本月调用 ${formatInteger(usage.totalCalls || 0)}`
+  );
+  setText(el.toolTotalCalls, formatInteger(scopedEntry ? scopedEntry.calls || 0 : usage.totalCalls || 0));
+  setText(
+    el.toolTotalMeta,
+    scopedEntry
+      ? `近 7 天 ${formatInteger(scopedEntry.recent7TotalCalls || 0)} 次`
+      : `识别 ${formatInteger(usage.uniqueTools || 0)} 个工具`
+  );
+  setText(el.toolSessionCount, formatInteger(scopedEntry ? scopedEntry.sessionCount || 0 : usage.activeSessions || 0));
+  setText(el.toolSessionMeta, scopedEntry ? "本月命中会话" : "含工具调用的活跃会话");
+  setText(el.toolTopName, topTool ? truncateLabel(topTool.label, 18) : "--");
+  setText(el.toolTopMeta, topTool ? `${formatInteger(topTool.calls || 0)} 次` : "暂无工具调用");
+  setText(el.toolRecentValue, formatInteger(activeUsage.recent7TotalCalls || 0));
+  setText(el.toolRecentMeta, `活跃会话 ${formatInteger(activeUsage.recent7ActiveSessions || 0)}`);
+  setText(el.toolPeakValue, peakDay ? `${peakDay.label}` : "--");
+  setText(
+    el.toolPeakMeta,
+    peakDay
+      ? `${formatInteger(peakDay.calls || 0)} 次 · ${peakDay.topBucket ? peakDay.topBucket.label : "暂无分类"}`
+      : "暂无近 7 天调用"
+  );
+
+  if (!rows.length) {
+    el.toolTable.innerHTML = `<div class="project-row"><div class="project-main"><strong>暂无工具调用数据</strong><small>等待本地会话记录工具调用样本</small></div><div class="project-metrics"><strong>--</strong></div></div>`;
+    el.toolTrendRows.innerHTML = `<div class="coverage-empty">近 7 天暂无工具调用趋势</div>`;
+    return;
+  }
+
+  el.toolTable.innerHTML = rows.map((row) => `
+    <button class="project-row tool-row" type="button" data-tool-id="${escapeHtml(row.id || "other")}" title="查看 ${escapeHtml(row.label || row.id || "其他工具")} 联动">
+      <div class="project-main">
+        <div class="project-title-line">
+          <span class="project-dot" style="background:${row.color || "#73e6f7"}"></span>
+          <strong>${escapeHtml(row.label || row.id || "其他工具")}</strong>
+        </div>
+        <small>
+          <span>会话 ${formatInteger(row.sessionCount || 0)}</span>
+          <span>工具 ${escapeHtml((row.topTools || []).map((tool) => tool.label).join(" / ") || "暂无")}</span>
+        </small>
+      </div>
+      <div class="project-metrics">
+        <strong style="color:${row.color || "#73e6f7"}">${formatInteger(row.calls || 0)} 次</strong>
+        <small>${percent(row.percent)}</small>
+      </div>
+    </button>
+  `).join("");
+
+  const maxCalls = recentDays.reduce((max, row) => Math.max(max, Math.max(0, Number(row.calls) || 0)), 0) || 1;
+  el.toolTrendRows.innerHTML = recentDays.map((row) => {
+    const ratio = Math.max(0, Math.min(100, ((Number(row.calls) || 0) / maxCalls) * 100));
+    const bucketColor = row.topBucket && row.topBucket.color ? row.topBucket.color : "#a9bac7";
+    const bucketLabel = row.topBucket ? row.topBucket.label : "暂无分类";
+    return `
+      <div class="activity-row tool-trend-row">
+        <strong>${escapeHtml(row.label || "--")}</strong>
+        <div class="activity-bar"><span style="--activity-ratio:${ratio}%; --activity-color:${bucketColor}"></span></div>
+        <small>${escapeHtml(`${formatInteger(row.calls || 0)} 次 · ${bucketLabel}`)}</small>
+      </div>
+    `;
+  }).join("");
+  syncScopedRowState();
+}
+
+function renderReconciliation(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const reconciliation = merged.reconciliation || {};
+  const officialTotal = Number(reconciliation.officialAllTimeTokens);
+  const localTotal = Number(reconciliation.localAllTimeTokens);
+  const delta = Number(reconciliation.deltaTokens);
+  const coverage = Number(reconciliation.coverageRatio);
+  const hasOfficial = Number.isFinite(officialTotal) && officialTotal >= 0;
+  const hasLocal = Number.isFinite(localTotal) && localTotal >= 0;
+  const hasDelta = Number.isFinite(delta);
+  const hasCoverage = Number.isFinite(coverage);
+
+  setText(el.reconciliationSource, `来源 ${sourceLabel(merged.sources && merged.sources.reconciliation)}`);
+  setText(el.reconciliationMirror, `累计 ${hasOfficial ? formatToken(officialTotal) : "--"}`);
+  setText(el.officialAllTimeValue, hasOfficial ? formatToken(officialTotal) : "--");
+  setText(el.officialAllTimeMeta, hasOfficial ? formatInteger(officialTotal) : "暂无官方累计");
+  setText(el.localAllTimeValue, hasLocal ? formatToken(localTotal) : "--");
+  setText(el.localAllTimeMeta, hasLocal ? formatInteger(localTotal) : "暂无本地累计");
+  setText(el.deltaAllTimeValue, hasDelta ? `${delta >= 0 ? "+" : "-"}${formatToken(Math.abs(delta))}` : "--");
+  setText(
+    el.deltaAllTimeMeta,
+    hasDelta
+      ? (delta >= 0 ? "本地低于官方" : "本地高于官方")
+      : "无法计算差值"
+  );
+  setText(el.coverageRatioValue, hasCoverage ? formatRate(coverage * 100) : "--");
+  setText(el.coverageRatioMeta, hasCoverage ? "本地 / 官方累计" : "暂无覆盖率");
+}
+
+function renderArchiveStatus(data) {
+  const archive = data && data.archive ? data.archive : {};
+  const summary = archive.summary || {};
+  const snapshotCount = Math.max(0, Number(summary.snapshotCount) || 0);
+  const officialSnapshotCount = Math.max(0, Number(summary.officialSnapshotCount) || 0);
+  const retentionDays = Math.max(0, Number(archive.snapshotRetentionDays) || 0);
+  const earliest = summary.earliestGeneratedAt ? new Date(summary.earliestGeneratedAt) : null;
+  const latest = summary.latestGeneratedAt ? new Date(summary.latestGeneratedAt) : null;
+  const integrityOk = summary.integrityOk !== false && Boolean(summary.exists);
+  const freePageCount = Math.max(0, Number(summary.freePageCount) || 0);
+  const pageCount = Math.max(0, Number(summary.pageCount) || 0);
+  const fragmentationRatio = Math.max(0, Number(summary.fragmentationRatio) || 0);
+  setText(el.archiveSource, "来源 本地归档");
+  setText(el.archiveMirror, `快照 ${formatInteger(snapshotCount)}`);
+  setText(el.archiveCountValue, formatInteger(snapshotCount));
+  setText(el.archiveCountMeta, latest ? `最近 ${latest.toLocaleString()}` : "暂无归档快照");
+  setText(el.archiveOldestValue, earliest ? `${String(earliest.getMonth() + 1).padStart(2, "0")}/${String(earliest.getDate()).padStart(2, "0")}` : "--");
+  setText(el.archiveOldestMeta, earliest ? earliest.toLocaleString() : "暂无最早快照");
+  setText(el.archiveSizeValue, formatBytes(summary.sizeBytes || 0));
+  setText(
+    el.archiveSizeMeta,
+    summary.exists
+      ? `${formatInteger(pageCount)} 页 · 空闲 ${formatInteger(freePageCount)} 页`
+      : "归档库尚未生成"
+  );
+  setText(el.archiveOfficialValue, formatInteger(officialSnapshotCount));
+  setText(
+    el.archiveOfficialMeta,
+    snapshotCount
+      ? `占比 ${formatRate((officialSnapshotCount / Math.max(1, snapshotCount)) * 100)}`
+      : "暂无官方快照"
+  );
+  setText(el.archiveHealthValue, summary.exists ? (integrityOk ? "正常" : "异常") : "--");
+  setText(
+    el.archiveHealthMeta,
+    summary.exists
+      ? [
+          summary.lastSnapshotAgeMs != null ? `最近快照 ${formatAgeMs(summary.lastSnapshotAgeMs)}` : null,
+          `碎片 ${formatRate(fragmentationRatio * 100)}`,
+          integrityOk ? "结构检查通过" : (summary.integrityMessage || "结构检查失败")
+        ].filter(Boolean).join(" · ")
+      : "归档库尚未生成"
+  );
+  if (retentionDays > 0) {
+    setText(el.archivePruneMeta, `当前保留 ${retentionDays} 天，可清理、压缩或清空归档`);
+    el.archivePruneButton.disabled = snapshotCount === 0;
+    el.archiveVacuumButton.disabled = snapshotCount === 0;
+    el.archiveResetButton.disabled = snapshotCount === 0;
+  } else {
+    setText(el.archivePruneMeta, summary.exists ? "当前为永久保留，可压缩或清空归档" : "归档库尚未生成");
+    el.archivePruneButton.disabled = true;
+    el.archiveVacuumButton.disabled = snapshotCount === 0;
+    el.archiveResetButton.disabled = snapshotCount === 0;
+  }
+}
+
+function coverageTone(status) {
+  switch (status) {
+    case "matched":
+      return "safe";
+    case "below":
+      return "warn";
+    case "above":
+      return "danger";
+    default:
+      return "neutral";
+  }
+}
+
+function coverageLabel(row) {
+  if (!row || !Number.isFinite(row.coverageRatio)) {
+    return "--";
+  }
+  return formatRate(row.coverageRatio * 100);
+}
+
+function coverageMeta(row) {
+  if (!row) {
+    return "暂无数据";
+  }
+  if (!Number.isFinite(row.coverageRatio)) {
+    return `官方 ${formatToken(row.officialTokens || 0)} · 本地 ${formatToken(row.localTokens || 0)}`;
+  }
+  return `官方 ${formatToken(row.officialTokens || 0)} · 本地 ${formatToken(row.localTokens || 0)} · 差值 ${row.deltaTokens >= 0 ? "+" : "-"}${formatToken(Math.abs(row.deltaTokens || 0))}`;
+}
+
+function scopedCoverageMeta(row, scopeLabel) {
+  if (!row) {
+    return "暂无数据";
+  }
+  return `总览 ${formatToken(row.officialTokens || 0)} · ${scopeLabel} ${formatToken(row.localTokens || 0)} · 剩余 ${formatToken(Math.abs(row.deltaTokens || 0))}`;
+}
+
+function alertDaySessions(data, dayKey) {
+  const merged = data && data.merged ? data.merged : {};
+  const highlights = merged.daySessionHighlights || {};
+  const rows = Array.isArray(highlights[dayKey]) ? highlights[dayKey] : [];
+  if (trendState.scopeType === "model" && trendState.scopeId) {
+    return rows.filter((row) => row.modelId === trendState.scopeId);
+  }
+  if (trendState.scopeType === "project" && trendState.scopeId) {
+    return rows.filter((row) => row.projectId === trendState.scopeId);
+  }
+  return rows;
+}
+
+function alertDayTools(data, dayKey) {
+  const merged = data && data.merged ? data.merged : {};
+  const highlights = merged.dayToolHighlights || {};
+  const rows = Array.isArray(highlights[dayKey]) ? highlights[dayKey] : [];
+  const byToolScope = toolScopeId
+    ? rows.filter((row) => row.id === toolScopeId)
+    : rows;
+  if (trendState.scopeType === "model" && trendState.scopeId) {
+    return byToolScope.filter((row) => Array.isArray(row.modelIds) && row.modelIds.includes(trendState.scopeId));
+  }
+  if (trendState.scopeType === "project" && trendState.scopeId) {
+    return byToolScope.filter((row) => Array.isArray(row.projectIds) && row.projectIds.includes(trendState.scopeId));
+  }
+  return byToolScope;
+}
+
+function renderAlertSessionLinks(data, dayKey) {
+  const rows = alertDaySessions(data, dayKey).slice(0, 2);
+  if (!rows.length) {
+    return "";
+  }
+  return `
+    <div class="alert-session-list">
+      ${rows.map((row) => `
+        <div class="alert-session-row">
+          <div class="alert-session-main">
+            <strong>${sessionDeepLink(row.id) ? `<a class="session-link" href="${escapeHtml(sessionDeepLink(row.id))}">${escapeHtml(truncateLabel(row.title || "Untitled session", 34))}</a>` : escapeHtml(truncateLabel(row.title || "Untitled session", 34))}</strong>
+            <small>${escapeHtml(`${row.project || "--"} · ${row.model || "未识别"}${row.spanMs ? ` · ${formatDuration(Math.round(Number(row.spanMs) / 1000))}` : ""}`)}</small>
+          </div>
+          <span>${escapeHtml(formatToken(row.totalTokens || 0))}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderAlertToolLinks(data, dayKey) {
+  const rows = alertDayTools(data, dayKey).slice(0, 2);
+  if (!rows.length) {
+    return "";
+  }
+  return `
+    <div class="alert-tool-list">
+      ${rows.map((row) => `
+        <div class="alert-tool-row">
+          <div class="alert-tool-main">
+            <strong><span class="alert-tool-dot" style="background:${row.color || "#73e6f7"}"></span>${escapeHtml(row.label || "其他工具")}</strong>
+            <small>${escapeHtml((row.topTools || []).map((tool) => `${tool.label} ${formatInteger(tool.calls || 0)}次`).join(" / ") || "暂无工具样本")}</small>
+          </div>
+          <span>${escapeHtml(`${formatInteger(row.calls || 0)} 次`)}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderCoverageTrend(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const scopedEntry = trendScopeEntry(data);
+  const usingScope = Boolean(scopedEntry && scopedEntry.coverageTrend);
+  const trend = usingScope ? scopedEntry.coverageTrend || {} : merged.coverageTrend || {};
+  const rows = Array.isArray(trend.rows) ? trend.rows : [];
+  const alerts = Array.isArray(trend.alerts) ? trend.alerts : [];
+  const averageCoverage = Number(trend.averageCoverageRatio);
+  const averageAlignment = Number(trend.averageAlignmentRatio);
+  const bestDay = trend.bestDay || null;
+  const worstDay = trend.worstDay || null;
+  const matchedDays = Math.max(0, Number(trend.matchedDays) || 0);
+  const mode = trend.mode || "official_vs_local";
+  const scopeLabel = scopedEntry ? `${trendScopeTypeLabel(trendState.scopeType)} ${scopedEntry.label || trendState.scopeId}` : "当前范围";
+
+  setText(el.coverageSource, `来源 ${sourceLabel(usingScope ? "scope_share" : (merged.sources && merged.sources.coverageTrend))}`);
+  setText(
+    el.coverageMirror,
+    rows.length
+      ? (usingScope ? `${scopeLabel} · 最近 7 天` : `匹配 ${formatInteger(matchedDays)} / ${formatInteger(rows.length)} 天`)
+      : "覆盖率 --"
+  );
+  setText(el.coverageAverageValue, Number.isFinite((usingScope ? averageCoverage : averageAlignment)) ? formatRate((usingScope ? averageCoverage : averageAlignment) * 100) : "--");
+  setText(
+    el.coverageAverageMeta,
+    rows.length
+      ? (
+        usingScope
+          ? `平均占总览本地总量 ${Number.isFinite(averageCoverage) ? formatRate(averageCoverage * 100) : "--"}`
+          : `平均覆盖率 ${Number.isFinite(averageCoverage) ? formatRate(averageCoverage * 100) : "--"}`
+      )
+      : (usingScope ? "暂无当前范围日占比样本" : "暂无官方日桶")
+  );
+  setText(el.coverageBestValue, bestDay ? `${bestDay.label} · ${usingScope ? formatRate((bestDay.coverageRatio || 0) * 100) : coverageLabel(bestDay)}` : "--");
+  setText(el.coverageBestMeta, usingScope ? scopedCoverageMeta(bestDay, scopeLabel) : coverageMeta(bestDay));
+  setText(el.coverageWorstValue, worstDay ? `${worstDay.label} · ${usingScope ? formatRate((worstDay.coverageRatio || 0) * 100) : coverageLabel(worstDay)}` : "--");
+  setText(el.coverageWorstMeta, usingScope ? scopedCoverageMeta(worstDay, scopeLabel) : coverageMeta(worstDay));
+
+  if (!rows.length) {
+    el.coverageAlerts.innerHTML = "";
+    el.coverageTable.innerHTML = `<div class="coverage-empty">${usingScope ? `当前${trendScopeTypeLabel(trendState.scopeType)}暂无最近 7 天占比数据` : "暂无最近 7 天官方 / 本地对照数据"}</div>`;
+    return;
+  }
+
+  el.coverageAlerts.innerHTML = alerts.map((row) => {
+    const tone = coverageTone(row.status);
+    const statusText = usingScope
+      ? (row.status === "below" ? "占比偏低" : row.status === "above" ? "占比偏高" : "需要关注")
+      : (row.status === "below" ? "本地偏低" : row.status === "above" ? "本地偏高" : "需要关注");
+    return `
+      <div class="coverage-alert" data-tone="${tone}">
+        <strong>${escapeHtml(row.label || row.key)} ${escapeHtml(statusText)}</strong>
+        <small>${usingScope ? `${scopeLabel} ${formatRate((row.coverageRatio || 0) * 100)} · 剩余 ${formatToken(Math.abs(row.deltaTokens || 0))}` : `差值 ${row.deltaTokens >= 0 ? "+" : "-"}${formatToken(Math.abs(row.deltaTokens || 0))} · 覆盖率 ${coverageLabel(row)}`}</small>
+        ${renderAlertSessionLinks(data, row.key)}
+        ${renderAlertToolLinks(data, row.key)}
+      </div>
+    `;
+  }).join("");
+
+  el.coverageTable.innerHTML = rows.map((row) => {
+    const tone = coverageTone(row.status);
+    const deltaText = usingScope
+      ? `剩余 ${formatToken(Math.abs(row.deltaTokens || 0))}`
+      : `${row.deltaTokens >= 0 ? "+" : "-"}${formatToken(Math.abs(row.deltaTokens || 0))}`;
+    const coverageText = Number.isFinite(row.coverageRatio) ? formatRate(row.coverageRatio * 100) : "--";
+    const statusText = usingScope
+      ? (row.status === "matched"
+        ? "占比稳定"
+        : row.status === "below"
+          ? "占比偏低"
+          : row.status === "above"
+            ? "占比偏高"
+            : "缺少样本")
+      : (row.status === "matched"
+        ? "基本对齐"
+        : row.status === "below"
+          ? "本地偏低"
+          : row.status === "above"
+            ? "本地偏高"
+            : "缺少对照");
+    return `
+      <div class="coverage-row" data-tone="${tone}">
+        <div class="coverage-main">
+          <strong>${escapeHtml(row.label || row.key)}</strong>
+          <small>${escapeHtml(statusText)} · ${usingScope ? `总览 ${formatToken(row.officialTokens || 0)} · ${scopeLabel} ${formatToken(row.localTokens || 0)}` : `官方 ${formatToken(row.officialTokens || 0)} · 本地 ${formatToken(row.localTokens || 0)}`}</small>
+        </div>
+        <div class="coverage-metrics">
+          <strong>${coverageText}</strong>
+          <small>${deltaText}</small>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderVolatilityTrend(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const scopedEntry = trendScopeEntry(data);
+  const usingScope = Boolean(scopedEntry && scopedEntry.volatility);
+  const trend = usingScope ? scopedEntry.volatility || {} : merged.volatilityTrend || {};
+  const scopedCoverage = usingScope && scopedEntry && scopedEntry.coverageTrend ? scopedEntry.coverageTrend : null;
+  const rows = Array.isArray(trend.rows) ? trend.rows : [];
+  const alerts = Array.isArray(trend.alerts) ? trend.alerts : [];
+  const averageTokens = Number(trend.averageTokens);
+  const peakDay = trend.peakDay || null;
+  const quietDay = trend.quietDay || null;
+
+  setText(el.volatilitySource, `来源 ${sourceLabel(usingScope ? scopedEntry.source : merged.sources && merged.sources.volatilityTrend)}`);
+  setText(
+    el.volatilityMirror,
+    usingScope
+      ? `${trendScopeTypeLabel(trendState.scopeType)} ${scopedEntry.label || trendState.scopeId} · ${Number.isFinite(averageTokens) ? `均值 ${formatToken(averageTokens)}` : "均值 --"}`
+      : (Number.isFinite(averageTokens) ? `均值 ${formatToken(averageTokens)}` : "均值 --")
+  );
+  setText(
+    el.volatilityAverageValue,
+    usingScope && scopedCoverage && Number.isFinite(Number(scopedCoverage.averageCoverageRatio))
+      ? formatRate(Number(scopedCoverage.averageCoverageRatio) * 100)
+      : (Number.isFinite(averageTokens) ? formatToken(averageTokens) : "--")
+  );
+  setText(
+    el.volatilityAverageMeta,
+    rows.length
+      ? (
+        usingScope && scopedCoverage && Number.isFinite(Number(scopedCoverage.averageCoverageRatio))
+          ? `最近 7 天平均占比 · 样本 ${formatInteger(rows.length)} 天`
+          : `样本 ${formatInteger(rows.length)} 天`
+      )
+      : "暂无日趋势"
+  );
+  setText(el.volatilityPeakValue, peakDay ? `${peakDay.label} · ${formatToken(peakDay.totalTokens)}` : "--");
+  setText(el.volatilityPeakMeta, peakDay ? `较均值 ${peakDay.deltaTokens >= 0 ? "+" : "-"}${formatToken(Math.abs(peakDay.deltaTokens || 0))}` : "暂无峰值");
+  setText(el.volatilityQuietValue, quietDay ? `${quietDay.label} · ${formatToken(quietDay.totalTokens)}` : "--");
+  setText(el.volatilityQuietMeta, quietDay ? `较均值 ${quietDay.deltaTokens >= 0 ? "+" : "-"}${formatToken(Math.abs(quietDay.deltaTokens || 0))}` : "暂无低谷");
+
+  if (!rows.length) {
+    el.volatilityAlerts.innerHTML = `<div class="coverage-empty">${usingScope ? `当前${trendScopeTypeLabel(trendState.scopeType)}暂无最近 7 天波动数据` : "暂无最近 7 天波动数据"}</div>`;
+    return;
+  }
+
+  if (!alerts.length) {
+    el.volatilityAlerts.innerHTML = `<div class="coverage-empty">最近 7 天未发现明显异常波动</div>`;
+    return;
+  }
+
+  el.volatilityAlerts.innerHTML = alerts.map((row) => {
+    const tone = row.direction === "high" ? "danger" : "warn";
+    const directionText = row.direction === "high" ? "高于近 7 天均值" : "低于近 7 天均值";
+    return `
+      <div class="coverage-alert" data-tone="${tone}">
+        <strong>${escapeHtml(row.label || row.key)} ${escapeHtml(directionText)}</strong>
+        <small>总量 ${formatToken(row.totalTokens || 0)} · 偏离 ${formatRate(row.deviationRatio * 100)} · 差值 ${row.deltaTokens >= 0 ? "+" : "-"}${formatToken(Math.abs(row.deltaTokens || 0))}</small>
+        ${renderAlertSessionLinks(data, row.key)}
+        ${renderAlertToolLinks(data, row.key)}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSessionStats(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const stats = merged.sessionStats || {};
+  const sessionCount = Math.max(0, Number(stats.sessionCount) || 0);
+  const averageTokens = Number(stats.averageTokens);
+  const medianTokens = Number(stats.medianTokens);
+  const averageSpanMs = Number(stats.averageSpanMs);
+  const longestSession = stats.longestSession || null;
+  const peakSession = stats.peakSession || null;
+  const alerts = Array.isArray(stats.alerts) ? stats.alerts : [];
+
+  setText(el.sessionStatsSource, `来源 ${sourceLabel(merged.sources && merged.sources.sessionStats)}`);
+  setText(el.sessionStatsMirror, sessionCount ? `会话 ${formatInteger(sessionCount)}` : "会话 --");
+  setText(el.sessionStatsCountValue, sessionCount ? formatInteger(sessionCount) : "--");
+  setText(
+    el.sessionStatsCountMeta,
+    Number.isFinite(averageSpanMs) && averageSpanMs > 0
+      ? `平均跨度 ${formatDuration(Math.round(averageSpanMs / 1000))}`
+      : sessionCount ? "暂无跨度均值" : "暂无会话样本"
+  );
+  setText(el.sessionStatsAverageValue, Number.isFinite(averageTokens) ? formatToken(averageTokens) : "--");
+  setText(el.sessionStatsAverageMeta, peakSession ? `峰值 ${formatToken(peakSession.totalTokens || 0)}` : "暂无峰值会话");
+  setText(el.sessionStatsMedianValue, Number.isFinite(medianTokens) ? formatToken(medianTokens) : "--");
+  setText(el.sessionStatsMedianMeta, "更适合看典型会话强度");
+  setText(
+    el.sessionStatsLongestValue,
+    longestSession && Number.isFinite(longestSession.spanMs)
+      ? formatDuration(Math.round(longestSession.spanMs / 1000))
+      : "--"
+  );
+  setText(
+    el.sessionStatsLongestMeta,
+    longestSession ? truncateLabel(longestSession.title, 26) : "暂无会话跨度"
+  );
+
+  if (!sessionCount) {
+    el.sessionStatsAlerts.innerHTML = `<div class="coverage-empty">本月暂无活跃会话统计</div>`;
+    return;
+  }
+
+  if (!alerts.length) {
+    el.sessionStatsAlerts.innerHTML = `<div class="coverage-empty">本月会话分布稳定，暂无重点提示</div>`;
+    return;
+  }
+
+  el.sessionStatsAlerts.innerHTML = alerts.map((row) => {
+    const isPeak = row.type === "peak";
+    const tone = isPeak ? "danger" : "safe";
+    const headline = isPeak ? "峰值会话" : "最长会话";
+    const parts = [];
+    if (row.totalTokens != null) {
+      parts.push(`总量 ${formatToken(row.totalTokens)}`);
+    }
+    if (Number.isFinite(Number(row.spanMs)) && Number(row.spanMs) > 0) {
+      parts.push(`跨度 ${formatDuration(Math.round(Number(row.spanMs) / 1000))}`);
+    }
+    return `
+      <div class="coverage-alert" data-tone="${tone}">
+        <strong>${escapeHtml(headline)} · ${escapeHtml(truncateLabel(row.title || "Untitled session", 34))}</strong>
+        <small>${escapeHtml(parts.join(" · ") || "暂无更多信息")}</small>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderActivityRows(rows) {
+  const maxTokens = rows.reduce((max, row) => Math.max(max, Math.max(0, Number(row.totalTokens) || 0)), 0) || 1;
+  return rows.map((row) => {
+    const ratio = Math.max(0, Math.min(100, ((Number(row.totalTokens) || 0) / maxTokens) * 100));
+    return `
+      <div class="activity-row">
+        <strong>${escapeHtml(row.label || "--")}</strong>
+        <div class="activity-bar"><span style="--activity-ratio:${ratio}%"></span></div>
+        <small>${escapeHtml(formatToken(row.totalTokens || 0))}</small>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderActivityPattern(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const pattern = merged.activityPattern || {};
+  const hours = Array.isArray(pattern.hours) ? pattern.hours : [];
+  const weekdays = Array.isArray(pattern.weekdays) ? pattern.weekdays : [];
+  const peakHour = pattern.peakHour || null;
+  const peakWeekday = pattern.peakWeekday || null;
+  const totalTokens = Math.max(0, Number(pattern.totalTokens) || 0);
+  const nightShare = Number(pattern.nightShare);
+
+  setText(el.activitySource, `来源 ${sourceLabel(merged.sources && merged.sources.activityPattern)}`);
+  setText(el.activityMirror, totalTokens ? `本月北京时间 · ${formatToken(totalTokens)}` : "本月北京时间");
+  setText(el.activityPeakHourValue, peakHour ? `${peakHour.label}` : "--");
+  setText(el.activityPeakHourMeta, peakHour ? `${formatToken(peakHour.totalTokens || 0)} · 本月最活跃小时` : "暂无小时分布");
+  setText(el.activityPeakWeekdayValue, peakWeekday ? peakWeekday.label : "--");
+  setText(el.activityPeakWeekdayMeta, peakWeekday ? `${formatToken(peakWeekday.totalTokens || 0)} · 本月最活跃星期` : "暂无星期分布");
+  setText(el.activityNightShareValue, Number.isFinite(nightShare) ? formatRate(nightShare * 100) : "--");
+  setText(el.activityNightShareMeta, "北京时间 22:00-05:59");
+  setText(el.activityHourMeta, peakHour ? `峰值 ${peakHour.label}` : "暂无数据");
+  setText(el.activityWeekdayMeta, peakWeekday ? `峰值 ${peakWeekday.label}` : "暂无数据");
+
+  if (!totalTokens || !hours.length || !weekdays.length) {
+    el.activityHours.innerHTML = `<div class="coverage-empty">本月暂无活跃时段数据</div>`;
+    el.activityWeekdays.innerHTML = `<div class="coverage-empty">本月暂无星期分布数据</div>`;
+    return;
+  }
+
+  el.activityHours.innerHTML = renderActivityRows(hours);
+  el.activityWeekdays.innerHTML = renderActivityRows(weekdays);
+}
+
+function formatHeatmapRange(startDate, endDate) {
+  if (!startDate || !endDate) {
+    return "--";
+  }
+  return `${startDate.replace(/-/g, "/")} - ${endDate.replace(/-/g, "/")}`;
+}
+
+function heatmapLevel(intensity, tokens) {
+  if (!tokens || intensity <= 0) {
+    return 0;
+  }
+  if (intensity >= 0.8) {
+    return 4;
+  }
+  if (intensity >= 0.55) {
+    return 3;
+  }
+  if (intensity >= 0.3) {
+    return 2;
+  }
+  return 1;
+}
+
+function renderHeatmap(data) {
+  const merged = data && data.merged ? data.merged : {};
+  const heatmap = merged.heatmap || {};
+  const days = Array.isArray(heatmap.days) ? heatmap.days : [];
+  setText(el.heatmapSource, `来源 ${sourceLabel(merged.sources && merged.sources.heatmap)}`);
+  setText(el.heatmapMirror, `活跃 ${formatInteger(heatmap.activeDays || 0)} / ${formatInteger(heatmap.totalDays || 0)} 天`);
+  setText(el.heatmapActiveDays, formatInteger(heatmap.activeDays || 0));
+  setText(el.heatmapActiveMeta, `总量 ${formatToken(heatmap.totalTokens || 0)}`);
+  setText(el.heatmapPeakDay, formatToken(heatmap.maxDayTokens || 0));
+  setText(el.heatmapPeakMeta, heatmap.endDate ? `最近 ${heatmap.endDate}` : "暂无官方日桶");
+  setText(el.heatmapRange, heatmap.startDate && heatmap.endDate ? `${heatmap.startDate.slice(5).replace("-", "/")} - ${heatmap.endDate.slice(5).replace("-", "/")}` : "--");
+  setText(el.heatmapRangeMeta, heatmap.startDate && heatmap.endDate ? formatHeatmapRange(heatmap.startDate, heatmap.endDate) : "等待官方日桶");
+
+  if (!days.length) {
+    el.heatmapGrid.innerHTML = `<div class="heatmap-empty">暂无官方日桶数据</div>`;
+    return;
+  }
+
+  const firstWeekday = Math.max(0, Math.min(6, Number(days[0].weekday) || 0));
+  const blanks = Array.from({ length: firstWeekday }, (_, index) => `<span class="heatmap-cell heatmap-cell-empty" aria-hidden="true" data-index="${index}"></span>`);
+  const cells = days.map((day) => {
+    const level = heatmapLevel(Number(day.intensity) || 0, Number(day.tokens) || 0);
+    return `<span class="heatmap-cell heatmap-level-${level}" title="${escapeHtml(day.date)} · ${escapeHtml(formatToken(day.tokens || 0))}" data-date="${escapeHtml(day.date)}" data-tokens="${Number(day.tokens) || 0}"></span>`;
+  });
+  el.heatmapGrid.innerHTML = `${blanks.join("")}${cells.join("")}`;
 }
 
 function syncTrendControls() {
@@ -745,8 +2149,42 @@ function hideChartTooltip() {
   el.chartTooltip.hidden = true;
 }
 
-function hasTrendBreakdown(stack) {
-  return stack.input > 0 || stack.output > 0 || stack.cached > 0;
+function trendStackValues(row) {
+  const total = Math.max(0, Number(row && row.totalTokens) || 0);
+  const cached = Math.max(0, Number(row && row.cachedTokens) || 0);
+  const input = Math.max(0, (Number(row && row.inputTokens) || 0) - cached);
+  const output = Math.max(0, Number(row && row.outputTokens) || 0);
+  const stackSum = input + cached + output;
+  if (!stackSum) {
+    return { total, input: 0, cached: 0, output: 0 };
+  }
+  return { total, input, cached, output };
+}
+
+function trendDisplayRatios(stack) {
+  const parts = [
+    { key: "input", value: stack.input },
+    { key: "cached", value: stack.cached },
+    { key: "output", value: stack.output }
+  ].filter((part) => part.value > 0);
+  if (!parts.length) {
+    return { hasBreakdown: false, input: 0, cached: 0, output: 0 };
+  }
+  const weighted = parts.map((part) => ({ key: part.key, weight: Math.pow(part.value, 0.42) }));
+  const weightSum = weighted.reduce((sum, part) => sum + part.weight, 0) || 1;
+  const minVisibleRatio = parts.length === 1 ? 1 : 0.12;
+  const preliminary = weighted.map((part) => ({
+    key: part.key,
+    ratio: Math.max(minVisibleRatio, part.weight / weightSum)
+  }));
+  const ratioSum = preliminary.reduce((sum, part) => sum + part.ratio, 0) || 1;
+  const normalized = Object.fromEntries(preliminary.map((part) => [part.key, part.ratio / ratioSum]));
+  return {
+    hasBreakdown: true,
+    input: normalized.input || 0,
+    cached: normalized.cached || 0,
+    output: normalized.output || 0
+  };
 }
 
 function renderTrendSegments(stack) {
@@ -767,6 +2205,18 @@ function renderTrendSegments(stack) {
   return segments.join("");
 }
 
+function trendSourceSummary(data, granularity) {
+  const scope = trendScopeEntry(data);
+  if (scope) {
+    return `${trendGranularityLabel(granularity)} · ${trendWindowLabel(granularity)} · ${trendScopeTypeLabel(trendState.scopeType)} ${scope.label || trendState.scopeId} · 来源 ${sourceLabel(scope.source)}`;
+  }
+  const trend = data && data.merged ? data.merged.trend : null;
+  const sourceRow = trend && trend.sources ? trend.sources[granularity] : null;
+  const totalSource = sourceRow && sourceRow.total ? sourceLabel(sourceRow.total) : "--";
+  const breakdownSource = sourceRow && sourceRow.input ? sourceLabel(sourceRow.input) : "--";
+  return `${trendGranularityLabel(granularity)} · ${trendWindowLabel(granularity)} · 总量${totalSource} / 拆分${breakdownSource}`;
+}
+
 function positionChartTooltip(clientX, targetRect) {
   const wrapRect = el.trendChartWrap.getBoundingClientRect();
   const tooltipRect = el.chartTooltip.getBoundingClientRect();
@@ -782,7 +2232,7 @@ function positionChartTooltip(clientX, targetRect) {
 
 function showChartTooltip(row, clientX, targetRect) {
   const stack = trendStackValues(row);
-  const hasBreakdown = hasTrendBreakdown(stack);
+  const hasBreakdown = stack.input > 0 || stack.cached > 0 || stack.output > 0;
   setText(el.chartTooltipTitle, row.fullLabel || row.label || "--");
   setText(el.chartTooltipTotal, `总量 ${formatToken(stack.total)}`);
   setText(el.chartTooltipInput, `输入 ${hasBreakdown ? formatToken(stack.input) : "--"}`);
@@ -794,12 +2244,29 @@ function showChartTooltip(row, clientX, targetRect) {
 
 function renderTrend(data) {
   syncTrendControls();
-  const rows = data.timeline
-    && data.timeline.metrics
-    && data.timeline.metrics.total
-    && Array.isArray(data.timeline.metrics.total[trendState.granularity])
-    ? sliceTrendRows(data.timeline.metrics.total[trendState.granularity], trendState.granularity)
-    : [];
+  const scope = trendScopeEntry(data);
+  if (trendState.scopeType !== "all" && !scope) {
+    trendState.scopeType = "all";
+    trendState.scopeId = null;
+  }
+  setText(el.trendScopeLabel, currentTrendScopeLabel(data));
+  syncScopedRowState();
+  const trend = data && data.merged ? data.merged.trend : null;
+  const selectedScope = trendScopeEntry(data);
+  const scopedRows = selectedScope
+    && selectedScope.metrics
+    && selectedScope.metrics.total
+    && Array.isArray(selectedScope.metrics.total[trendState.granularity])
+    ? selectedScope.metrics.total[trendState.granularity]
+    : null;
+  const rows = scopedRows
+    ? sliceTrendRows(scopedRows, trendState.granularity)
+    : trend
+      && trend.metrics
+      && trend.metrics.total
+      && Array.isArray(trend.metrics.total[trendState.granularity])
+      ? sliceTrendRows(trend.metrics.total[trendState.granularity], trendState.granularity)
+      : [];
   setText(el.trendSource, trendSourceSummary(data, trendState.granularity));
 
   if (!rows.length) {
@@ -824,7 +2291,6 @@ function renderTrend(data) {
 
   const bars = [...el.trendChart.querySelectorAll(".trend-bar")];
   let activeIndex = -1;
-  const chartWrap = el.trendChartWrap;
 
   function activateIndex(index, clientX) {
     if (!bars.length || index < 0 || index >= bars.length) {
@@ -844,8 +2310,7 @@ function renderTrend(data) {
     let minDistance = Number.POSITIVE_INFINITY;
     bars.forEach((bar, index) => {
       const rect = bar.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const distance = Math.abs(clientX - centerX);
+      const distance = Math.abs(clientX - (rect.left + rect.width / 2));
       if (distance < minDistance) {
         minDistance = distance;
         foundIndex = index;
@@ -864,29 +2329,24 @@ function renderTrend(data) {
     activateIndex(nearestIndex(clientX), clientX);
   }
 
-  chartWrap.onpointerenter = (event) => {
-    handlePointer(event.clientX);
-  };
-  chartWrap.onpointermove = (event) => {
-    handlePointer(event.clientX);
-  };
-  chartWrap.onclick = (event) => {
-    handlePointer(event.clientX);
-  };
-  chartWrap.onpointerleave = () => {
-    clearActiveState();
-  };
+  el.trendChartWrap.onpointerenter = (event) => handlePointer(event.clientX);
+  el.trendChartWrap.onpointermove = (event) => handlePointer(event.clientX);
+  el.trendChartWrap.onclick = (event) => handlePointer(event.clientX);
+  el.trendChartWrap.onpointerleave = clearActiveState;
 
   bars.forEach((bar, index) => {
     bar.onpointerenter = (event) => activateIndex(index, event.clientX);
     bar.onclick = (event) => activateIndex(index, event.clientX);
-    bar.onfocus = () => activateIndex(index, bar.getBoundingClientRect().left + bar.getBoundingClientRect().width / 2);
+    bar.onfocus = () => {
+      const rect = bar.getBoundingClientRect();
+      activateIndex(index, rect.left + rect.width / 2);
+    };
     bar.onblur = clearActiveState;
   });
 }
 
 function renderSessions(data) {
-  const rows = Array.isArray(data.topSessions) ? data.topSessions : [];
+  const rows = data && data.merged && Array.isArray(data.merged.topSessions) ? data.merged.topSessions : [];
   if (!rows.length) {
     el.sessionList.innerHTML = `<div class="session-row"><div class="session-title"><strong>暂无会话数据</strong><small>等待采集器生成样本</small></div><strong>--</strong></div>`;
     return;
@@ -894,11 +2354,28 @@ function renderSessions(data) {
   el.sessionList.innerHTML = rows.slice(0, 8).map((row) => `
     <div class="session-row">
       <div class="session-title">
-        <strong>${escapeHtml(row.title || "Untitled session")}</strong>
+        <strong>${sessionDeepLink(row.id) ? `<a class="session-link" href="${escapeHtml(sessionDeepLink(row.id))}">${escapeHtml(row.title || "Untitled session")}</a>` : escapeHtml(row.title || "Untitled session")}</strong>
         <small>
-          <span>${escapeHtml(row.category || "其他")} · ${escapeHtml(row.cwdDisplay || row.cwd || "")}</span>
+          <span>${escapeHtml(row.category || "其他")} · ${escapeHtml(row.project || row.cwdDisplay || row.cwd || "")} · ${escapeHtml(row.model || "未识别")}${row.spanMs ? ` · ${escapeHtml(formatDuration(Math.round(Number(row.spanMs) / 1000)))}` : ""}</span>
           ${row.classificationReason ? `<span class="session-reason-chip" data-tooltip="${escapeHtml(row.classificationReason)}">分类依据</span>` : ""}
         </small>
+        ${row.hasBreakdown ? `
+          <small class="session-breakdown">
+            <span>输入 ${escapeHtml(formatToken(row.freshInputTokens || 0))}</span>
+            <span>输出 ${escapeHtml(formatToken(row.outputTokens || 0))}</span>
+            <span>缓存 ${escapeHtml(formatToken(row.cachedTokens || 0))}</span>
+          </small>
+        ` : `
+          <small class="session-breakdown session-note">
+            <span>仅有总量，缺少输入 / 输出 / 缓存拆分样本</span>
+          </small>
+        `}
+        ${row.toolCalls ? `
+          <small class="session-breakdown">
+            <span>${escapeHtml(row.toolBucket || "工具调用")} ${escapeHtml(formatInteger(row.toolCalls || 0))} 次</span>
+            ${(Array.isArray(row.topTools) ? row.topTools : []).slice(0, 2).map((tool) => `<span>${escapeHtml(tool.label || "未识别")} ${escapeHtml(formatInteger(tool.calls || 0))}</span>`).join("")}
+          </small>
+        ` : ""}
       </div>
       <strong>${formatToken(row.totalTokens)}</strong>
     </div>
@@ -907,18 +2384,7 @@ function renderSessions(data) {
 
 function scheduleSectionAnimations(data, delays) {
   clearScheduledAnimations();
-  scheduleAnimation((delays.hero || 0) + 160, () => animateQuota(data));
-  scheduleAnimation((delays.summaryToday || 0) + 170, () => animateSummaryToday(data));
-  scheduleAnimation((delays.tokenPanel || 0) + 180, () => animateTokenTotals(data));
-  scheduleAnimation((delays.distributionPanel || 0) + 180, () => animateDistributionTotals(data));
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  scheduleAnimation((delays.topGrid || 0) + 180, () => animateQuota(data));
 }
 
 async function loadSettings() {
@@ -955,9 +2421,113 @@ async function initializeData() {
   return payload;
 }
 
+async function pruneArchive() {
+  const response = await fetch(`/api/archive/prune?ts=${Date.now()}`, {
+    method: "POST"
+  });
+  const payload = await response.json();
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || `HTTP ${response.status}`);
+  }
+  return payload;
+}
+
+async function vacuumArchive() {
+  const response = await fetch(`/api/archive/vacuum?ts=${Date.now()}`, {
+    method: "POST"
+  });
+  const payload = await response.json();
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || `HTTP ${response.status}`);
+  }
+  return payload;
+}
+
+async function resetArchive() {
+  const response = await fetch(`/api/archive/reset?ts=${Date.now()}`, {
+    method: "POST"
+  });
+  const payload = await response.json();
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || `HTTP ${response.status}`);
+  }
+  return payload;
+}
+
 function setSettingsStatus(text, tone) {
   setText(el.settingsStatus, text);
   el.settingsStatus.dataset.tone = tone || "muted";
+}
+
+function toggleExportMenu(open) {
+  exportMenuOpen = Boolean(open) && !requiresInitialization;
+  el.exportMenu.hidden = !exportMenuOpen;
+  el.exportButton.setAttribute("aria-expanded", exportMenuOpen ? "true" : "false");
+  document.body.classList.toggle("export-menu-open", exportMenuOpen);
+}
+
+function closeExportMenu() {
+  toggleExportMenu(false);
+}
+
+function triggerDownload(url) {
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "";
+  anchor.rel = "noopener";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+}
+
+function currentDateOnly(daysOffset = 0) {
+  const now = new Date();
+  const shifted = new Date(now.getTime() + daysOffset * 24 * 60 * 60 * 1000);
+  return shifted.toISOString().slice(0, 10);
+}
+
+function promptDateRange() {
+  const from = window.prompt("开始日期（YYYY-MM-DD）", currentDateOnly(-30));
+  if (from == null) {
+    return null;
+  }
+  const to = window.prompt("结束日期（YYYY-MM-DD）", currentDateOnly(0));
+  if (to == null) {
+    return null;
+  }
+  const pattern = /^\d{4}-\d{2}-\d{2}$/;
+  if (!pattern.test(from.trim()) || !pattern.test(to.trim())) {
+    window.alert("日期格式不正确，请使用 YYYY-MM-DD");
+    return null;
+  }
+  return {
+    from: from.trim(),
+    to: to.trim()
+  };
+}
+
+function buildCurrentViewQuery() {
+  const params = new URLSearchParams();
+  params.set("force", "1");
+  params.set("ts", String(Date.now()));
+  params.set("granularity", trendState.granularity || "day");
+  params.set("trendScopeType", trendState.scopeType || "all");
+  if (trendState.scopeId) {
+    params.set("trendScopeId", trendState.scopeId);
+  }
+  if (toolScopeId) {
+    params.set("toolScopeId", toolScopeId);
+  }
+  return params.toString();
+}
+
+function buildScopedExportQuery(type) {
+  const params = new URLSearchParams();
+  params.set("ts", String(Date.now()));
+  if (trendState.scopeType === type && trendState.scopeId) {
+    params.set("id", trendState.scopeId);
+  }
+  return params.toString();
 }
 
 function applyInitializationMode(settings) {
@@ -966,11 +2536,16 @@ function applyInitializationMode(settings) {
   el.settingsCloseButton.hidden = requiresInitialization;
   el.dismissSettingsButton.hidden = requiresInitialization;
   el.refreshButton.disabled = requiresInitialization;
+  el.exportButton.disabled = requiresInitialization;
   if (requiresInitialization) {
-    setText(el.initializeHint, "首次使用必须先执行初始化，生成首批缓存和看板数据。");
-  } else {
-    setText(el.initializeHint, "新安装后可先执行一次完整采集，生成本地缓存和首屏数据。");
+    closeExportMenu();
   }
+  setText(
+    el.initializeHint,
+    requiresInitialization
+      ? "首次使用必须先执行初始化，生成首批缓存和看板数据。"
+      : "新安装后可先执行一次完整采集，生成本地缓存和首屏数据。"
+  );
 }
 
 async function syncSettingsPanel() {
@@ -984,7 +2559,7 @@ async function syncSettingsPanel() {
   const generatedText = settings.generatedAt
     ? `最近更新 ${new Date(settings.generatedAt).toLocaleString()}`
     : "尚未生成缓存";
-  const officialText = settings.officialProfileEnabled === false ? "官方校对已关闭" : "官方校对已开启";
+  const officialText = settings.officialProfileEnabled === false ? "官方数据已关闭" : "官方数据已开启";
   const retentionText = settings.snapshotRetentionDays > 0 ? `快照保留 ${settings.snapshotRetentionDays} 天` : "快照永久保留";
   setSettingsStatus(`${initText} · ${generatedText} · ${officialText} · ${retentionText}`, settings.initialized ? "ok" : "muted");
   return settings;
@@ -993,6 +2568,9 @@ async function syncSettingsPanel() {
 function toggleSettingsModal(open) {
   if (!open && requiresInitialization) {
     return;
+  }
+  if (open) {
+    closeExportMenu();
   }
   el.settingsModal.hidden = !open;
   el.settingsModal.setAttribute("aria-hidden", open ? "false" : "true");
@@ -1040,7 +2618,6 @@ async function refreshData(forceCollect = false) {
         const currentForceCollect = pendingRefreshForceCollect;
         pendingRefreshRequested = false;
         pendingRefreshForceCollect = false;
-
         const loadingStartedAt = performance.now();
         let data;
         clearScheduledAnimations();
@@ -1049,13 +2626,23 @@ async function refreshData(forceCollect = false) {
           data = await loadData(currentForceCollect);
           latestPayload = data;
           renderQuota(data);
-          renderTotals(data);
-          renderSourceStatus(data);
+          renderLimitPanel(data);
+          renderTokenPanel(data);
           renderCategories(data);
+          renderCacheEfficiency(data);
+          renderModels(data);
+          renderProjects(data);
+          renderToolUsage(data);
+          renderReconciliation(data);
+          renderArchiveStatus(data);
+          renderCoverageTrend(data);
+          renderVolatilityTrend(data);
+          renderSessionStats(data);
+          renderActivityPattern(data);
+          renderHeatmap(data);
           renderTrend(data);
           renderSessions(data);
-          const generated = data.generatedAt ? new Date(data.generatedAt).toLocaleString() : "--";
-          setText(el.lastUpdated, `更新 ${generated}`);
+          setText(el.lastUpdated, data.generatedAt ? `更新 ${new Date(data.generatedAt).toLocaleString()}` : "--");
         } catch (error) {
           if (error && error.code === "NOT_INITIALIZED") {
             setText(el.lastUpdated, "等待初始化");
@@ -1079,7 +2666,7 @@ async function refreshData(forceCollect = false) {
       }
     } finally {
       activeRefreshPromise = null;
-      el.refreshButton.disabled = false;
+      el.refreshButton.disabled = requiresInitialization;
       setLoading(false);
     }
   })();
@@ -1088,7 +2675,61 @@ async function refreshData(forceCollect = false) {
 }
 
 el.refreshButton.addEventListener("click", () => refreshData(true));
+el.exportButton.addEventListener("click", () => {
+  toggleExportMenu(!exportMenuOpen);
+});
+el.exportCurrentButton.addEventListener("click", () => {
+  closeExportMenu();
+  triggerDownload(`/api/export/current.json?force=1&ts=${Date.now()}`);
+});
+el.exportCurrentViewButton.addEventListener("click", () => {
+  closeExportMenu();
+  triggerDownload(`/api/export/view.json?${buildCurrentViewQuery()}`);
+});
+el.exportModelsButton.addEventListener("click", () => {
+  closeExportMenu();
+  triggerDownload(`/api/export/models.json?${buildScopedExportQuery("model")}`);
+});
+el.exportProjectsButton.addEventListener("click", () => {
+  closeExportMenu();
+  triggerDownload(`/api/export/projects.json?${buildScopedExportQuery("project")}`);
+});
+el.exportHistoryButton.addEventListener("click", () => {
+  closeExportMenu();
+  triggerDownload(`/api/export/history.csv?limit=1000&ts=${Date.now()}`);
+});
+el.exportHistoryRangeButton.addEventListener("click", () => {
+  closeExportMenu();
+  const range = promptDateRange();
+  if (!range) {
+    return;
+  }
+  triggerDownload(`/api/export/history.csv?limit=5000&from=${encodeURIComponent(range.from)}&to=${encodeURIComponent(range.to)}&ts=${Date.now()}`);
+});
+el.exportArchiveSummaryButton.addEventListener("click", () => {
+  closeExportMenu();
+  triggerDownload(`/api/export/archive-summary.json?ts=${Date.now()}`);
+});
+el.exportHistoryJsonButton.addEventListener("click", () => {
+  closeExportMenu();
+  triggerDownload(`/api/export/history.json?limit=1000&ts=${Date.now()}`);
+});
+el.exportHistoryRangeJsonButton.addEventListener("click", () => {
+  closeExportMenu();
+  const range = promptDateRange();
+  if (!range) {
+    return;
+  }
+  triggerDownload(`/api/export/history.json?limit=5000&from=${encodeURIComponent(range.from)}&to=${encodeURIComponent(range.to)}&ts=${Date.now()}`);
+});
 el.settingsButton.addEventListener("click", () => toggleSettingsModal(true));
+el.trendScopeReset.addEventListener("click", () => {
+  trendState.scopeType = "all";
+  trendState.scopeId = null;
+  if (latestPayload) {
+    renderTrend(latestPayload);
+  }
+});
 el.settingsCloseButton.addEventListener("click", closeSettingsModal);
 el.dismissSettingsButton.addEventListener("click", closeSettingsModal);
 el.settingsModal.addEventListener("click", (event) => {
@@ -1096,11 +2737,73 @@ el.settingsModal.addEventListener("click", (event) => {
     closeSettingsModal();
   }
 });
+document.addEventListener("click", (event) => {
+  if (!exportMenuOpen) {
+    return;
+  }
+  if (event.target === el.exportButton || el.exportButton.contains(event.target)) {
+    return;
+  }
+  if (event.target === el.exportMenu || el.exportMenu.contains(event.target)) {
+    return;
+  }
+  closeExportMenu();
+});
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && exportMenuOpen) {
+    closeExportMenu();
+    return;
+  }
   if (event.key === "Escape" && !el.settingsModal.hidden && !requiresInitialization) {
     closeSettingsModal();
   }
 });
+
+el.modelTable.addEventListener("click", (event) => {
+  const button = event.target.closest(".model-row[data-scope-id]");
+  if (!button) {
+    return;
+  }
+  toggleTrendScope("model", button.dataset.scopeId);
+});
+
+el.projectTable.addEventListener("click", (event) => {
+  const button = event.target.closest(".project-row[data-scope-id]");
+  if (!button) {
+    return;
+  }
+  toggleTrendScope("project", button.dataset.scopeId);
+});
+
+el.toolTable.addEventListener("click", (event) => {
+  const button = event.target.closest(".tool-row[data-tool-id]");
+  if (!button) {
+    return;
+  }
+  toolScopeId = toolScopeId === button.dataset.toolId ? null : button.dataset.toolId;
+  if (latestPayload) {
+    renderToolUsage(latestPayload);
+    renderCoverageTrend(latestPayload);
+    renderVolatilityTrend(latestPayload);
+  }
+});
+
+function toggleTrendScope(scopeType, scopeId) {
+  if (!scopeType || !scopeId) {
+    return;
+  }
+  if (trendState.scopeType === scopeType && trendState.scopeId === scopeId) {
+    trendState.scopeType = "all";
+    trendState.scopeId = null;
+  } else {
+    trendState.scopeType = scopeType;
+    trendState.scopeId = scopeId;
+  }
+  if (latestPayload) {
+    renderTrend(latestPayload);
+  }
+}
+
 el.saveSettingsButton.addEventListener("click", async () => {
   const minutes = Math.max(1, Number(el.refreshMinutesInput.value) || 1);
   const officialProfileEnabled = Boolean(el.officialProfileEnabledInput.checked);
@@ -1114,7 +2817,7 @@ el.saveSettingsButton.addEventListener("click", async () => {
       snapshotRetentionDays
     });
     setPollInterval(result.refreshMinutes || minutes);
-    const officialText = result.officialProfileEnabled === false ? "官方校对已关闭" : "官方校对已开启";
+    const officialText = result.officialProfileEnabled === false ? "官方数据已关闭" : "官方数据已开启";
     const retentionText = result.snapshotRetentionDays > 0 ? `快照保留 ${result.snapshotRetentionDays} 天` : "快照永久保留";
     setSettingsStatus(`已保存，每 ${result.refreshMinutes || minutes} 分钟更新一次 · ${officialText} · ${retentionText}`, "ok");
     await refreshData(true);
@@ -1125,6 +2828,7 @@ el.saveSettingsButton.addEventListener("click", async () => {
     el.saveSettingsButton.disabled = false;
   }
 });
+
 el.initializeButton.addEventListener("click", async () => {
   el.initializeButton.disabled = true;
   setSettingsStatus("正在执行初始化采集...", "muted");
@@ -1133,13 +2837,79 @@ el.initializeButton.addEventListener("click", async () => {
     setSettingsStatus("初始化完成，已生成首批缓存数据", "ok");
     requiresInitialization = false;
     document.body.classList.remove("requires-initialization");
-    await refreshData(false);
+    await refreshData(true);
     await syncSettingsPanel();
     closeSettingsModal();
   } catch (error) {
     setSettingsStatus(`初始化失败：${error.message}`, "error");
   } finally {
     el.initializeButton.disabled = false;
+  }
+});
+
+el.archivePruneButton.addEventListener("click", async () => {
+  el.archivePruneButton.disabled = true;
+  el.archiveVacuumButton.disabled = true;
+  el.archiveResetButton.disabled = true;
+  setText(el.archivePruneMeta, "正在清理超期快照...");
+  try {
+    const result = await pruneArchive();
+    setText(
+      el.archivePruneMeta,
+      result.retentionDays > 0
+        ? `已清理 ${formatInteger(result.pruned || 0)} 条，当前保留 ${result.retentionDays} 天`
+        : "当前为永久保留，未执行清理"
+    );
+    await refreshData(true);
+  } catch (error) {
+    setText(el.archivePruneMeta, `清理失败：${error.message}`);
+  } finally {
+    if (latestPayload) {
+      renderArchiveStatus(latestPayload);
+    }
+  }
+});
+
+el.archiveVacuumButton.addEventListener("click", async () => {
+  el.archivePruneButton.disabled = true;
+  el.archiveVacuumButton.disabled = true;
+  el.archiveResetButton.disabled = true;
+  setText(el.archivePruneMeta, "正在压缩归档库...");
+  try {
+    const result = await vacuumArchive();
+    setText(
+      el.archivePruneMeta,
+      `已压缩归档，释放 ${formatBytes(result.reclaimedBytes || 0)}`
+    );
+    await refreshData(true);
+  } catch (error) {
+    setText(el.archivePruneMeta, `压缩失败：${error.message}`);
+  } finally {
+    if (latestPayload) {
+      renderArchiveStatus(latestPayload);
+    }
+  }
+});
+
+el.archiveResetButton.addEventListener("click", async () => {
+  const confirmed = window.confirm("将清空本地历史归档快照。当前看板会在下一次采集后重新生成新的归档记录。是否继续？");
+  if (!confirmed) {
+    return;
+  }
+  el.archivePruneButton.disabled = true;
+  el.archiveVacuumButton.disabled = true;
+  el.archiveResetButton.disabled = true;
+  setText(el.archivePruneMeta, "正在清空归档库...");
+  try {
+    const result = await resetArchive();
+    setText(el.archivePruneMeta, `已清空 ${formatInteger(result.deleted || 0)} 条归档快照`);
+    await refreshData(true);
+  } catch (error) {
+    setText(el.archivePruneMeta, `清空失败：${error.message}`);
+  } finally {
+    if (latestPayload) {
+      renderArchiveStatus(latestPayload);
+    }
   }
 });
 
@@ -1152,7 +2922,6 @@ el.initializeButton.addEventListener("click", async () => {
   button.addEventListener("click", () => {
     trendState.granularity = button.dataset.granularity;
     if (latestPayload) {
-      renderSourceStatus(latestPayload);
       renderTrend(latestPayload);
     }
   });
@@ -1164,7 +2933,7 @@ async function bootstrap() {
   try {
     settings = await syncSettingsPanel();
   } catch {
-    // Ignore settings bootstrap failures and still render cached dashboard data.
+    // Ignore settings bootstrap failures and still try to load dashboard data.
   }
   if (settings && settings.initialized === false) {
     setText(el.lastUpdated, "等待初始化");

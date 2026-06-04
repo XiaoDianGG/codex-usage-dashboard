@@ -84,20 +84,39 @@ function requestUrl(url) {
     const target = new URL(url);
     const client = target.protocol === "https:" ? https : http;
     const req = client.request(target, { method: "GET" }, (res) => {
-      res.resume();
-      resolve(res.statusCode || 0);
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", (chunk) => {
+        if (body.length < 4096) {
+          body += chunk;
+        }
+      });
+      res.on("end", () => {
+        resolve({
+          statusCode: res.statusCode || 0,
+          body
+        });
+      });
     });
     req.on("error", reject);
     req.end();
   });
 }
 
+function isDashboardReady(response) {
+  if (!response || response.statusCode !== 200) {
+    return false;
+  }
+  const body = String(response.body || "");
+  return body.includes("Codex Usage Dashboard") || body.includes("用量看板");
+}
+
 async function waitForDashboard(url, timeoutMs = 10000) {
   const startedAt = Date.now();
   while (Date.now() - startedAt < timeoutMs) {
     try {
-      const statusCode = await requestUrl(url);
-      if (statusCode > 0) {
+      const response = await requestUrl(url);
+      if (isDashboardReady(response)) {
         return true;
       }
     } catch {
