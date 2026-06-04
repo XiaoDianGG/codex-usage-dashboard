@@ -1,6 +1,6 @@
 {
   "name": "codex-usage-dashboard",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": false,
   "description": "Local dashboard for Codex token and quota usage.",
   "type": "commonjs",
