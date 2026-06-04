@@ -682,6 +682,8 @@ async function parseJsonlFile(filePath) {
     toolNames: [],
     toolInputs: [],
     toolEvents: [],
+    userMessageTimestamps: [],
+    assistantMessageTimestamps: [],
     localImageCount: 0,
     threadModel: "",
     events: []
@@ -727,9 +729,16 @@ async function parseJsonlFile(filePath) {
       if (text && session.userTexts.length < 8) {
         session.userTexts.push(text.slice(0, 500));
       }
+      if (Number.isFinite(ts)) {
+        session.userMessageTimestamps.push(ts);
+      }
       if (Array.isArray(payload.local_images)) {
         session.localImageCount += payload.local_images.length;
       }
+    }
+
+    if (row.type === "response_item" && payload && payload.type === "message" && payload.role === "assistant" && Number.isFinite(ts)) {
+      session.assistantMessageTimestamps.push(ts);
     }
 
     if (row.type === "response_item" && payload && (payload.type === "function_call" || payload.type === "custom_tool_call")) {
@@ -1361,8 +1370,8 @@ function buildOfficialHeatmap(rows) {
   const daily = Array.isArray(rows)
     ? rows
       .map((row) => ({
-        startDate: String(row.startDate || ""),
-        tokens: Math.max(0, Number(row.tokens) || 0)
+        startDate: String(row.startDate || row.key || ""),
+        tokens: Math.max(0, Number(row.tokens ?? row.totalTokens) || 0)
       }))
       .filter((row) => row.startDate)
       .sort((a, b) => a.startDate.localeCompare(b.startDate))
@@ -1412,7 +1421,8 @@ function buildOfficialHeatmap(rows) {
   };
 }
 
-function buildCoverageTrend(officialDayRows, localDayRows) {
+function buildCoverageTrend(officialDayRows, localDayRows, options = {}) {
+  const localTailKeys = new Set(Array.isArray(options.localTailKeys) ? options.localTailKeys : []);
   const officialRows = Array.isArray(officialDayRows) ? officialDayRows.slice(-7) : [];
   if (!officialRows.length) {
     return {
@@ -1425,18 +1435,23 @@ function buildCoverageTrend(officialDayRows, localDayRows) {
   }
   const localMap = new Map((Array.isArray(localDayRows) ? localDayRows : []).map((row) => [row.key, row]));
   const rows = officialRows.map((officialRow) => {
-    const officialTotal = Math.max(0, Number(officialRow.totalTokens) || 0);
+    const isLocalTail = localTailKeys.has(officialRow.key) || Boolean(officialRow.localTail);
     const localRow = localMap.get(officialRow.key);
     const localTotal = Math.max(0, Number(localRow && localRow.totalTokens) || 0);
-    const deltaTokens = officialTotal - localTotal;
+    const officialTotal = isLocalTail
+      ? localTotal
+      : Math.max(0, Number(officialRow.totalTokens) || 0);
+    const deltaTokens = isLocalTail ? 0 : officialTotal - localTotal;
     let coverageRatio = null;
     if (officialTotal > 0) {
       coverageRatio = localTotal / officialTotal;
     } else if (localTotal === 0) {
       coverageRatio = 1;
     }
-    const gapRatio = officialTotal > 0 ? Math.abs(deltaTokens) / officialTotal : 0;
-    const status = coverageRatio == null
+    const gapRatio = isLocalTail ? 0 : (officialTotal > 0 ? Math.abs(deltaTokens) / officialTotal : 0);
+    const status = isLocalTail
+      ? "matched"
+      : coverageRatio == null
       ? "unbounded"
       : coverageRatio >= 0.95 && coverageRatio <= 1.05
         ? "matched"
@@ -1452,10 +1467,11 @@ function buildCoverageTrend(officialDayRows, localDayRows) {
       deltaTokens,
       coverageRatio,
       gapRatio,
-      status
+      status,
+      localTail: isLocalTail
     };
   });
-  const rowsWithCoverage = rows.filter((row) => Number.isFinite(row.coverageRatio));
+  const rowsWithCoverage = rows.filter((row) => Number.isFinite(row.coverageRatio) && !row.localTail);
   const averageCoverageRatio = rowsWithCoverage.length
     ? rowsWithCoverage.reduce((sum, row) => sum + row.coverageRatio, 0) / rowsWithCoverage.length
     : null;
@@ -1465,7 +1481,7 @@ function buildCoverageTrend(officialDayRows, localDayRows) {
       return sum + Math.max(0, 1 - Math.abs(1 - coverage));
     }, 0) / rowsWithCoverage.length
     : null;
-  const matchedDays = rows.filter((row) => row.status === "matched").length;
+  const matchedDays = rows.filter((row) => row.status === "matched" && !row.localTail).length;
   const ranked = rowsWithCoverage.slice().sort((a, b) => a.gapRatio - b.gapRatio);
   const alerts = rowsWithCoverage
     .filter((row) => row.status !== "matched" && row.gapRatio >= 0.15)
@@ -1607,7 +1623,35 @@ function isoDateBeijing(timestamp) {
   return new Date(ms + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
-function buildActivityPattern(hourBuckets, weekdayBuckets) {
+function weekdayLabelFromIndex(index) {
+  return ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][index] || "--";
+}
+
+function formatMonthDay(dateKey) {
+  const text = String(dateKey || "");
+  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text.slice(5).replace("-", "/") : text;
+}
+
+function ensureActivityDay(activityDayMap, dateKey, weekdayIndex) {
+  if (!activityDayMap.has(dateKey)) {
+    activityDayMap.set(dateKey, {
+      dateKey,
+      weekday: weekdayIndex,
+      weekdayLabel: weekdayLabelFromIndex(weekdayIndex),
+      dateLabel: formatMonthDay(dateKey),
+      totalTokens: 0,
+      hours: Array.from({ length: 24 }, (_, hour) => ({
+        key: `${dateKey}-${String(hour).padStart(2, "0")}`,
+        label: `${String(hour).padStart(2, "0")}:00`,
+        hour,
+        totalTokens: 0
+      }))
+    });
+  }
+  return activityDayMap.get(dateKey);
+}
+
+function buildActivityPattern(hourBuckets, weekdayBuckets, activityDayMap) {
   const hours = Array.from({ length: 24 }, (_, hour) => ({
     key: String(hour).padStart(2, "0"),
     label: `${String(hour).padStart(2, "0")}:00`,
@@ -1621,15 +1665,52 @@ function buildActivityPattern(hourBuckets, weekdayBuckets) {
     weekday: index,
     totalTokens: Math.max(0, Number(weekdayBuckets[index]) || 0)
   }));
+  const recentDays = Array.from(activityDayMap.values())
+    .sort((a, b) => b.dateKey.localeCompare(a.dateKey))
+    .slice(0, 7)
+    .sort((a, b) => a.dateKey.localeCompare(b.dateKey))
+    .map((day) => ({
+      key: day.dateKey,
+      dateKey: day.dateKey,
+      label: day.weekdayLabel,
+      weekday: day.weekday,
+      weekdayLabel: day.weekdayLabel,
+      dateLabel: day.dateLabel,
+      fullLabel: `${day.weekdayLabel} ${day.dateLabel}`,
+      totalTokens: Math.max(0, Number(day.totalTokens) || 0)
+    }));
   const totalTokens = hours.reduce((sum, row) => sum + row.totalTokens, 0);
   const peakHour = hours.slice().sort((a, b) => b.totalTokens - a.totalTokens)[0] || null;
   const peakWeekday = weekdays.slice().sort((a, b) => b.totalTokens - a.totalTokens)[0] || null;
   const nightTokens = hours
     .filter((row) => row.hour < 6 || row.hour >= 22)
     .reduce((sum, row) => sum + row.totalTokens, 0);
+  const latestDay = recentDays.length ? recentDays[recentDays.length - 1] : null;
+  const latestDayHours = latestDay && activityDayMap.has(latestDay.dateKey)
+    ? activityDayMap.get(latestDay.dateKey).hours.map((row) => ({
+        ...row,
+        totalTokens: Math.max(0, Number(row.totalTokens) || 0)
+      }))
+    : [];
+  const latestDayPeakHour = latestDayHours.slice().sort((a, b) => b.totalTokens - a.totalTokens)[0] || null;
+  const dayHours = Object.fromEntries(
+    recentDays.map((day) => [
+      day.dateKey,
+      (activityDayMap.get(day.dateKey)?.hours || []).map((row) => ({
+        ...row,
+        totalTokens: Math.max(0, Number(row.totalTokens) || 0)
+      }))
+    ])
+  );
   return {
     hours,
     weekdays,
+    recentDays,
+    latestDateKey: latestDay ? latestDay.dateKey : null,
+    latestDay,
+    latestDayHours,
+    latestDayPeakHour,
+    dayHours,
     totalTokens,
     peakHour,
     peakWeekday,
@@ -2041,10 +2122,46 @@ function mergeTimelineRows(primaryRows, breakdownRows) {
   });
 }
 
+function mergeTimelineRowsWithLocalTail(primaryRows, breakdownRows) {
+  const mergedRows = mergeTimelineRows(primaryRows, breakdownRows);
+  const mergedKeys = new Set(mergedRows.map((row) => row.key));
+  const latestPrimaryKey = Array.isArray(primaryRows) && primaryRows.length
+    ? primaryRows[primaryRows.length - 1].key
+    : null;
+  const localTailRows = (Array.isArray(breakdownRows) ? breakdownRows : [])
+    .filter((row) => {
+      if (!row || !row.key || mergedKeys.has(row.key)) {
+        return false;
+      }
+      if (!latestPrimaryKey) {
+        return true;
+      }
+      return String(row.key) > String(latestPrimaryKey);
+    })
+    .map((row) => ({
+      key: row.key,
+      label: row.label,
+      fullLabel: row.fullLabel,
+      totalTokens: Math.max(0, Number(row.totalTokens) || 0),
+      inputTokens: Math.max(0, Number(row.inputTokens) || 0),
+      outputTokens: Math.max(0, Number(row.outputTokens) || 0),
+      cachedTokens: Math.max(0, Number(row.cachedTokens) || 0),
+      localTail: true
+    }));
+  return {
+    rows: mergedRows.concat(localTailRows),
+    appendedKeys: localTailRows.map((row) => row.key)
+  };
+}
+
 function buildMergedTimeline(officialTimeline, localTimeline, officialOk) {
-  const totalDay = officialOk && officialTimeline.total.day.length
-    ? mergeTimelineRows(officialTimeline.total.day, localTimeline.total.day)
-    : localTimeline.total.day;
+  const totalDayMerge = officialOk && officialTimeline.total.day.length
+    ? mergeTimelineRowsWithLocalTail(officialTimeline.total.day, localTimeline.total.day)
+    : {
+        rows: localTimeline.total.day,
+        appendedKeys: []
+      };
+  const totalDay = totalDayMerge.rows;
   const totalWeek = officialOk && officialTimeline.total.week.length
     ? mergeTimelineRows(officialTimeline.total.week, localTimeline.total.week)
     : localTimeline.total.week;
@@ -2062,7 +2179,9 @@ function buildMergedTimeline(officialTimeline, localTimeline, officialOk) {
     },
     sources: {
       day: {
-        total: officialOk && officialTimeline.total.day.length ? "official" : "local_fallback",
+        total: officialOk && officialTimeline.total.day.length
+          ? (totalDayMerge.appendedKeys.length ? "official_vs_local" : "official")
+          : "local_fallback",
         input: "local_breakdown",
         output: "local_breakdown",
         cached: "local_breakdown"
@@ -2085,6 +2204,9 @@ function buildMergedTimeline(officialTimeline, localTimeline, officialOk) {
         output: "local_breakdown",
         cached: "local_breakdown"
       }
+    },
+    localTailKeys: {
+      day: totalDayMerge.appendedKeys
     }
   };
 }
@@ -2602,6 +2724,69 @@ async function fetchOfficialMonthlyUsage(codexHome, accountsCheck, usageCheck, o
     (account) => account.structure !== "personal" || firstNonEmpty(account.workspaceType)
   );
   const onlyPersonalAccounts = officialAccounts.length > 0 && workspaceAccounts.length === 0;
+  if (onlyPersonalAccounts) {
+    const personalResult = await fetchOfficialJson(
+      codexHome,
+      "/subscriptions/auto_top_up/settings",
+      options
+    );
+    if (!personalResult.ok) {
+      return {
+        ok: false,
+        reason: "personal_monthly_settings_failed",
+        status: personalResult.status || null,
+        detail: personalResult.detail || null,
+        message: personalResult.message || null,
+        accounts: officialAccounts,
+        attempts: [
+          {
+            id: "personal",
+            kind: "personal_auto_top_up",
+            ok: false,
+            reason: personalResult.reason || null,
+            status: personalResult.status || null,
+            detail: personalResult.detail || null
+          }
+        ]
+      };
+    }
+    const payload = personalResult.payload || {};
+    const rawMonthlyLimit = payload.recharge_monthly_limit ?? payload.rechargeMonthlyLimit;
+    const monthlyLimit = rawMonthlyLimit == null ? null : Number(rawMonthlyLimit);
+    if (Number.isFinite(monthlyLimit) && monthlyLimit > 0) {
+      return {
+        ok: true,
+        fetchedAt: personalResult.fetchedAt,
+        usage: {
+          currentUsage: null,
+          effectiveLimit: monthlyLimit,
+          usedPercent: null,
+          remainingPercent: null,
+          requestState: payload.is_enabled ? "自动充值已启用" : "自动充值未启用",
+          accountScope: "personal_auto_top_up",
+          limitConfigured: true,
+          autoTopUpEnabled: Boolean(payload.is_enabled)
+        }
+      };
+    }
+    return {
+      ok: true,
+      fetchedAt: personalResult.fetchedAt,
+      usage: {
+        currentUsage: null,
+        effectiveLimit: null,
+        usedPercent: null,
+        remainingPercent: null,
+        requestState: payload.is_enabled ? "自动充值已启用" : "自动充值未启用",
+        accountScope: "personal_auto_top_up",
+        limitConfigured: false,
+        autoTopUpEnabled: Boolean(payload.is_enabled),
+        rechargeThreshold: payload.recharge_threshold ?? null,
+        rechargeTarget: payload.recharge_target ?? null,
+        message: "官方已返回个人月度设置，当前未配置自动充值月度上限"
+      }
+    };
+  }
   for (const account of workspaceAccounts) {
     pushCandidate(account.accountId, account.structure || "workspace", account.name || null);
     pushCandidate(account.id, `${account.structure || "workspace"}_alias`, account.name || null);
@@ -2776,6 +2961,7 @@ async function collectUsage(options = {}) {
   const monthlyToolEvents = [];
   const activityHourBuckets = Array.from({ length: 24 }, () => 0);
   const activityWeekdayBuckets = Array.from({ length: 7 }, () => 0);
+  const activityDayMap = new Map();
   let latestPrimaryRate = null;
   let latestSecondaryRate = null;
   let latestPrimaryRateTs = 0;
@@ -2785,6 +2971,8 @@ async function collectUsage(options = {}) {
   let latestRateLimitReachedType = null;
   let sampleCount = 0;
   let eventCount = 0;
+  let todayConversationCount = 0;
+  let todayModelReturnCount = 0;
   let primaryWindowUsage = emptyUsage();
   let secondaryWindowUsage = emptyUsage();
   const scopeWindowBounds = { todayStart, sevenDaysStart, monthStart };
@@ -2794,8 +2982,12 @@ async function collectUsage(options = {}) {
 
   for (const session of sessionMap.values()) {
     session.toolEvents = Array.isArray(session.toolEvents) ? session.toolEvents : [];
+    session.userMessageTimestamps = Array.isArray(session.userMessageTimestamps) ? session.userMessageTimestamps : [];
+    session.assistantMessageTimestamps = Array.isArray(session.assistantMessageTimestamps) ? session.assistantMessageTimestamps : [];
     session.events.sort((a, b) => a.ts - b.ts);
     session.toolEvents.sort((a, b) => a.ts - b.ts);
+    todayConversationCount += session.userMessageTimestamps.filter((ts) => Number.isFinite(ts) && ts >= todayStart).length;
+    todayModelReturnCount += session.assistantMessageTimestamps.filter((ts) => Number.isFinite(ts) && ts >= todayStart).length;
     let previousUsage = null;
     let sessionTotal = emptyUsage();
     let sessionMonthTotal = emptyUsage();
@@ -2857,8 +3049,12 @@ async function collectUsage(options = {}) {
         accumulateModelUsage(sessionMonthModels, event.model, delta, event.ts);
         const hourIndex = beijingHourOfTs(event.ts);
         const weekdayIndex = beijingWeekdayIndexOfTs(event.ts);
+        const beijingDateKey = isoDateBeijing(event.ts);
         activityHourBuckets[hourIndex] += Math.max(0, Number(delta.total_tokens) || 0);
         activityWeekdayBuckets[weekdayIndex] += Math.max(0, Number(delta.total_tokens) || 0);
+        const activityDay = ensureActivityDay(activityDayMap, beijingDateKey, weekdayIndex);
+        activityDay.totalTokens += Math.max(0, Number(delta.total_tokens) || 0);
+        activityDay.hours[hourIndex].totalTokens += Math.max(0, Number(delta.total_tokens) || 0);
       }
       if (event.rateLimits) {
         const hasValidPrimary = isValidQuotaWindow(event.rateLimits.primary);
@@ -2928,8 +3124,12 @@ async function collectUsage(options = {}) {
         accumulateModelUsage(sessionMonthModels, resolveModelMeta(session.threadModel), fallback, fallbackTs);
         const hourIndex = beijingHourOfTs(fallbackTs);
         const weekdayIndex = beijingWeekdayIndexOfTs(fallbackTs);
+        const beijingDateKey = isoDateBeijing(fallbackTs);
         activityHourBuckets[hourIndex] += Math.max(0, Number(fallback.total_tokens) || 0);
         activityWeekdayBuckets[weekdayIndex] += Math.max(0, Number(fallback.total_tokens) || 0);
+        const activityDay = ensureActivityDay(activityDayMap, beijingDateKey, weekdayIndex);
+        activityDay.totalTokens += Math.max(0, Number(fallback.total_tokens) || 0);
+        activityDay.hours[hourIndex].totalTokens += Math.max(0, Number(fallback.total_tokens) || 0);
       }
     }
 
@@ -3236,10 +3436,12 @@ async function collectUsage(options = {}) {
   const toolUsage = buildToolUsage(monthlyToolEvents, monthStart, nowMs);
   const daySessionHighlights = buildDaySessionHighlights(sessionDaySummaries, 3);
   const dayToolHighlights = buildDayToolHighlights(monthlyToolEvents, 3);
-  const activityPattern = buildActivityPattern(activityHourBuckets, activityWeekdayBuckets);
-  const officialHeatmap = buildOfficialHeatmap(officialProfile.dailyUsageBuckets);
+  const activityPattern = buildActivityPattern(activityHourBuckets, activityWeekdayBuckets, activityDayMap);
+  const officialHeatmap = buildOfficialHeatmap(mergedTimeline.metrics.total.day);
   const coverageTrend = officialProfile.ok
-    ? buildCoverageTrend(officialDerived.timeline.total.day, localTimeline.total.day)
+    ? buildCoverageTrend(mergedTimeline.metrics.total.day, localTimeline.total.day, {
+        localTailKeys: mergedTimeline.localTailKeys && mergedTimeline.localTailKeys.day
+      })
     : {
       rows: [],
       averageCoverageRatio: null,
@@ -3290,6 +3492,13 @@ async function collectUsage(options = {}) {
         ...officialMonthly.usage,
         source: "official"
       }
+    : officialMonthly.ok
+      ? {
+          ...officialMonthly.usage,
+          source: officialMonthly.usage && officialMonthly.usage.accountScope === "personal_auto_top_up"
+            ? "official_personal_settings"
+            : "official"
+        }
     : archivedMonthly
       ? {
           currentUsage: Math.max(0, Number(archivedMonthly.currentUsage) || 0),
@@ -3344,7 +3553,7 @@ async function collectUsage(options = {}) {
     projects: "local_breakdown",
     sessionStats: "local_breakdown",
     activityPattern: "local_breakdown",
-    heatmap: officialProfile.ok && officialHeatmap.days.length ? "official" : "unavailable",
+    heatmap: officialHeatmap.days.length ? mergedTimeline.sources.day.total : "unavailable",
     coverageTrend: officialProfile.ok && coverageTrend.rows.length ? "official_vs_local" : "unavailable",
     volatilityTrend: mergedTimeline.metrics.total.day.length ? mergedTimeline.sources.day.total : "unavailable",
     topSessions: "local_breakdown",
@@ -3486,6 +3695,10 @@ async function collectUsage(options = {}) {
       daySessionHighlights,
       dayToolHighlights,
       toolUsage,
+      todayInteraction: {
+        conversationCount: todayConversationCount,
+        modelReturnCount: todayModelReturnCount
+      },
       samples: {
         tokenEvents: sampleCount,
         sessions: sessionSummaries.length
@@ -3539,6 +3752,10 @@ async function collectUsage(options = {}) {
       daySessionHighlights,
       dayToolHighlights,
       toolUsage,
+      todayInteraction: {
+        conversationCount: todayConversationCount,
+        modelReturnCount: todayModelReturnCount
+      },
       summary: mergedSummary,
       sources: mergedSources
     }

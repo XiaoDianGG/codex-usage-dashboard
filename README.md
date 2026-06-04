@@ -2,9 +2,9 @@
 
 一个本地用量看板，方便集中查看 Codex 的额度、Token、趋势分布和会话数据。
 
-## V2.0
+## V2.0.1
 
-V2.0 主要补齐了这几类能力：
+V2.0.1 主要做了这几类更新：
 
 - 顶部额度与限制状态重组
 - 趋势、模型、项目、缓存之间的联动
@@ -46,16 +46,12 @@ V2.0 主要补齐了这几类能力：
 git clone --depth 1 --branch main https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
 ```
 
-如果你要固定安装 `V2.0`，可以直接拉 tag：
+## 升级命令
+
+如果本地已经安装过旧版本，进入项目目录后执行：
 
 ```bash
-git clone --depth 1 --branch v2.0.0 https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
-```
-
-如果你要安装旧版基线，可以固定拉 `V1.0.0`：
-
-```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
+git pull --ff-only && npm install && npm run install:daemon
 ```
 
 ## 快速启动
@@ -80,11 +76,7 @@ npm run install:daemon
 
 如果本地还没有缓存数据，安装完成后会自动打开浏览器，并进入首次初始化流程。
 
-如果你安装的是旧 tag、旧 commit 或旧仓库副本：
-
-- 安装脚本只会部署你当前 checkout 的那一版
-- 不会自动升级成最新版
-- 要升级到最新版，重新切到 `main` 或指定 tag 后，再执行一次 `npm run install:daemon`
+如果你本地已经装过旧版本，升级时直接执行上面的升级命令即可，守护进程会覆盖更新到当前最新版。
 
 查看状态：
 

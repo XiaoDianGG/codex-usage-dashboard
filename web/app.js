@@ -30,6 +30,7 @@ const ids = [
   "rateLimitStateMeta",
   "accountContextValue",
   "accountContextMeta",
+  "additionalLimitCard",
   "additionalLimitsValue",
   "additionalLimitsMeta",
   "additionalLimitsList",
@@ -44,6 +45,7 @@ const ids = [
   "monthExact",
   "allTimeTotal",
   "allTimeExact",
+  "monthlyLimitCard",
   "monthlyLimitTotal",
   "monthlyLimitExact",
   "monthlyLimitMeta",
@@ -247,6 +249,7 @@ let ringTooltipModel = null;
 let ringTooltipBound = false;
 let exportMenuOpen = false;
 let toolScopeId = null;
+let activitySelectedDateKey = null;
 let trendState = {
   granularity: "day",
   scopeType: "all",
@@ -368,6 +371,8 @@ function sourceLabel(source) {
   switch (source) {
     case "official":
       return "官方";
+    case "official_personal_settings":
+      return "官方个人设置";
     case "official_vs_local":
       return "官方 / 本地";
     case "scope_share":
@@ -451,6 +456,16 @@ function monthlyUnavailableCopy(monthly, data) {
       ].filter(Boolean).join(" · ")
     : null;
   switch (reason) {
+    case "personal_monthly_limit_unset":
+      return {
+        exact: "个人月度设置已接通",
+        meta: "当前未配置自动充值月度上限"
+      };
+    case "personal_monthly_settings_failed":
+      return {
+        exact: "个人月度设置读取失败",
+        meta: monthly && monthly.message ? monthly.message : "官方个人月度设置接口暂时不可用"
+      };
     case "workspace_account_unavailable":
       return {
         exact: "仅有个人账号",
@@ -792,6 +807,17 @@ function statusFieldLabel(field) {
   return "--";
 }
 
+function formatPlanTypeLabel(planType) {
+  const text = String(planType || "").trim();
+  if (!text) {
+    return "--";
+  }
+  if (/^prolite$/i.test(text)) {
+    return "Pro Lite";
+  }
+  return text.replace(/[-_]+/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
 function additionalLimitsLabel(rows) {
   if (!Array.isArray(rows) || !rows.length) {
     return "--";
@@ -802,27 +828,12 @@ function additionalLimitsLabel(rows) {
   return `${rows.length} 项附加额度`;
 }
 
-function creditsMetaLabel(credits) {
-  const raw = credits && credits.raw ? credits.raw : null;
-  if (!raw) {
-    return "--";
-  }
-  if (raw.unlimited) {
-    return "无限制";
-  }
-  const parts = [];
-  if (raw.balance != null) {
-    parts.push(`余额 ${raw.balance}`);
-  }
-  const local = Array.isArray(raw.approx_local_messages) ? raw.approx_local_messages : [];
-  const cloud = Array.isArray(raw.approx_cloud_messages) ? raw.approx_cloud_messages : [];
-  if (local.length === 2) {
-    parts.push(`本地 ${local[0]}-${local[1]} 条`);
-  }
-  if (cloud.length === 2) {
-    parts.push(`云端 ${cloud[0]}-${cloud[1]} 条`);
-  }
-  return parts.length ? parts.join(" · ") : "暂无明细";
+function todayInteractionSummary(data) {
+  const row = data && data.merged && data.merged.todayInteraction ? data.merged.todayInteraction : {};
+  return {
+    conversationCount: Math.max(0, Number(row.conversationCount) || 0),
+    modelReturnCount: Math.max(0, Number(row.modelReturnCount) || 0)
+  };
 }
 
 function quotaRateUnit(windowMinutes) {
@@ -934,29 +945,17 @@ function accountContextSummary(data) {
     };
   }
   const defaultRow = rows.find((row) => row.isDefault) || rows[0];
-  const structureLabel = defaultRow && defaultRow.structure === "personal" ? "personal" : "workspace";
-  const planLabel = defaultRow && defaultRow.planType ? defaultRow.planType : "--";
-  const roleLabel = defaultRow && defaultRow.accountUserRole ? defaultRow.accountUserRole : "--";
+  const structureLabel = defaultRow && defaultRow.structure === "personal" ? "个人账号" : "工作区账号";
   const entitlement = defaultRow && defaultRow.entitlement ? defaultRow.entitlement : null;
   const renewsAt = entitlement && entitlement.renews_at ? new Date(entitlement.renews_at) : null;
   const billingCurrency = entitlement && entitlement.billing_currency ? String(entitlement.billing_currency) : null;
   const accountMeta = [
-    `默认 ${structureLabel}`,
-    planLabel,
-    roleLabel,
-    billingCurrency,
+    billingCurrency ? `结算货币 ${billingCurrency}` : null,
     renewsAt && Number.isFinite(renewsAt.getTime()) ? `续费 ${String(renewsAt.getMonth() + 1).padStart(2, "0")}/${String(renewsAt.getDate()).padStart(2, "0")}` : null
   ].filter(Boolean).join(" · ");
-  const workspaceRows = rows.filter((row) => row.structure && row.structure !== "personal");
-  if (!workspaceRows.length) {
-    return {
-      value: "个人账号",
-      meta: accountMeta
-    };
-  }
   return {
-    value: "工作区可用",
-    meta: [`${workspaceRows.length} 个工作区账户`, accountMeta].filter(Boolean).join(" · ")
+    value: structureLabel,
+    meta: accountMeta || "--"
   };
 }
 
@@ -966,7 +965,7 @@ function spendControlMetaLabel(spendControl) {
     return "--";
   }
   if (!raw.individual_limit) {
-    return raw.reached ? "已触发个人限制" : "未设置个人限制";
+    return "没有设置单独限额";
   }
   const limit = raw.individual_limit;
   const usedPercent = Number(limit.used_percent);
@@ -984,6 +983,14 @@ function spendControlMetaLabel(spendControl) {
   return parts.length ? parts.join(" · ") : "存在个人限制";
 }
 
+function spendControlValueLabel(spendControl) {
+  const raw = spendControl && spendControl.raw ? spendControl.raw : null;
+  if (!raw || !raw.individual_limit) {
+    return "未设置";
+  }
+  return raw.reached ? "已触发" : "已设置";
+}
+
 function rateLimitMetaLabel(quota) {
   const parts = [];
   const primaryLabel = quotaBurnCompactLabel("5小时", quota.primary, quota.windowUsage ? quota.windowUsage.primary : null);
@@ -995,7 +1002,7 @@ function rateLimitMetaLabel(quota) {
     parts.push(secondaryLabel);
   }
   if (parts.length) {
-    return parts.join(" · ");
+    return `按当前用量预估：${parts.join("，")}`;
   }
   if (quota.primary && Number.isFinite(Number(quota.primary.remainingPercent))) {
     parts.push(`5小时剩余 ${Math.round(Number(quota.primary.remainingPercent))}%`);
@@ -1003,7 +1010,7 @@ function rateLimitMetaLabel(quota) {
   if (quota.secondary && Number.isFinite(Number(quota.secondary.remainingPercent))) {
     parts.push(`7天剩余 ${Math.round(Number(quota.secondary.remainingPercent))}%`);
   }
-  return parts.length ? parts.join(" · ") : "--";
+  return parts.length ? `按当前用量预估：${parts.join("，")}` : "--";
 }
 
 function rateLimitRiskValue(quota) {
@@ -1035,26 +1042,9 @@ function applyQuotaRisk(node, descriptor) {
     return;
   }
   setText(node, descriptor && descriptor.label ? descriptor.label : "--");
-  node.dataset.tone = descriptor && descriptor.tone ? descriptor.tone : "neutral";
 }
 
-function applyQuotaTone(node, tone) {
-  if (!node) {
-    return;
-  }
-  node.dataset.tone = tone || "neutral";
-}
-
-function quotaToneColor(kind, tone) {
-  if (tone === "danger") {
-    return "var(--pink)";
-  }
-  if (tone === "warn") {
-    return "var(--amber)";
-  }
-  if (tone === "neutral") {
-    return "var(--muted)";
-  }
+function quotaAccentColor(kind) {
   return kind === "primary" ? "var(--purple)" : "var(--cyan)";
 }
 
@@ -1205,13 +1195,9 @@ function renderQuota(data) {
   setText(el.secondaryTime, quota.secondary ? formatDuration(quota.secondary.remainingSeconds) : "--");
   applyQuotaRisk(el.primaryRisk, primaryRisk);
   applyQuotaRisk(el.secondaryRisk, secondaryRisk);
-  applyQuotaTone(el.primaryTime, primaryRisk && primaryRisk.tone);
-  applyQuotaTone(el.secondaryTime, secondaryRisk && secondaryRisk.tone);
-  applyQuotaTone(el.primaryPercent, primaryRisk && primaryRisk.tone);
-  applyQuotaTone(el.secondaryPercent, secondaryRisk && secondaryRisk.tone);
   if (el.dualRing) {
-    el.dualRing.style.setProperty("--ring-primary-color", quotaToneColor("primary", primaryRisk && primaryRisk.tone));
-    el.dualRing.style.setProperty("--ring-secondary-color", quotaToneColor("secondary", secondaryRisk && secondaryRisk.tone));
+    el.dualRing.style.setProperty("--ring-primary-color", quotaAccentColor("primary"));
+    el.dualRing.style.setProperty("--ring-secondary-color", quotaAccentColor("secondary"));
   }
   bindRingTooltip(buildRingTooltipModel(data));
 }
@@ -1228,21 +1214,28 @@ function renderLimitPanel(data) {
   const quota = quotaData(data);
   const source = data && data.merged && data.merged.sources ? data.merged.sources.quota : "unavailable";
   const accountContext = accountContextSummary(data);
+  const todayInteraction = todayInteractionSummary(data);
+  const additionalRows = Array.isArray(quota.additionalRateLimits) ? quota.additionalRateLimits : [];
   setText(el.quotaSource, `额度来源 ${sourceLabel(source)}`);
   setText(el.quotaUpdated, quota.lastSeenAt ? `更新 ${new Date(quota.lastSeenAt).toLocaleString()}` : "--");
-  setText(el.planTypeValue, quota.planType || "--");
-  setText(el.planTypeMeta, quota.source === "official" ? "官方额度状态" : "本地额度快照");
-  setText(el.creditsValue, statusFieldLabel(quota.credits));
-  setText(el.creditsMeta, creditsMetaLabel(quota.credits));
-  setText(el.spendControlValue, statusFieldLabel(quota.spendControl));
+  setText(el.planTypeValue, formatPlanTypeLabel(quota.planType));
+  setText(el.planTypeMeta, "当前启用套餐");
+  setText(el.creditsValue, `${formatInteger(todayInteraction.conversationCount)} 次`);
+  setText(
+    el.creditsMeta,
+    todayInteraction.conversationCount === 0 && todayInteraction.modelReturnCount === 0
+      ? "今天暂无对话"
+      : `模型返回 ${formatInteger(todayInteraction.modelReturnCount)} 次`
+  );
+  setText(el.spendControlValue, spendControlValueLabel(quota.spendControl));
   setText(el.spendControlMeta, spendControlMetaLabel(quota.spendControl));
   setText(el.rateLimitStateValue, rateLimitRiskValue(quota));
   setText(el.rateLimitStateMeta, rateLimitMetaLabel(quota));
   setText(el.accountContextValue, accountContext.value);
   setText(el.accountContextMeta, accountContext.meta);
-  setText(el.additionalLimitsValue, additionalLimitsLabel(quota.additionalRateLimits));
-  setText(el.additionalLimitsMeta, additionalLimitsMetaLabel(quota.additionalRateLimits));
-  renderAdditionalLimitList(quota.additionalRateLimits);
+  setText(el.additionalLimitsValue, additionalLimitsLabel(additionalRows));
+  setText(el.additionalLimitsMeta, additionalLimitsMetaLabel(additionalRows));
+  renderAdditionalLimitList(additionalRows);
 }
 
 function tokenTotals(data) {
@@ -1313,6 +1306,24 @@ function renderTokenPanel(data) {
     setText(
       el.monthlyLimitMeta,
       [sourceLabel(monthly.source), monthly.requestState ? `申请 ${monthly.requestState}` : null].filter(Boolean).join(" · ")
+    );
+  } else if (monthly.accountScope === "personal_auto_top_up" && monthly.limitConfigured === false) {
+    setText(el.monthlyLimitTotal, "--");
+    setText(el.monthlyLimitExact, "个人月度设置已接通");
+    setText(
+      el.monthlyLimitMeta,
+      [
+        sourceLabel(monthly.source),
+        monthly.requestState || null,
+        "未配置自动充值月度上限"
+      ].filter(Boolean).join(" · ")
+    );
+  } else if (hasMonthlyLimit) {
+    setText(el.monthlyLimitTotal, formatInteger(monthly.effectiveLimit));
+    setText(el.monthlyLimitExact, "个人月度上限");
+    setText(
+      el.monthlyLimitMeta,
+      [sourceLabel(monthly.source), monthly.requestState || null].filter(Boolean).join(" · ") || "个人自动充值月度设置"
     );
   } else {
     const monthlyFallback = monthlyUnavailableCopy(monthly, data);
@@ -1554,6 +1565,7 @@ function renderToolUsage(data) {
     : usage.topTool || null;
   const recentDays = Array.isArray(activeUsage.recentDays) ? activeUsage.recentDays : [];
   const peakDay = activeUsage.peakDay || null;
+  const hasRecentCalls = recentDays.some((row) => Math.max(0, Number(row.calls) || 0) > 0);
 
   setText(el.toolSource, `来源 ${sourceLabel(merged.sources && merged.sources.toolUsage)}`);
   setText(
@@ -1575,10 +1587,10 @@ function renderToolUsage(data) {
   setText(el.toolTopMeta, topTool ? `${formatInteger(topTool.calls || 0)} 次` : "暂无工具调用");
   setText(el.toolRecentValue, formatInteger(activeUsage.recent7TotalCalls || 0));
   setText(el.toolRecentMeta, `活跃会话 ${formatInteger(activeUsage.recent7ActiveSessions || 0)}`);
-  setText(el.toolPeakValue, peakDay ? `${peakDay.label}` : "--");
+  setText(el.toolPeakValue, hasRecentCalls && peakDay ? `${peakDay.label}` : "--");
   setText(
     el.toolPeakMeta,
-    peakDay
+    hasRecentCalls && peakDay
       ? `${formatInteger(peakDay.calls || 0)} 次 · ${peakDay.topBucket ? peakDay.topBucket.label : "暂无分类"}`
       : "暂无近 7 天调用"
   );
@@ -1607,6 +1619,12 @@ function renderToolUsage(data) {
       </div>
     </button>
   `).join("");
+
+  if (!hasRecentCalls) {
+    el.toolTrendRows.innerHTML = `<div class="coverage-empty">近 7 天暂无工具调用趋势</div>`;
+    syncScopedRowState();
+    return;
+  }
 
   const maxCalls = recentDays.reduce((max, row) => Math.max(max, Math.max(0, Number(row.calls) || 0)), 0) || 1;
   el.toolTrendRows.innerHTML = recentDays.map((row) => {
@@ -1726,12 +1744,18 @@ function coverageLabel(row) {
   if (!row || !Number.isFinite(row.coverageRatio)) {
     return "--";
   }
+  if (row.localTail) {
+    return "本地补齐";
+  }
   return formatRate(row.coverageRatio * 100);
 }
 
 function coverageMeta(row) {
   if (!row) {
     return "暂无数据";
+  }
+  if (row.localTail) {
+    return `当天本地补齐 · 本地 ${formatToken(row.localTokens || 0)} · 等待官方日桶`;
   }
   if (!Number.isFinite(row.coverageRatio)) {
     return `官方 ${formatToken(row.officialTokens || 0)} · 本地 ${formatToken(row.localTokens || 0)}`;
@@ -1875,11 +1899,13 @@ function renderCoverageTrend(data) {
   }).join("");
 
   el.coverageTable.innerHTML = rows.map((row) => {
-    const tone = coverageTone(row.status);
+    const tone = row.localTail ? "safe" : coverageTone(row.status);
     const deltaText = usingScope
       ? `剩余 ${formatToken(Math.abs(row.deltaTokens || 0))}`
-      : `${row.deltaTokens >= 0 ? "+" : "-"}${formatToken(Math.abs(row.deltaTokens || 0))}`;
-    const coverageText = Number.isFinite(row.coverageRatio) ? formatRate(row.coverageRatio * 100) : "--";
+      : (row.localTail ? "等待官方日桶" : `${row.deltaTokens >= 0 ? "+" : "-"}${formatToken(Math.abs(row.deltaTokens || 0))}`);
+    const coverageText = row.localTail
+      ? "本地补齐"
+      : (Number.isFinite(row.coverageRatio) ? formatRate(row.coverageRatio * 100) : "--");
     const statusText = usingScope
       ? (row.status === "matched"
         ? "占比稳定"
@@ -1899,7 +1925,7 @@ function renderCoverageTrend(data) {
       <div class="coverage-row" data-tone="${tone}">
         <div class="coverage-main">
           <strong>${escapeHtml(row.label || row.key)}</strong>
-          <small>${escapeHtml(statusText)} · ${usingScope ? `总览 ${formatToken(row.officialTokens || 0)} · ${scopeLabel} ${formatToken(row.localTokens || 0)}` : `官方 ${formatToken(row.officialTokens || 0)} · 本地 ${formatToken(row.localTokens || 0)}`}</small>
+          <small>${escapeHtml(row.localTail ? "当天本地补齐" : statusText)} · ${usingScope ? `总览 ${formatToken(row.officialTokens || 0)} · ${scopeLabel} ${formatToken(row.localTokens || 0)}` : (row.localTail ? `本地 ${formatToken(row.localTokens || 0)} · 等待官方日桶` : `官方 ${formatToken(row.officialTokens || 0)} · 本地 ${formatToken(row.localTokens || 0)}`)}</small>
         </div>
         <div class="coverage-metrics">
           <strong>${coverageText}</strong>
@@ -2053,35 +2079,65 @@ function renderActivityRows(rows) {
   }).join("");
 }
 
+function renderActivityDayRows(rows, selectedDateKey) {
+  const maxTokens = rows.reduce((max, row) => Math.max(max, Math.max(0, Number(row.totalTokens) || 0)), 0) || 1;
+  return rows.map((row) => {
+    const ratio = Math.max(0, Math.min(100, ((Number(row.totalTokens) || 0) / maxTokens) * 100));
+    const active = row.dateKey === selectedDateKey;
+    return `
+      <button class="activity-row activity-day-row${active ? " is-active" : ""}" data-date-key="${escapeHtml(row.dateKey || "")}" aria-pressed="${active ? "true" : "false"}" type="button" title="查看 ${escapeHtml(row.fullLabel || row.label || "--")} 的小时用量">
+        <span class="activity-day-label">
+          <strong>${escapeHtml(row.label || "--")}</strong>
+          <em>${escapeHtml(row.dateLabel || "--")}</em>
+        </span>
+        <div class="activity-bar"><span style="--activity-ratio:${ratio}%"></span></div>
+        <small>${escapeHtml(formatToken(row.totalTokens || 0))}</small>
+      </button>
+    `;
+  }).join("");
+}
+
 function renderActivityPattern(data) {
   const merged = data && data.merged ? data.merged : {};
   const pattern = merged.activityPattern || {};
-  const hours = Array.isArray(pattern.hours) ? pattern.hours : [];
-  const weekdays = Array.isArray(pattern.weekdays) ? pattern.weekdays : [];
-  const peakHour = pattern.peakHour || null;
-  const peakWeekday = pattern.peakWeekday || null;
+  const monthlyHours = Array.isArray(pattern.hours) ? pattern.hours : [];
+  const recentDays = Array.isArray(pattern.recentDays) ? pattern.recentDays : [];
+  const dayHours = pattern.dayHours && typeof pattern.dayHours === "object" ? pattern.dayHours : {};
+  const latestDateKey = recentDays.length ? recentDays[recentDays.length - 1].dateKey : pattern.latestDateKey || null;
+  if (!activitySelectedDateKey || !recentDays.some((row) => row.dateKey === activitySelectedDateKey)) {
+    activitySelectedDateKey = latestDateKey;
+  }
+  const selectedDay = recentDays.find((row) => row.dateKey === activitySelectedDateKey) || pattern.latestDay || null;
+  const hours = selectedDay && Array.isArray(dayHours[selectedDay.dateKey]) ? dayHours[selectedDay.dateKey] : [];
+  const peakHour = hours.length
+    ? hours.slice().sort((a, b) => (Number(b.totalTokens) || 0) - (Number(a.totalTokens) || 0))[0] || null
+    : null;
+  const peakWeekday = selectedDay || null;
   const totalTokens = Math.max(0, Number(pattern.totalTokens) || 0);
   const nightShare = Number(pattern.nightShare);
+  const selectedDayTokens = Math.max(0, Number(selectedDay && selectedDay.totalTokens) || 0);
+  const selectedDateText = selectedDay ? `${selectedDay.weekdayLabel} ${selectedDay.dateLabel}` : "--";
+  const usingLatestDate = Boolean(selectedDay && latestDateKey && selectedDay.dateKey === latestDateKey);
 
   setText(el.activitySource, `来源 ${sourceLabel(merged.sources && merged.sources.activityPattern)}`);
-  setText(el.activityMirror, totalTokens ? `本月北京时间 · ${formatToken(totalTokens)}` : "本月北京时间");
+  setText(el.activityMirror, totalTokens ? `${usingLatestDate ? "最新" : "已选"} ${selectedDateText} · 本月北京时间 ${formatToken(totalTokens)}` : "最新日期");
   setText(el.activityPeakHourValue, peakHour ? `${peakHour.label}` : "--");
-  setText(el.activityPeakHourMeta, peakHour ? `${formatToken(peakHour.totalTokens || 0)} · 本月最活跃小时` : "暂无小时分布");
-  setText(el.activityPeakWeekdayValue, peakWeekday ? peakWeekday.label : "--");
-  setText(el.activityPeakWeekdayMeta, peakWeekday ? `${formatToken(peakWeekday.totalTokens || 0)} · 本月最活跃星期` : "暂无星期分布");
+  setText(el.activityPeakHourMeta, peakHour ? `${formatToken(peakHour.totalTokens || 0)} · ${selectedDateText} 最活跃小时` : "暂无小时分布");
+  setText(el.activityPeakWeekdayValue, peakWeekday ? selectedDateText : "--");
+  setText(el.activityPeakWeekdayMeta, peakWeekday ? `${formatToken(selectedDayTokens)} · ${usingLatestDate ? "默认最新日期" : "当前选中日期"}` : "暂无日期分布");
   setText(el.activityNightShareValue, Number.isFinite(nightShare) ? formatRate(nightShare * 100) : "--");
   setText(el.activityNightShareMeta, "北京时间 22:00-05:59");
-  setText(el.activityHourMeta, peakHour ? `峰值 ${peakHour.label}` : "暂无数据");
-  setText(el.activityWeekdayMeta, peakWeekday ? `峰值 ${peakWeekday.label}` : "暂无数据");
+  setText(el.activityHourMeta, peakHour ? `${selectedDateText} · 峰值 ${peakHour.label}` : "暂无数据");
+  setText(el.activityWeekdayMeta, selectedDay ? `${usingLatestDate ? "默认最新日期" : `已选 ${selectedDateText}`} · 点击切换` : "暂无数据");
 
-  if (!totalTokens || !hours.length || !weekdays.length) {
+  if (!totalTokens || !monthlyHours.length || !recentDays.length || !hours.length) {
     el.activityHours.innerHTML = `<div class="coverage-empty">本月暂无活跃时段数据</div>`;
-    el.activityWeekdays.innerHTML = `<div class="coverage-empty">本月暂无星期分布数据</div>`;
+    el.activityWeekdays.innerHTML = `<div class="coverage-empty">本月暂无最近日期分布数据</div>`;
     return;
   }
 
   el.activityHours.innerHTML = renderActivityRows(hours);
-  el.activityWeekdays.innerHTML = renderActivityRows(weekdays);
+  el.activityWeekdays.innerHTML = renderActivityDayRows(recentDays, activitySelectedDateKey);
 }
 
 function formatHeatmapRange(startDate, endDate) {
@@ -2785,6 +2841,17 @@ el.toolTable.addEventListener("click", (event) => {
     renderToolUsage(latestPayload);
     renderCoverageTrend(latestPayload);
     renderVolatilityTrend(latestPayload);
+  }
+});
+
+el.activityWeekdays.addEventListener("click", (event) => {
+  const button = event.target.closest(".activity-day-row[data-date-key]");
+  if (!button) {
+    return;
+  }
+  activitySelectedDateKey = button.dataset.dateKey || null;
+  if (latestPayload) {
+    renderActivityPattern(latestPayload);
   }
 });
 
