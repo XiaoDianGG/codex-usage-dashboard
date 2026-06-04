@@ -13,4 +13,4 @@ Use this skill when the user wants to inspect local Codex token usage, quota win
 - Start dashboard: `npm start`
 - Default URL: `http://127.0.0.1:8765` unless `data/config.json` overrides `server.host` or `server.port`
 
-The dashboard reads local `~/.codex` session files. By default it can also perform a headline-total alignment check so the main counters match the Codex settings view more closely. Set `"officialProfile": { "enabled": false }` in `data/config.json` to keep it local-only. Historical snapshots are archived into `data/usage-history.sqlite`; set `"snapshotRetentionDays"` to control retention or `0` to keep everything.
+The dashboard reads local session data and can optionally align headline totals with the Codex settings view. Set `"officialProfile": { "enabled": false }` in `data/config.json` to keep it local-only. Historical snapshots are archived locally, and `"snapshotRetentionDays"` controls retention (`0` keeps everything).

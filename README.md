@@ -2,6 +2,16 @@
 
 一个本地用量看板，方便集中查看 Codex 的额度、Token、趋势分布和会话数据。
 
+## V2.0
+
+V2.0 主要补齐了这几类能力：
+
+- 顶部额度与限制状态重组
+- 趋势、模型、项目、缓存之间的联动
+- 热力图、活跃时段、工具调用等分析模块
+- 导出、归档、健康检查、备份与恢复
+- 首次初始化流程和本地守护运行
+
 ## 页面预览
 
 ### 数据展示界面
@@ -33,7 +43,13 @@
 可直接复制下面这条命令：
 
 ```bash
-git clone https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
+git clone --depth 1 --branch main https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
+```
+
+如果你要固定安装 `V2.0`，可以直接拉 tag：
+
+```bash
+git clone --depth 1 --branch v2.0.0 https://github.com/XiaoDianGG/codex-usage-dashboard.git && cd codex-usage-dashboard && npm run install:daemon
 ```
 
 ## 快速启动
@@ -57,6 +73,12 @@ npm run install:daemon
 ```
 
 如果本地还没有缓存数据，安装完成后会自动打开浏览器，并进入首次初始化流程。
+
+如果你安装的是旧 tag、旧 commit 或旧仓库副本：
+
+- 安装脚本只会部署你当前 checkout 的那一版
+- 不会自动升级成最新版
+- 要升级到最新版，重新切到 `main` 或指定 tag 后，再执行一次 `npm run install:daemon`
 
 查看状态：
 

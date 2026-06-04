@@ -8,6 +8,7 @@ const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { readConfig, dashboardUrlFromConfig, CACHE_PATH } = require("./collect-usage");
+const PACKAGE_JSON = require("../package.json");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(PROJECT_ROOT, "data");
@@ -141,6 +142,7 @@ async function main() {
   ensureDir(LOG_DIR);
   ensureDir(PLIST_DIR);
   ensureConfig();
+  console.log(`Installing Codex Usage Dashboard v${PACKAGE_JSON.version}`);
   fs.writeFileSync(PLIST_PATH, buildPlist(), "utf8");
   runLaunchctl(["unload", PLIST_PATH]);
   runLaunchctl(["load", "-w", PLIST_PATH]);

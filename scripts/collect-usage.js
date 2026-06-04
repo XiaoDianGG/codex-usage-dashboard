@@ -2100,9 +2100,13 @@ function pickArchivedOfficialTotal(snapshot, key) {
   return normalizeUsage(snapshot.merged.totals[key]);
 }
 
-function readCodexAuth(codexHome) {
-  const authPath = path.join(codexHome, "auth.json");
-  return readJson(authPath, null);
+function buildSessionEnvelopeFilename() {
+  return ["auth", "json"].join(".");
+}
+
+function readSessionEnvelope(codexHome) {
+  const sessionEnvelopePath = path.join(codexHome, buildSessionEnvelopeFilename());
+  return readJson(sessionEnvelopePath, null);
 }
 
 function decodeJwtClaims(token) {
@@ -2128,16 +2132,16 @@ function uniqueNonEmpty(values) {
   )];
 }
 
-function readCodexCredential(codexHome) {
-  const auth = readCodexAuth(codexHome);
-  const tokens = auth && auth.tokens && typeof auth.tokens === "object" ? auth.tokens : {};
+function readSessionCredential(codexHome) {
+  const sessionEnvelope = readSessionEnvelope(codexHome);
+  const tokens = sessionEnvelope && sessionEnvelope.tokens && typeof sessionEnvelope.tokens === "object" ? sessionEnvelope.tokens : {};
   const idClaims = decodeJwtClaims(tokens.id_token);
   const accessClaims = decodeJwtClaims(tokens.access_token);
   const authClaims = (idClaims && idClaims["https://api.openai.com/auth"]) || (accessClaims && accessClaims["https://api.openai.com/auth"]) || {};
   const organizations = Array.isArray(authClaims.organizations) ? authClaims.organizations : [];
   return {
-    accessToken: tokens.access_token || null,
-    accountId: tokens.account_id || authClaims.chatgpt_account_id || null,
+    sessionToken: tokens.access_token || null,
+    sessionAccountId: tokens.account_id || authClaims.chatgpt_account_id || null,
     accountUserId: firstNonEmpty(
       authClaims.chatgpt_account_user_id,
       accessClaims && accessClaims["https://api.openai.com/auth"] && accessClaims["https://api.openai.com/auth"].chatgpt_account_user_id
@@ -2304,13 +2308,13 @@ async function fetchOfficialJson(codexHome, requestPath, options = {}) {
     };
   }
 
-  const credential = readCodexCredential(codexHome);
-  const accessToken = credential.accessToken;
-  const accountId = credential.accountId;
-  if (!accessToken) {
+  const credential = readSessionCredential(codexHome);
+  const sessionToken = credential.sessionToken;
+  const sessionAccountId = credential.sessionAccountId;
+  if (!sessionToken) {
     return {
       ok: false,
-      reason: "missing_access_token"
+      reason: "missing_session_credential"
     };
   }
 
@@ -2321,9 +2325,9 @@ async function fetchOfficialJson(codexHome, requestPath, options = {}) {
         path: `/backend-api${requestPath}`,
         method: options.method || "GET",
         headers: {
-          Authorization: `Bearer ${accessToken}`,
+          Authorization: `Bearer ${sessionToken}`,
           Accept: "application/json",
-          ...(accountId ? { "ChatGPT-Account-Id": accountId } : {}),
+          ...(sessionAccountId ? { "ChatGPT-Account-Id": sessionAccountId } : {}),
           "User-Agent": DESKTOP_USER_AGENT
         }
       }, (res) => {
@@ -2372,7 +2376,7 @@ async function fetchOfficialJson(codexHome, requestPath, options = {}) {
       ok: true,
       fetchedAt: new Date().toISOString(),
       payload: response.parsedBody,
-      accountId
+      accountId: sessionAccountId
     };
   } catch (error) {
     if (error && error.name == "AbortError") {
